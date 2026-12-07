@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Counting Helper v1.4.16
+  Counting Helper v1.4.17
   Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
   Free for non-commercial research and teaching; may be shared unmodified.
   Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -126,6 +126,14 @@ main {
   min-width: 0;
   touch-action: none;
 }
+/* v1.4.17：图片区域左右两侧的上一张 / 下一张按钮 */
+.stage-nav { position: absolute; top: 50%; z-index: 7; width: 34px; height: 56px; margin-top: -28px; padding: 0; border-radius: 8px;
+  background: rgba(20, 22, 26, 0.45); border: 1px solid rgba(255,255,255,0.18); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; opacity: .55; transition: opacity .15s, background .15s; }
+.stage-nav:hover:not(:disabled) { opacity: 1; background: rgba(20, 22, 26, 0.75); }
+.stage-nav:disabled { opacity: .15; cursor: default; }
+.stage-nav.prev { left: 6px; }
+.stage-nav.next { right: 6px; }
+body.mobile .stage-nav { width: 28px; height: 46px; margin-top: -23px; font-size: 24px; }
 #stage.dragging { outline: 3px dashed var(--accent); outline-offset: -8px; }
 #canvas, #baseCanvas { position: absolute; inset: 0; display: block; touch-action: none; }
 #baseCanvas { pointer-events: none; }
@@ -334,8 +342,17 @@ dialog h2 { margin: 0 0 12px; font-size: 16px; }
 .float-panel.collapsed .fp-body { display: none; }
 .float-panel.collapsed .fp-head { border-bottom: none; }
 #folderPanel { width: 250px; }
+/* v1.4.17：电脑上浮动面板可拖到图片区域外、可调整大小 */
+.float-panel.fp-free { position: fixed; max-height: calc(100vh - 12px); }
+.float-panel.sized { max-width: none; max-height: none; min-width: 180px; min-height: 0; }
+.float-panel.sized > .fp-body { flex: 1 1 auto; max-height: none; }
+.fp-grip { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none; z-index: 2;
+  background: linear-gradient(135deg, transparent 50%, var(--muted, #888) 50%, var(--muted, #888) 58%, transparent 58%, transparent 70%, var(--muted, #888) 70%, var(--muted, #888) 78%, transparent 78%); opacity: .7; border-bottom-right-radius: 8px; }
+.fp-grip:hover { opacity: 1; }
+.float-panel.collapsed > .fp-grip, body.mobile .fp-grip { display: none; }
 #hintBox { width: 270px; }
 #hintBody { max-height: min(46vh, 420px); font-size: 11.5px; }
+#hintBox.sized #hintBody { max-height: none; }
 .fp-empty { color: var(--muted); padding: 6px 4px; line-height: 1.5; list-style: none; }
 .folder { margin-bottom: 4px; border-radius: 6px; }
 .folder-row { display: flex; align-items: center; gap: 5px; padding: 3px 4px; border-radius: 5px; cursor: pointer; }
@@ -1371,6 +1388,8 @@ body.mobile #taskCard { bottom: 130px; }
   <section id="stage">
     <canvas id="baseCanvas" aria-hidden="true"></canvas>
     <canvas id="canvas"></canvas>
+    <button type="button" id="navPrev" class="stage-nav prev" data-i18n-title="c10_k_prev" hidden>‹</button>
+    <button type="button" id="navNext" class="stage-nav next" data-i18n-title="c10_k_next" hidden>›</button>
     <div id="guideBar" hidden><span class="gb-text"></span><button class="gb-done primary"></button></div>
     <div id="dropHint"><button id="bigAddImages" class="primary big-add" data-act="importImages"><span class="big-plus">＋</span><span data-i18n="addImagesBig"></span></button><button class="tally-new" data-act="newTally" data-i18n-title="c10_newTallyTip">🔢 <span data-i18n="c10_newTally"></span></button><div class="drop-text" data-i18n="dropHint"></div></div>
     <div id="tallyPanel" class="tally-panel" hidden><div id="tlHead" class="tl-head"></div><div id="tlHelp" class="op-help" hidden></div><div id="tlBody" class="tl-body"></div></div>
@@ -1802,7 +1821,7 @@ body.mobile #taskCard { bottom: 130px; }
 
 <script>
 /*!
- * Counting Helper v1.4.16
+ * Counting Helper v1.4.17
  * Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
  * Free for non-commercial research and teaching; may be shared unmodified.
  * Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -16428,6 +16447,201 @@ I18N.ko = {
   }
 })();
 
+// ===== i18n-v1417.js =====
+// ---------------------------------------------------------------------------
+// i18n-v1417.js — v1.4.17：面板可移到图片区域外、可调大小；← → 与 ‹ › 换图；自动保存 / 自动恢复；新版本提示
+// （由脚本生成；繁體中文由简体经 OpenCC s2twp 转换）
+// ---------------------------------------------------------------------------
+(function () {
+  const add = {
+ "zh": {
+  "c27_recovered": "已自动恢复上次未保存的工作（{time}）。",
+  "c27_recoverFailed": "上次的工作暂时没能恢复；备份仍保留，刷新页面可再试。",
+  "c27_updT": "新版本 v{v}",
+  "c27_updReady": "新版本已就绪。你的进度已自动保存，更新后会自动接上。",
+  "c27_updFile": "网页版已自动更新。本地 HTML 文件需要换成新文件——在同一浏览器打开新文件，会自动接上现在的进度。",
+  "c27_updNow": "立即更新",
+  "c27_openWeb": "打开网页版",
+  "c27_later": "稍后",
+  "c27_saving": "正在保存进度…",
+  "c27_iosT": "建议添加到主屏幕",
+  "c27_iosBody": "iPhone / iPad 上请点 Safari 的「分享 → 添加到主屏幕」，以后从主屏幕图标打开。直接在 Safari 里用的网站，7 天不打开时系统可能清掉本机保存的进度。",
+  "c27_gotIt": "知道了",
+  "c27_gripTip": "拖动调整大小；双击恢复默认大小",
+  "wn_hello17_t": "Counting Helper 更新啦！",
+  "wn_hello17": "<p>这一版：面板<b>可拖到任何地方、可调大小</b>，<b>← → 键换图</b>，进度<b>自动保存、自动恢复</b>，有新版本会<b>自动提示</b>。</p>",
+  "wn_free17_t": "面板随意摆放",
+  "wn_free17": "<p>拖动面板的标题栏，可以把它放到窗口里任何位置（包括图片区域外，比如右下角）。</p><p>拖面板右下角的 <b>◢</b> 调整大小，双击 ◢ 恢复默认大小。位置和大小会记住。</p>",
+  "wn_nav17_t": "← → 换图",
+  "wn_nav17": "<p>按键盘的 <b>←</b> / <b>→</b> 换到上一张 / 下一张图（PageUp / PageDown 仍可用）。</p><p>图片区域左右两侧也有 <b>‹ ›</b> 按钮可以点。</p>",
+  "wn_save17_t": "进度不会丢",
+  "wn_save17": "<p>每 10 秒、切换窗口、关闭页面时都会自动保存到本机。重新打开（包括换成新版本）会<b>直接恢复</b>，不再询问。</p><p>换电脑或清除浏览器数据前，仍建议 <b>Ctrl+S</b> 保存项目文件做备份。</p>",
+  "wn_update17_t": "自动更新",
+  "wn_update17": "<p>网页版有新版本时，右下角会提示「立即更新」：先保存进度，再刷新，工作会自动接上。</p>"
+ },
+ "zh-Hant": {
+  "c27_recovered": "已自動恢復上次未儲存的工作（{time}）。",
+  "c27_recoverFailed": "上次的工作暫時沒能恢復；備份仍保留，重新整理頁面可再試。",
+  "c27_updT": "新版本 v{v}",
+  "c27_updReady": "新版本已就緒。你的進度已自動儲存，更新後會自動接上。",
+  "c27_updFile": "網頁版已自動更新。本地 HTML 檔案需要換成新檔案——在同一瀏覽器開啟新檔案，會自動接上現在的進度。",
+  "c27_updNow": "立即更新",
+  "c27_openWeb": "開啟網頁版",
+  "c27_later": "稍後",
+  "c27_saving": "正在儲存進度…",
+  "c27_iosT": "建議新增到主螢幕",
+  "c27_iosBody": "iPhone / iPad 上請點 Safari 的「分享 → 新增到主螢幕」，以後從主螢幕圖示開啟。直接在 Safari 裡用的網站，7 天不開啟時系統可能清掉本機儲存的進度。",
+  "c27_gotIt": "知道了",
+  "c27_gripTip": "拖動調整大小；雙擊恢復預設大小",
+  "wn_hello17_t": "Counting Helper 更新啦！",
+  "wn_hello17": "<p>這一版：面板<b>可拖到任何地方、可調大小</b>，<b>← → 鍵換圖</b>，進度<b>自動儲存、自動恢復</b>，有新版本會<b>自動提示</b>。</p>",
+  "wn_free17_t": "面板隨意擺放",
+  "wn_free17": "<p>拖動面板的標題欄，可以把它放到窗口裡任何位置（包括圖片區域外，比如右下角）。</p><p>拖面板右下角的 <b>◢</b> 調整大小，雙擊 ◢ 恢復預設大小。位置和大小會記住。</p>",
+  "wn_nav17_t": "← → 換圖",
+  "wn_nav17": "<p>按鍵盤的 <b>←</b> / <b>→</b> 換到上一張 / 下一張圖（PageUp / PageDown 仍可用）。</p><p>圖片區域左右兩側也有 <b>‹ ›</b> 按鈕可以點。</p>",
+  "wn_save17_t": "進度不會丟",
+  "wn_save17": "<p>每 10 秒、切換視窗、關閉頁面時都會自動儲存到本機。重新開啟（包括換成新版本）會<b>直接恢復</b>，不再詢問。</p><p>換電腦或清除瀏覽器資料前，仍建議 <b>Ctrl+S</b> 儲存專案檔案做備份。</p>",
+  "wn_update17_t": "自動更新",
+  "wn_update17": "<p>網頁版有新版本時，右下角會提示「立即更新」：先儲存進度，再重新整理，工作會自動接上。</p>"
+ },
+ "en": {
+  "c27_recovered": "Your unsaved work from last time ({time}) was restored automatically.",
+  "c27_recoverFailed": "Last session's work could not be restored yet. The backup is kept; reload the page to try again.",
+  "c27_updT": "New version v{v}",
+  "c27_updReady": "A new version is ready. Your progress is saved automatically and will continue after the update.",
+  "c27_updFile": "The web version has updated itself. A local HTML file must be replaced with the new file; open the new file in the same browser and your progress continues automatically.",
+  "c27_updNow": "Update now",
+  "c27_openWeb": "Open web version",
+  "c27_later": "Later",
+  "c27_saving": "Saving progress…",
+  "c27_iosT": "Add to Home Screen",
+  "c27_iosBody": "On iPhone / iPad, tap Safari's Share → Add to Home Screen and open the app from that icon. For sites used directly in Safari, iOS may delete locally saved progress after 7 days without use.",
+  "c27_gotIt": "Got it",
+  "c27_gripTip": "Drag to resize; double-click to restore the default size",
+  "wn_hello17_t": "Counting Helper has been updated!",
+  "wn_hello17": "<p>New: panels can be <b>moved anywhere and resized</b>, <b>← → switch images</b>, progress is <b>saved and restored automatically</b>, and you are <b>notified of new versions</b>.</p>",
+  "wn_free17_t": "Place panels anywhere",
+  "wn_free17": "<p>Drag a panel's title bar to put it anywhere in the window, including outside the image area (e.g. the bottom-right corner).</p><p>Drag <b>◢</b> at the panel's bottom-right corner to resize it; double-click ◢ to restore the default size. Position and size are remembered.</p>",
+  "wn_nav17_t": "← → switch images",
+  "wn_nav17": "<p>Press <b>←</b> / <b>→</b> for the previous / next image (PageUp / PageDown still work).</p><p>There are also <b>‹ ›</b> buttons on the left and right of the image area.</p>",
+  "wn_save17_t": "Progress is never lost",
+  "wn_save17": "<p>Work is saved on this device every 10 s, when you switch windows and when the page closes. Reopening (including a new version) <b>restores it directly</b> without asking.</p><p>Before changing computers or clearing browser data, still press <b>Ctrl+S</b> to keep a project file as a backup.</p>",
+  "wn_update17_t": "Automatic updates",
+  "wn_update17": "<p>When a new web version is available, a card at the bottom right offers “Update now”: progress is saved first, then the page reloads and your work continues.</p>"
+ },
+ "es": {
+  "c27_recovered": "Se restauró automáticamente el trabajo sin guardar de la última vez ({time}).",
+  "c27_recoverFailed": "Aún no se pudo restaurar el trabajo anterior. La copia se conserva; recargue la página para intentarlo de nuevo.",
+  "c27_updT": "Nueva versión v{v}",
+  "c27_updReady": "Hay una nueva versión lista. Su progreso se guarda automáticamente y continuará tras la actualización.",
+  "c27_updFile": "La versión web ya se actualizó. Un archivo HTML local debe sustituirse por el nuevo; ábralo en el mismo navegador y el progreso continuará automáticamente.",
+  "c27_updNow": "Actualizar ahora",
+  "c27_openWeb": "Abrir versión web",
+  "c27_later": "Más tarde",
+  "c27_saving": "Guardando progreso…",
+  "c27_iosT": "Añadir a la pantalla de inicio",
+  "c27_iosBody": "En iPhone / iPad, toque Compartir → Añadir a pantalla de inicio en Safari y abra la app desde ese icono. En sitios usados directamente en Safari, iOS puede borrar el progreso guardado tras 7 días sin uso.",
+  "c27_gotIt": "Entendido",
+  "c27_gripTip": "Arrastre para cambiar el tamaño; doble clic para el tamaño predeterminado",
+  "wn_hello17_t": "¡Counting Helper se ha actualizado!",
+  "wn_hello17": "<p>Novedades: paneles <b>movibles a cualquier lugar y redimensionables</b>, <b>← → cambian de imagen</b>, el progreso se <b>guarda y restaura automáticamente</b> y se <b>avisa de nuevas versiones</b>.</p>",
+  "wn_free17_t": "Paneles donde quiera",
+  "wn_free17": "<p>Arrastre la barra de título de un panel para colocarlo en cualquier parte de la ventana, también fuera del área de imagen (p. ej., abajo a la derecha).</p><p>Arrastre <b>◢</b> en la esquina inferior derecha para cambiar el tamaño; doble clic en ◢ para restaurarlo. La posición y el tamaño se recuerdan.</p>",
+  "wn_nav17_t": "← → cambian de imagen",
+  "wn_nav17": "<p>Pulse <b>←</b> / <b>→</b> para la imagen anterior / siguiente (PageUp / PageDown siguen funcionando).</p><p>También hay botones <b>‹ ›</b> a los lados del área de imagen.</p>",
+  "wn_save17_t": "El progreso no se pierde",
+  "wn_save17": "<p>El trabajo se guarda en este dispositivo cada 10 s, al cambiar de ventana y al cerrar la página. Al volver a abrir (incluida una versión nueva) <b>se restaura directamente</b>, sin preguntar.</p><p>Antes de cambiar de equipo o borrar datos del navegador, pulse <b>Ctrl+S</b> para guardar un archivo de proyecto como copia.</p>",
+  "wn_update17_t": "Actualización automática",
+  "wn_update17": "<p>Cuando hay una nueva versión web, una tarjeta abajo a la derecha ofrece «Actualizar ahora»: primero se guarda el progreso, luego se recarga y el trabajo continúa.</p>"
+ },
+ "pt": {
+  "c27_recovered": "O trabalho não salvo da última vez ({time}) foi restaurado automaticamente.",
+  "c27_recoverFailed": "Ainda não foi possível restaurar o trabalho anterior. A cópia foi mantida; recarregue a página para tentar de novo.",
+  "c27_updT": "Nova versão v{v}",
+  "c27_updReady": "Uma nova versão está pronta. Seu progresso é salvo automaticamente e continuará após a atualização.",
+  "c27_updFile": "A versão web já foi atualizada. Um arquivo HTML local precisa ser trocado pelo novo; abra o novo arquivo no mesmo navegador e o progresso continua automaticamente.",
+  "c27_updNow": "Atualizar agora",
+  "c27_openWeb": "Abrir versão web",
+  "c27_later": "Depois",
+  "c27_saving": "Salvando progresso…",
+  "c27_iosT": "Adicionar à Tela de Início",
+  "c27_iosBody": "No iPhone / iPad, toque em Compartilhar → Adicionar à Tela de Início no Safari e abra o app por esse ícone. Em sites usados diretamente no Safari, o iOS pode apagar o progresso salvo após 7 dias sem uso.",
+  "c27_gotIt": "Entendi",
+  "c27_gripTip": "Arraste para redimensionar; clique duas vezes para o tamanho padrão",
+  "wn_hello17_t": "O Counting Helper foi atualizado!",
+  "wn_hello17": "<p>Novidades: painéis <b>movidos para qualquer lugar e redimensionáveis</b>, <b>← → trocam de imagem</b>, o progresso é <b>salvo e restaurado automaticamente</b> e há <b>aviso de novas versões</b>.</p>",
+  "wn_free17_t": "Painéis onde quiser",
+  "wn_free17": "<p>Arraste a barra de título de um painel para colocá-lo em qualquer ponto da janela, inclusive fora da área da imagem (p. ex., canto inferior direito).</p><p>Arraste <b>◢</b> no canto inferior direito para redimensionar; clique duas vezes em ◢ para restaurar. Posição e tamanho são lembrados.</p>",
+  "wn_nav17_t": "← → trocam de imagem",
+  "wn_nav17": "<p>Pressione <b>←</b> / <b>→</b> para a imagem anterior / seguinte (PageUp / PageDown continuam funcionando).</p><p>Também há botões <b>‹ ›</b> nas laterais da área da imagem.</p>",
+  "wn_save17_t": "O progresso não se perde",
+  "wn_save17": "<p>O trabalho é salvo neste dispositivo a cada 10 s, ao trocar de janela e ao fechar a página. Ao reabrir (inclusive uma nova versão) ele é <b>restaurado diretamente</b>, sem perguntar.</p><p>Antes de trocar de computador ou limpar dados do navegador, pressione <b>Ctrl+S</b> para guardar um arquivo de projeto como cópia.</p>",
+  "wn_update17_t": "Atualização automática",
+  "wn_update17": "<p>Quando há uma nova versão web, um cartão no canto inferior direito oferece “Atualizar agora”: o progresso é salvo, a página recarrega e o trabalho continua.</p>"
+ },
+ "ja": {
+  "c27_recovered": "前回保存されていなかった作業（{time}）を自動的に復元しました。",
+  "c27_recoverFailed": "前回の作業をまだ復元できませんでした。バックアップは残っています。ページを再読み込みすると再試行します。",
+  "c27_updT": "新しいバージョン v{v}",
+  "c27_updReady": "新しいバージョンの準備ができました。進捗は自動保存され、更新後もそのまま続けられます。",
+  "c27_updFile": "Web 版は自動的に更新されました。ローカルの HTML ファイルは新しいファイルに置き換えてください。同じブラウザーで開けば進捗は自動的に引き継がれます。",
+  "c27_updNow": "今すぐ更新",
+  "c27_openWeb": "Web 版を開く",
+  "c27_later": "後で",
+  "c27_saving": "進捗を保存しています…",
+  "c27_iosT": "ホーム画面に追加してください",
+  "c27_iosBody": "iPhone / iPad では Safari の「共有 → ホーム画面に追加」を押し、以後はそのアイコンから開いてください。Safari で直接使うサイトは、7 日間使わないと端末に保存した進捗が削除されることがあります。",
+  "c27_gotIt": "了解",
+  "c27_gripTip": "ドラッグでサイズ変更、ダブルクリックで既定のサイズ",
+  "wn_hello17_t": "Counting Helper が更新されました！",
+  "wn_hello17": "<p>今回：パネルを<b>どこにでも移動・サイズ変更</b>、<b>← → で画像切り替え</b>、進捗の<b>自動保存・自動復元</b>、新バージョンの<b>自動通知</b>。</p>",
+  "wn_free17_t": "パネルを自由に配置",
+  "wn_free17": "<p>パネルのタイトルバーをドラッグすると、ウィンドウ内のどこにでも置けます（画像領域の外、例えば右下も可）。</p><p>右下の <b>◢</b> をドラッグしてサイズ変更、◢ をダブルクリックで既定のサイズに戻ります。位置とサイズは記憶されます。</p>",
+  "wn_nav17_t": "← → で画像切り替え",
+  "wn_nav17": "<p><b>←</b> / <b>→</b> キーで前 / 次の画像へ（PageUp / PageDown も使えます）。</p><p>画像領域の左右にも <b>‹ ›</b> ボタンがあります。</p>",
+  "wn_save17_t": "進捗は失われません",
+  "wn_save17": "<p>10 秒ごと、ウィンドウ切り替え時、ページを閉じるときに端末へ自動保存します。再度開くと（新バージョンでも）確認なしで<b>そのまま復元</b>します。</p><p>PC を替える前やブラウザーのデータを消す前は、<b>Ctrl+S</b> でプロジェクトファイルを保存しておくことをお勧めします。</p>",
+  "wn_update17_t": "自動更新",
+  "wn_update17": "<p>Web 版に新しいバージョンがあると、右下に「今すぐ更新」が表示されます。先に進捗を保存してから再読み込みし、作業はそのまま続きます。</p>"
+ },
+ "ko": {
+  "c27_recovered": "지난번 저장하지 않은 작업({time})을 자동으로 복원했습니다.",
+  "c27_recoverFailed": "지난 작업을 아직 복원하지 못했습니다. 백업은 남아 있으니 페이지를 새로 고쳐 다시 시도하세요.",
+  "c27_updT": "새 버전 v{v}",
+  "c27_updReady": "새 버전이 준비되었습니다. 진행 상황은 자동 저장되며 업데이트 후 그대로 이어집니다.",
+  "c27_updFile": "웹 버전은 자동으로 업데이트되었습니다. 로컬 HTML 파일은 새 파일로 바꿔야 하며, 같은 브라우저에서 새 파일을 열면 진행 상황이 자동으로 이어집니다.",
+  "c27_updNow": "지금 업데이트",
+  "c27_openWeb": "웹 버전 열기",
+  "c27_later": "나중에",
+  "c27_saving": "진행 상황 저장 중…",
+  "c27_iosT": "홈 화면에 추가하세요",
+  "c27_iosBody": "iPhone / iPad에서는 Safari의 공유 → 홈 화면에 추가를 누르고, 이후 그 아이콘으로 여세요. Safari에서 바로 사용하는 사이트는 7일 동안 사용하지 않으면 기기에 저장된 진행 상황이 삭제될 수 있습니다.",
+  "c27_gotIt": "확인",
+  "c27_gripTip": "드래그하여 크기 조절, 두 번 클릭하면 기본 크기",
+  "wn_hello17_t": "Counting Helper가 업데이트되었습니다!",
+  "wn_hello17": "<p>이번 버전: 패널을 <b>어디로든 옮기고 크기 조절</b>, <b>← → 로 이미지 전환</b>, 진행 상황 <b>자동 저장·자동 복원</b>, 새 버전 <b>자동 알림</b>.</p>",
+  "wn_free17_t": "패널을 원하는 곳에",
+  "wn_free17": "<p>패널 제목 표시줄을 드래그하면 창 안 어디에나 둘 수 있습니다(이미지 영역 밖, 예: 오른쪽 아래 포함).</p><p>오른쪽 아래 <b>◢</b>를 드래그해 크기를 조절하고, ◢를 두 번 클릭하면 기본 크기로 돌아갑니다. 위치와 크기는 기억됩니다.</p>",
+  "wn_nav17_t": "← → 로 이미지 전환",
+  "wn_nav17": "<p><b>←</b> / <b>→</b> 키로 이전 / 다음 이미지로 이동합니다(PageUp / PageDown도 계속 사용 가능).</p><p>이미지 영역 양옆에도 <b>‹ ›</b> 버튼이 있습니다.</p>",
+  "wn_save17_t": "진행 상황은 사라지지 않습니다",
+  "wn_save17": "<p>10초마다, 창을 전환할 때, 페이지를 닫을 때 기기에 자동 저장합니다. 다시 열면(새 버전 포함) 묻지 않고 <b>바로 복원</b>합니다.</p><p>컴퓨터를 바꾸거나 브라우저 데이터를 지우기 전에는 <b>Ctrl+S</b>로 프로젝트 파일을 백업해 두세요.</p>",
+  "wn_update17_t": "자동 업데이트",
+  "wn_update17": "<p>웹 버전에 새 버전이 있으면 오른쪽 아래에 「지금 업데이트」가 표시됩니다. 먼저 진행 상황을 저장한 뒤 새로 고치며, 작업은 그대로 이어집니다.</p>"
+ }
+};
+  for (const [lang, d] of Object.entries(add)) {
+    const L = I18N[lang];
+    for (const [k, v] of Object.entries(d)) { if (k[0] === '+') L[k.slice(1)] = (L[k.slice(1)] || []).concat(v); else if (k[0] !== '_') L[k] = v; }
+  }
+  // 换图键：提示框与文件夹面板的说明里 PageUp / PageDown → ← / →（PageUp / PageDown 仍可用）
+  const rep = (x) => typeof x === 'string' ? x.replace('PageUp / PageDown', '← / →') : x;
+  for (const L of Object.values(I18N)) {
+    if (Array.isArray(L.hintSections)) for (const sec of L.hintSections) if (Array.isArray(sec[1])) for (const row of sec[1]) row[0] = rep(row[0]);
+    if (Array.isArray(L.c13_h_folders)) L.c13_h_folders = L.c13_h_folders.map(rep);
+  }
+})();
+
 // ===== util.js =====
 // ---------------------------------------------------------------------------
 // util.js — 通用工具函数
@@ -16599,6 +16813,24 @@ async function saveBlobAs(blob, suggestedName, type, opt) {
 }
 
 // ---- 本机持久化（偏好：localStorage；自动备份：IndexedDB） ---------------------
+// v1.4.17：请浏览器把本机数据设为「持久」（存储紧张时不自动清除）。只在网页版（https）调用：
+// 实测 Chromium 对 file:// 页面调用 persist() / persisted() 之后，同一会话中新写入的 localStorage
+// 在刷新时有一部分会丢失（Playwright + Chromium，刷新 8 次丢 2–4 次；https 来源 0 次）。
+function requestPersistentStorage() {
+  try { if (location.protocol === 'https:' && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* 忽略 */ }
+}
+
+// v1.4.17：「下次自动接上的项目」同时记在 IndexedDB（事务写入，可靠）与 localStorage。
+// 实测本地 HTML 刷新得很快时（如「立即更新」），Chromium 偶尔丢掉刚写入的 localStorage；以 IndexedDB 为准。
+function setLibOpen(pid) {
+  prefs.set('libOpen', pid);
+  return idb.set('libOpen', pid == null ? null : pid);
+}
+async function getLibOpen() {
+  const v = await idb.get('libOpen');
+  return v !== undefined ? v : prefs.get('libOpen', null);   // 旧版本只写过 localStorage
+}
+
 const prefs = {
   get(key, def) {
     try { const v = localStorage.getItem('ct.' + key); return v === null ? def : JSON.parse(v); } catch (e) { return def; }
@@ -16739,12 +16971,13 @@ const TOUR_STEPS = [
 ];
 
 // v1.4.14：版本更新后第一次打开时，用同样的箭头引导展示新功能（「新功能导览」）；新用户先看普通教程
-const WHATSNEW_VER = '1.4.16';
+const WHATSNEW_VER = '1.4.17';
 const WHATSNEW_STEPS = [
-  { key: 'hello16', emoji: '🎉' },
-  { key: 'oocyst16', emoji: '🔴', target: ['[data-cmd="toggleAi"]'] },
-  { key: 'batch16', emoji: '🗂', target: ['[data-cmd="toggleAi"]'] },
-  { key: 'help16', emoji: '⌨', target: ['[data-cmd="help"]'] }
+  { key: 'hello17', emoji: '🎉' },
+  { key: 'free17', emoji: '🪟', target: ['#folderPanel', '[data-cmd="toggleFolders"]'] },
+  { key: 'nav17', emoji: '↔', target: ['#navNext'] },
+  { key: 'save17', emoji: '💾', target: ['#stSaved'] },
+  { key: 'update17', emoji: '⬆️' }
 ];
 const tour = { i: -1, el: null, ring: null, card: null, target: null, steps: TOUR_STEPS, wn: false };
 
@@ -19006,7 +19239,7 @@ function initStackBar() {
 // 命令是纯数据（可序列化为 JSON），随项目文件一起保存，重新打开项目后仍可撤回。
 // 坐标单位：图片原始像素。尺寸单位："u" = max(图宽, 图高)/1000 像素。
 // ---------------------------------------------------------------------------
-const APP_VERSION = '1.4.16';
+const APP_VERSION = '1.4.17';
 const FORMAT_ID = 'counting-tool-project';          // v1.0：单张图片的 .mark.json
 const WS_FORMAT_ID = 'counting-tool-workspace';     // v1.1 起：多图项目 .mark.zip
 const WS_FORMAT_VERSION = 5;   // v1.3：图形对象 shape、标记单独大小 mw/mh、图层顺序、锁定
@@ -19585,7 +19818,7 @@ function freeStageRects() {
   const st = $('#stage');
   if (!st) return [];
   const sr = st.getBoundingClientRect();
-  const obs = $$('.floating-panel, #folderPanel, #hintBox, #toolsPanel, #aiPanel, #stackBar').filter((el, i, a) => a.indexOf(el) === i && !el.hidden && el.offsetParent)
+  const obs = $$('.floating-panel, #folderPanel, #hintBox, #toolsPanel, #aiPanel, #stackBar').filter((el, i, a) => a.indexOf(el) === i && !el.hidden && el.getClientRects().length)   // v1.4.17：fixed 定位的面板 offsetParent 为 null
     .map(el => { const r = el.getBoundingClientRect(); return { x: r.left - sr.left - 6, y: r.top - sr.top - 6, w: r.width + 12, h: r.height + 12 }; })
     .filter(o => o.w > 0 && o.h > 0);
   if (!obs.length) return [];
@@ -25274,6 +25507,24 @@ function navigateImage(delta) {
   if (next && next.id !== state.activeId) activateImage(next.id);
 }
 
+// v1.4.17：图片区域左右两侧的 ‹ › 按钮（上一张 / 下一张）；只有 1 张图时隐藏，到头时变灰
+function updateNavArrows() {
+  const p = $('#navPrev'), n = $('#navNext');
+  if (!p || !n) return;
+  if (!updateNavArrows.bound) {
+    updateNavArrows.bound = true;
+    for (const [b, d] of [[p, -1], [n, 1]]) {
+      b.addEventListener('pointerdown', (e) => e.stopPropagation());
+      b.addEventListener('click', (e) => { e.stopPropagation(); navigateImage(d); b.blur(); });
+    }
+  }
+  const list = state.ws ? orderedEntries() : [];
+  const i = list.findIndex(e => e.id === state.activeId);
+  const show = list.length > 1;
+  p.hidden = n.hidden = !show;
+  if (show) { p.disabled = i <= 0; n.disabled = i < 0 || i >= list.length - 1; }
+}
+
 function deleteImage(id) {
   const ws = state.ws;
   const e = ws && ws.images[id];
@@ -25321,7 +25572,7 @@ async function replaceWorkspace(ws, activeId) {
   lastRename = null;   // v1.4.10.1：撤销批量命名只对本项目有效
   if (typeof orgUndo !== 'undefined') { orgUndo = null; if (orgSel) orgSel.clear(); }   // v1.4.10.6
   state.libId = null;      // v1.4.10.6：本机项目库 / 文件夹（打开后由调用者重新设置）
-  prefs.set('libOpen', null);   // v1.4.11：打开别的项目 / 新建后，下次不再自动接上原项目
+  setLibOpen(null);   // v1.4.11：打开别的项目 / 新建后，下次不再自动接上原项目（IndexedDB 写入按顺序排队，之后的 setLibOpen(pid) 在它后面）
   if ($('#dropContinue')) $('#dropContinue').remove();
   state.dirHandle = null;
   releaseCurrentImage();
@@ -26526,6 +26777,8 @@ function onKeyDown(e) {
   }
   if (key === 'delete' || key === 'backspace') { e.preventDefault(); deleteSelected(); return; }
   // v1.4.10：单键快捷键可自定义（keys.js）
+  // v1.4.17：焦点在下拉框 / 滑块上时，方向键留给它们
+  if (key.startsWith('arrow') && e.target && /^(SELECT|INPUT)$/.test(e.target.tagName)) return;
   const act = keyActionFor(e);
   if (act) { e.preventDefault(); runKeyAction(act); return; }
   if (/^[1-9]$/.test(key) && state.doc) {
@@ -26609,7 +26862,7 @@ const OPEN_TYPES = [{
     'application/json': ['.json']
   }
 }];
-const AUTOSAVE_MS = 30000;
+const AUTOSAVE_MS = 10000;   // v1.4.17：30 s → 10 s（另在切走 / 关闭页面、更新前立即保存）
 const MIME_EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/bmp': 'bmp', 'image/webp': 'webp' };
 let busySaving = false;
 
@@ -26644,7 +26897,8 @@ async function openFiles(files, handles) {
     }
   }
   if (projects.length) {
-    if (isDirty() && !confirm(t('confirmDiscard'))) return;
+    // v1.4.17：打开另一个项目前，当前未保存的工作先存进「我的项目」（与新建项目、从项目库打开相同）
+    if (!(await keepCurrentInLibrary()) && isDirty() && !confirm(t('confirmDiscard'))) return;
     commitTextEditor(true);
     showBusy(true);
     try {
@@ -26970,7 +27224,7 @@ async function newProject() {
   state.fileHandle = null;
   state.fileName = null;
   await replaceWorkspace(null);
-  prefs.set('libOpen', null);
+  await setLibOpen(null);
 }
 
 // ---- 导出 ---------------------------------------------------------------------
@@ -27146,7 +27400,14 @@ function autosaveSignature() {
   return orderedEntries().map(e => e.id + ':' + entryStateId(e)).join(',') + '|' + state.ws.structVersion;
 }
 
-async function autosave() {
+// v1.4.17：同一时间只运行一次；调用方可 await 等它写完（更新 / 刷新前）
+let autosaveRun = null;
+function autosave() {
+  if (autosaveRun) return autosaveRun.then(() => autosaveOnce());
+  autosaveRun = autosaveOnce().catch(e => { console.error(e); }).finally(() => { autosaveRun = null; });
+  return autosaveRun;
+}
+async function autosaveOnce() {
   if (!state.ws || !isDirty()) return;
   const sig = autosaveSignature();
   if (sig === lastAutosaveSig) return;
@@ -27181,8 +27442,22 @@ async function autosave() {
   if (ok) lastAutosaveSig = sig;
 }
 
+// v1.4.17：自动保存要把整个项目写进 IndexedDB（结构化克隆在主线程，大项目几十毫秒）。
+// 只在用户停手 ≥ 3 秒后做，避免「停顿一下再移动就卡一下」；一直不停手时最多推迟 60 秒（切走 / 关闭页面时仍立即保存）。
+const INPUT_QUIET_MS = 3000, AUTOSAVE_MAX_DEFER_MS = 60000;
+let lastUserInput = 0, autosaveDeferredSince = 0, autosaveRetry = null;
+function noteUserInput() { lastUserInput = Date.now(); }
 function autosaveWhenIdle() {
-  if (window.requestIdleCallback) requestIdleCallback(() => autosave(), { timeout: 5000 });
+  if (autosaveRetry) return;   // 已在等用户停手
+  if (!state.ws || !isDirty() || autosaveSignature() === lastAutosaveSig) { autosaveDeferredSince = 0; return; }
+  const now = Date.now();
+  if (!autosaveDeferredSince) autosaveDeferredSince = now;
+  if (now - lastUserInput < INPUT_QUIET_MS && now - autosaveDeferredSince < AUTOSAVE_MAX_DEFER_MS) {
+    autosaveRetry = setTimeout(() => { autosaveRetry = null; autosaveWhenIdle(); }, Math.max(250, INPUT_QUIET_MS - (now - lastUserInput)));
+    return;
+  }
+  autosaveDeferredSince = 0;
+  if (window.requestIdleCallback) requestIdleCallback(() => autosave(), { timeout: 2000 });
   else autosave();
 }
 
@@ -27207,10 +27482,7 @@ async function checkRecovery() {
     await idb.del('recoveryImage');
     return;
   }
-  if (!confirm(t('recover', { time: formatTime(rec.time), name: rec.title || '' }))) {
-    await clearBackup();
-    return;
-  }
+  // v1.4.17：不再询问，直接恢复（以前点「取消」会删掉备份，工作就丢了）；不想要时可新建项目
   try {
     const blobs = {};
     const planes = {};
@@ -27228,12 +27500,13 @@ async function checkRecovery() {
     await replaceWorkspace(ws, rec.meta.activeId);
     state.fileName = rec.fileName || null;
     state.libId = rec.libId || null;
-    if (state.libId) prefs.set('libOpen', state.libId);
+    if (state.libId) await setLibOpen(state.libId);
     backedUpBlobs = new Set(rec.blobIds || []);
-    toast(t('recovered'));
+    toast(t('c27_recovered', { time: formatTime(rec.time) }), 5000);
   } catch (e) {
+    // 恢复失败也不删备份：下次（或新版本）还能再试
     console.error(e);
-    await clearBackup();
+    toast(t('c27_recoverFailed'), 8000);
   }
 }
 
@@ -27267,12 +27540,16 @@ function showSaveNudge(mins) {
 
 function initAutosave() {
   setInterval(autosaveWhenIdle, AUTOSAVE_MS);
+  for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel']) window.addEventListener(ev, noteUserInput, { capture: true, passive: true });
   setInterval(checkSaveReminder, 60000);
   const st = $('#stSaved');
   if (st) st.addEventListener('click', () => { if (isDirty()) saveProject(false); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autosave(); });
+  window.addEventListener('pagehide', () => autosave());
+  // v1.4.17：请浏览器把本机数据设为「持久」，存储紧张时不自动清除（Chrome 对常用网站 / 已安装应用会同意）
+  requestPersistentStorage();
   window.addEventListener('beforeunload', (e) => {
-    if (isDirty()) { autosave(); e.preventDefault(); e.returnValue = ''; }
+    if (isDirty() && !window.__ctReloading) { autosave(); e.preventDefault(); e.returnValue = ''; }
   });
 }
 
@@ -31035,8 +31312,8 @@ const KEY_ACTIONS = [
   { id: 'hide', keys: ['h'], grp: 'view' },
   { id: 'loupe', keys: ['z'], grp: 'view' },
   { id: 'grid', keys: ['g'], grp: 'view' },
-  { id: 'prev', keys: ['pageup'], grp: 'image' },
-  { id: 'next', keys: ['pagedown'], grp: 'image' },
+  { id: 'prev', keys: ['arrowleft', 'pageup'], grp: 'image' },    // v1.4.17：加 ← →
+  { id: 'next', keys: ['arrowright', 'pagedown'], grp: 'image' },
   { id: 'rotL', keys: ['['], grp: 'image' },
   { id: 'rotR', keys: [']'], grp: 'image' },
   { id: 'tally', keys: [], grp: 'image' }
@@ -31092,6 +31369,8 @@ function keyLabel(k) {
   if (!k) return '—';
   if (k === 'pageup') return 'PageUp';
   if (k === 'pagedown') return 'PageDown';
+  const arrows = { arrowleft: '←', arrowright: '→', arrowup: '↑', arrowdown: '↓' };
+  if (arrows[k]) return arrows[k];
   if (k.length === 1) return k.toUpperCase();
   return k[0].toUpperCase() + k.slice(1);
 }
@@ -32064,6 +32343,8 @@ async function renameProjectUI() {
 // ---------------------------------------------------------------------------
 const LIB_INDEX = 'lib:index';
 const libWritten = new Map();   // 项目 id → WeakSet(已写入的 Blob / 平面数组)，避免重复写图片
+// v1.4.17：项目 id → 上次写入的图片键列表。自动保存不必每次把整个旧记录从 IndexedDB 读回（反序列化在主线程，大项目约 10–30 ms，停顿后移动鼠标会卡一下）
+const libKeysCache = new Map();
 
 const libIndex = async () => (await idb.get(LIB_INDEX)) || [];
 const libKey = (pid, kind, id) => `lib:${pid}:${kind}:${id}`;
@@ -32117,10 +32398,12 @@ async function saveToLibrary(opts) {
       keys.push(k);
       if (!done.has(a.blob)) { if (!(await idb.set(k, a.blob))) throw new Error('storage'); done.add(a.blob); }
     }
-    const old = await idb.get(`lib:${pid}:meta`);
+    let oldKeys = libKeysCache.get(pid);
+    if (!oldKeys) { const old = await idb.get(`lib:${pid}:meta`); oldKeys = old && old.keys ? old.keys : []; }
     if (!(await idb.set(`lib:${pid}:meta`, { meta: serializeWorkspace(), keys }))) throw new Error('storage');
+    libKeysCache.set(pid, keys);
     // 删掉已不在项目中的图片
-    if (old && old.keys) { const keep = new Set(keys); for (const k of old.keys) if (!keep.has(k)) await idb.del(k); }
+    { const keep = new Set(keys); for (const k of oldKeys) if (!keep.has(k)) await idb.del(k); }
     rec.time = Date.now();
     rec.images = orderedEntries().length;
     const idx = await libIndex();
@@ -32128,8 +32411,8 @@ async function saveToLibrary(opts) {
     if (i >= 0) idx[i] = rec; else idx.unshift(rec);
     await idb.set(LIB_INDEX, idx);
     state.libId = pid;
-    prefs.set('libOpen', pid);   // v1.4.11：下次打开（包括新版本）自动接上
-    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* 忽略 */ }
+    await setLibOpen(pid);   // v1.4.11：下次打开（包括新版本）自动接上
+    requestPersistentStorage();
     // 项目没有对应的文件 / 文件夹时，本机项目库就是它的「保存位置」
     if (!opts.auto || (!state.fileHandle && !state.dirHandle)) { markProjectSaved(); await clearBackup(); }
     if (!opts.auto) toast(t('c15_libSaved', { name: rec.name }), 3000);
@@ -32168,7 +32451,7 @@ async function openFromLibrary(pid) {
     const ws = buildWorkspace(data.meta, se => blobs[se.id], am => assets[am.id], se => planes[se.id]);
     await replaceWorkspace(ws, data.meta.activeId);
     state.libId = pid;
-    prefs.set('libOpen', pid);
+    await setLibOpen(pid);
     state.fileHandle = null;
     state.dirHandle = null;
     state.fileName = rec.name;
@@ -32177,6 +32460,7 @@ async function openFromLibrary(pid) {
     for (const e of orderedEntries()) { done.add(e.blob); if (e.planes) done.add(e.planes); }
     for (const a of Object.values(state.ws.assets || {})) done.add(a.blob);
     libWritten.set(pid, done);
+    libKeysCache.set(pid, data.keys || []);
     markProjectSaved();
     toast(t('c15_libOpened', { name: rec.name }));
   } catch (err) {
@@ -32193,6 +32477,7 @@ async function deleteFromLibrary(pid) {
   await idb.del(`lib:${pid}:meta`);
   await idb.set(LIB_INDEX, (await libIndex()).filter(r => r.id !== pid));
   libWritten.delete(pid);
+  libKeysCache.delete(pid);
   if (state.libId === pid) state.libId = null;
 }
 
@@ -32331,7 +32616,7 @@ function pickDirFiles(cb) {
 }
 
 async function loadFolderProject(pjBytes, get, name) {
-  if (isDirty() && !confirm(t('confirmDiscard'))) return;
+  if (!(await keepCurrentInLibrary()) && isDirty() && !confirm(t('confirmDiscard'))) return;
   commitTextEditor(true);
   showBusy(true);
   try {
@@ -32438,7 +32723,7 @@ async function autoContinue() {
   if (state.ws && orderedEntries().length) return;
   const idx = await libIndex();
   if (!idx.length) return;
-  const pid = prefs.get('libOpen', null);
+  const pid = await getLibOpen();
   if (pid && idx.some(r => r.id === pid)) {
     await openFromLibrary(pid);
     const rec = idx.find(r => r.id === pid);
@@ -33960,7 +34245,7 @@ async function learnEntry(e, cats, force) {
     added.push(cat.name);
   }
   await idb.set('lsamp:index', idx);
-  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (err) { /* 忽略 */ }
+  requestPersistentStorage();
   return added;
 }
 // 取消 ✓：从学习集中去掉这张图
@@ -34992,15 +35277,53 @@ function initTemplates() {
 const floating = {};
 
 // anchor: 'bl' = 以左下角定位；'tr' = 以右上角定位
+// v1.4.17：电脑上面板用 position: fixed，可以拖到图片区域外（整个窗口内任意位置）；右下角 ◢ 拖动调整大小。
+//   位置 pos 仍记成相对图片区域某个角的距离（可为负 = 在图片区域外），大小记在 'size.'+key；手机布局不变。
 function makeFloating(panel, key, anchor, defPos, defaultOpen) {
   const stage = $('#stage');
   const head = $('.fp-head', panel);
   const def = defPos || { a: 12, b: 12 };
   let pos = Object.assign({}, def, prefs.get('pos.' + key, {}));
+  let size = prefs.get('size.' + key, null);
+  const free = () => !isMobile();
+  const vw = () => document.documentElement.clientWidth, vh = () => document.documentElement.clientHeight;
+  // 由 pos 算出窗口坐标（左上角）。电脑上拖动过的面板记在 pos.v：相对窗口最近的角（不随图片区域变化而移动）
+  const toRect = (w, h) => {
+    if (free() && pos.v) return { left: pos.v.h === 'l' ? pos.v.x : vw() - pos.v.x - w, top: pos.v.v === 't' ? pos.v.y : vh() - pos.v.y - h };
+    const S = stage.getBoundingClientRect();
+    return anchor === 'bl' ? { left: S.left + pos.a, top: S.bottom - pos.b - h } : { left: S.right - pos.a - w, top: S.top + pos.b };
+  };
+  const fromRect = (left, top, w, h) => {
+    const S = stage.getBoundingClientRect();
+    if (anchor === 'bl') { pos.a = Math.round(left - S.left); pos.b = Math.round(S.bottom - top - h); }
+    else { pos.a = Math.round(S.right - left - w); pos.b = Math.round(top - S.top); }
+    if (!free()) return;
+    const W = vw(), H = vh(), L = left + w / 2 < W / 2, T = top + h / 2 < H / 2;
+    pos.v = { h: L ? 'l' : 'r', x: Math.round(L ? left : W - left - w), v: T ? 't' : 'b', y: Math.round(T ? top : H - top - h) };
+  };
+  const applySize = () => {
+    const on = free() && size && !panel.classList.contains('collapsed');
+    panel.classList.toggle('sized', !!on);
+    panel.style.width = on ? size.w + 'px' : '';
+    panel.style.height = on ? size.h + 'px' : '';
+  };
   const apply = () => {
     if (panel.hidden) return;
-    const sw = stage.clientWidth, sh = stage.clientHeight;
+    applySize();
+    panel.classList.toggle('fp-free', free());
+    // 没拖动过的面板和以前一样留在图片区域内（高度不超过图片区域）；拖动过的可在整个窗口内
+    panel.style.maxHeight = free() && !panel.classList.contains('sized') ? Math.max(120, (pos.v ? vh() - 12 : stage.clientHeight - 24)) + 'px' : '';
     const w = panel.offsetWidth, h = panel.offsetHeight;
+    if (free()) {
+      // 只夹取显示位置，不改写记住的位置
+      const r = toRect(w, h);
+      const B = pos.v ? { left: 0, top: 0, right: vw(), bottom: vh() } : stage.getBoundingClientRect();
+      panel.style.left = clamp(r.left, B.left, Math.max(B.left, B.right - w)) + 'px';
+      panel.style.top = clamp(r.top, B.top, Math.max(B.top, B.bottom - h)) + 'px';
+      panel.style.right = 'auto'; panel.style.bottom = 'auto';
+      return;
+    }
+    const sw = stage.clientWidth, sh = stage.clientHeight;
     // 只夹取显示位置，不改写记住的位置（页面刚载入、布局未完成时舞台暂时偏小，改写会让面板永久偏移）
     const a = clamp(pos.a, 0, Math.max(0, sw - w)), b = clamp(pos.b, 0, Math.max(0, sh - h));
     if (anchor === 'bl') {
@@ -35011,44 +35334,97 @@ function makeFloating(panel, key, anchor, defPos, defaultOpen) {
       panel.style.left = 'auto'; panel.style.bottom = 'auto';
     }
   };
+  // 拖动（标题栏移动 / ◢ 调整大小）的公共部分
+  const drag = (el, e, onMove, onEnd) => {
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    panel.classList.add('moving');
+    const sx = e.clientX, sy = e.clientY;
+    const move = (ev) => onMove(ev.clientX - sx, ev.clientY - sy);
+    const up = () => {
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerup', up);
+      el.removeEventListener('pointercancel', up);
+      panel.classList.remove('moving');
+      onEnd();
+    };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+  };
+  // 保存实际看到的位置
+  const saveShown = () => {
+    const R = panel.getBoundingClientRect();
+    if (free()) fromRect(R.left, R.top, R.width, R.height);
+    else {
+      pos.a = clamp(pos.a, 0, Math.max(0, stage.clientWidth - panel.offsetWidth));
+      pos.b = clamp(pos.b, 0, Math.max(0, stage.clientHeight - panel.offsetHeight));
+    }
+    prefs.set('pos.' + key, pos);
+  };
   head.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || e.target.closest('button, input')) return;
-    e.preventDefault();
+    if (free()) {
+      const R = panel.getBoundingClientRect();   // 从屏幕上看到的位置开始拖
+      drag(head, e, (dx, dy) => {
+        const l = clamp(R.left + dx, 0, Math.max(0, vw() - R.width)), t = clamp(R.top + dy, 0, Math.max(0, vh() - R.height));
+        fromRect(l, t, R.width, R.height); apply();
+      }, saveShown);
+      return;
+    }
     const sw0 = stage.clientWidth, sh0 = stage.clientHeight;
-    pos.a = clamp(pos.a, 0, Math.max(0, sw0 - panel.offsetWidth));   // 从屏幕上看到的位置开始拖
+    pos.a = clamp(pos.a, 0, Math.max(0, sw0 - panel.offsetWidth));
     pos.b = clamp(pos.b, 0, Math.max(0, sh0 - panel.offsetHeight));
-    const sx = e.clientX, sy = e.clientY, oa = pos.a, ob = pos.b;
-    head.setPointerCapture(e.pointerId);
-    panel.classList.add('moving');
-    const move = (ev) => {
-      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+    const oa = pos.a, ob = pos.b;
+    drag(head, e, (dx, dy) => {
       if (anchor === 'bl') { pos.a = oa + dx; pos.b = ob - dy; } else { pos.a = oa - dx; pos.b = ob + dy; }
       apply();
-    };
-    const up = () => {
-      head.removeEventListener('pointermove', move);
-      head.removeEventListener('pointerup', up);
-      head.removeEventListener('pointercancel', up);
-      panel.classList.remove('moving');
-      pos.a = clamp(pos.a, 0, Math.max(0, stage.clientWidth - panel.offsetWidth));   // 保存的是实际放下的位置
-      pos.b = clamp(pos.b, 0, Math.max(0, stage.clientHeight - panel.offsetHeight));
-      prefs.set('pos.' + key, pos);
-    };
-    head.addEventListener('pointermove', move);
-    head.addEventListener('pointerup', up);
-    head.addEventListener('pointercancel', up);
+    }, saveShown);
+  });
+  // 右下角 ◢：拖动改大小（左上角不动），双击恢复默认大小
+  const grip = document.createElement('div');
+  grip.className = 'fp-grip';
+  grip.setAttribute('aria-hidden', 'true');
+  grip.dataset.i18nTitle = 'c27_gripTip';
+  grip.title = t('c27_gripTip');
+  panel.appendChild(grip);
+  grip.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !free()) return;
+    e.stopPropagation();
+    const R = panel.getBoundingClientRect();
+    drag(grip, e, (dx, dy) => {
+      size = { w: Math.round(clamp(R.width + dx, 180, vw() - R.left)), h: Math.round(clamp(R.height + dy, 120, vh() - R.top)) };
+      fromRect(R.left, R.top, size.w, size.h);
+      apply();
+    }, () => {
+      if (size) prefs.set('size.' + key, size);
+      saveShown();
+    });
+  });
+  grip.addEventListener('dblclick', () => {
+    const R = panel.getBoundingClientRect();
+    size = null; prefs.set('size.' + key, null);
+    applySize();
+    fromRect(R.left, R.top, panel.offsetWidth, panel.offsetHeight);
+    apply(); prefs.set('pos.' + key, pos);
   });
   new ResizeObserver(apply).observe(stage);
   new ResizeObserver(apply).observe(panel);
+  window.addEventListener('resize', apply);
   const collapseBtn = $('.fp-collapse', panel);
   const setCollapsed = (c) => {
+    // 电脑上折叠 / 展开时标题栏不动（以左下角定位的面板也是）
+    const R = inited && !panel.hidden && free() ? panel.getBoundingClientRect() : null;
     panel.classList.toggle('collapsed', c);
     collapseBtn.textContent = c ? '▴' : '▾';
     prefs.set('collapsed.' + key, c);
+    if (R && R.width) { applySize(); fromRect(R.left, R.top, panel.offsetWidth, panel.offsetHeight); if (prefs.get('pos.' + key, null)) prefs.set('pos.' + key, pos); }
     apply();
   };
   collapseBtn.addEventListener('click', () => setCollapsed(!panel.classList.contains('collapsed')));
+  let inited = false;
   setCollapsed(!!prefs.get('collapsed.' + key, false));
+  inited = true;
   $('.fp-close', panel).addEventListener('click', () => setPanelOpen(key, false));
   // v1.4.10.1：打开时如果和别的面板重叠（且用户没拖动过它），自动错开；不保存这个位置
   const avoid = () => {
@@ -35068,7 +35444,8 @@ function makeFloating(panel, key, anchor, defPos, defaultOpen) {
       apply();
     }
   };
-  floating[key] = { panel, apply, avoid };
+  const reset = () => { pos = Object.assign({}, def); size = null; prefs.set('pos.' + key, null); prefs.set('size.' + key, null); apply(); };
+  floating[key] = { panel, apply, avoid, reset };
   // 手机上各浮动面板默认收起（与电脑分开记住）
   setPanelOpen(key, prefs.get(layoutKey('open.' + key), isMobile() ? false : defaultOpen !== false));
 }
@@ -36272,9 +36649,10 @@ async function runBatchCount() {
   } catch (err) { console.error(err); toast(t('c16_runFailed', { msg: err.message || err }), 6000); }
   finally {
     if (mode.kind === 'thr') { ac.batch = false; ac.params = P; }
+    // v1.4.17：先回到开始时的图，再结束「忙」状态（以前先结束，回原图的过程中可再次开始）
+    try { await activateImage(startId); } catch (err) { console.error(err); }
     bc.busy = false; taskCard(null);
   }
-  await activateImage(startId);
   if (mode.kind === 'thr') updateAcResult(); else refreshLearnUI();
   toast(t(pk.cancel ? 'c26_bcStopped' : 'c26_bcDone', { n: done, total }), 8000);
 }
@@ -36292,6 +36670,106 @@ function initBatchCount() {
   $('#bcCur').addEventListener('click', () => { const f = state.entry && folderById(state.entry.folderId); if (!f) return; bc.sel = new Set(folderSubtree(f).flatMap(x => x.imageIds).filter(id => bcUsable(state.ws.images[id]))); renderBatchTree(); });
   $('#bcCancel').addEventListener('click', () => $('#batchDialog').close());
   $('#bcGo').addEventListener('click', runBatchCount);
+}
+
+// ===== update.js =====
+// ---------------------------------------------------------------------------
+// update.js — v1.4.17：自动更新提示与 iOS「添加到主屏幕」提示
+//
+// 网页版（https）：Service Worker 每次联网都先取最新文件，下次打开即是新版本；页面一直开着时，
+//   每 30 分钟（以及切回页面时）读取 version.json，发现新版本就在右下角提示「立即更新」：
+//   先等自动保存写完，再刷新；刷新后由 checkRecovery / autoContinue 接上进度。
+// 本地 HTML（file://）：文件不能替换自己，只读取网页版的 version.json，有新版本时提示一次（每个版本一次）。
+// 都是右下角小卡片，不弹窗、不抢焦点（用户要求）。
+// ---------------------------------------------------------------------------
+const UPDATE_CHECK_MS = 30 * 60 * 1000;
+let updateCheckedAt = 0;
+let updateCardFor = null;
+
+function versionNewer(a, b) {   // a 比 b 新？
+  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+
+const isWebApp = () => /^https?:$/.test(location.protocol);
+
+async function fetchLatestVersion() {
+  const url = isWebApp() ? 'version.json' : WEB_APP_URL + 'version.json';
+  const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) return null;
+  const j = await r.json();
+  return j && typeof j.version === 'string' ? j.version : null;
+}
+
+async function checkForUpdate(force) {
+  if (!force && Date.now() - updateCheckedAt < 10 * 60 * 1000) return;
+  updateCheckedAt = Date.now();
+  if (!/^(https?|file):$/.test(location.protocol)) return;
+  let v = null;
+  try { v = await fetchLatestVersion(); } catch (e) { return; }   // 离线 / 网络不通：下次再看
+  if (!v || !versionNewer(v, APP_VERSION) || updateCardFor === v) return;
+  if (!isWebApp() && prefs.get('updSeen', null) === v) return;
+  showUpdateCard(v);
+}
+
+async function reloadForUpdate() {
+  const card = $('#updCard');
+  if (card) $('.upd-msg', card).textContent = t('c27_saving');
+  try { commitTextEditor(true); } catch (e) { /* 忽略 */ }
+  try { await autosave(); } catch (e) { console.error(e); }
+  // 页面打开期间 Service Worker 可能已换新；让它先检查一次
+  try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) { /* 忽略 */ }
+  window.__ctReloading = true;   // 进度已写入本机，不再弹「离开页面」确认
+  location.reload();
+}
+
+function showUpdateCard(v) {
+  updateCardFor = v;
+  let card = $('#updCard');
+  if (card) card.remove();
+  card = document.createElement('div');
+  card.id = 'updCard';
+  card.className = 'temp-warn upd-card';
+  card.setAttribute('role', 'status');
+  const web = isWebApp();
+  card.innerHTML = `<b>⬆️ ${escapeHtml(t('c27_updT', { v }))}</b><div class="small upd-msg">${escapeHtml(t(web ? 'c27_updReady' : 'c27_updFile'))}</div>
+    <div class="temp-warn-btns">${web ? `<button type="button" class="small primary" data-upd="now">${escapeHtml(t('c27_updNow'))}</button>`
+      : `<a class="btn primary small" href="${WEB_APP_URL}" target="_blank" rel="noopener">${escapeHtml(t('c27_openWeb'))}</a>`}
+    <button type="button" class="small" data-upd="later">${escapeHtml(t('c27_later'))}</button></div>`;
+  card.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-upd]');
+    if (!b) return;
+    if (b.dataset.upd === 'now') { b.disabled = true; reloadForUpdate(); return; }
+    if (!web) prefs.set('updSeen', v);
+    card.remove();
+  });
+  document.body.appendChild(card);
+}
+
+// iPhone / iPad 的 Safari：不是从主屏幕打开的网站，7 天没用会被清掉本机数据（WebKit ITP）。提示一次「添加到主屏幕」。
+function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function isStandalone() { return navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
+function showIosHomeTip() {
+  if (!isWebApp() || !isIOS() || isStandalone() || prefs.get('iosHomeOff', false) || $('#iosHomeCard')) return;
+  const card = document.createElement('div');
+  card.id = 'iosHomeCard';
+  card.className = 'temp-warn';
+  card.setAttribute('role', 'status');
+  card.innerHTML = `<b>📲 ${escapeHtml(t('c27_iosT'))}</b><div class="small">${escapeHtml(t('c27_iosBody'))}</div>
+    <div class="temp-warn-btns"><button type="button" class="small" data-ih="off">${escapeHtml(t('c27_gotIt'))}</button></div>`;
+  card.addEventListener('click', (e) => { if (e.target.closest('[data-ih]')) { prefs.set('iosHomeOff', true); card.remove(); } });
+  document.body.appendChild(card);
+}
+
+function initUpdates() {
+  setTimeout(() => checkForUpdate(true), 8000);
+  setInterval(() => checkForUpdate(false), UPDATE_CHECK_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdate(false); });
+  setTimeout(showIosHomeTip, 4000);
 }
 
 // ===== editor.js =====
@@ -37112,6 +37590,7 @@ function updateCoords(p) {
 let lastChips = '';
 function updateStatus() {
   scheduleLiveUpdate();   // v1.4.10：实时小结
+  updateNavArrows();      // v1.4.17
   const doc = state.doc;
   const dirty = isDirty();
   $('#btnUndo').disabled = !state.history.undo.length;
@@ -37531,6 +38010,7 @@ function setLanguage(lang) {
   initInput($('#canvas'));
   initTextEditor($('#textEditor'));
   initAutosave();
+  initUpdates();   // v1.4.17：新版本提示
   updateToolUI();
   updateCursor();
   onDocChanged();
@@ -37550,6 +38030,6 @@ function setLanguage(lang) {
 })();
 
 </script>
-<script>if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script>if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));</script>
 </body>
 </html>
