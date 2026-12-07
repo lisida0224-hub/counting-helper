@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Counting Helper v1.4.17
+  Counting Helper v1.4.18
   Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
   Free for non-commercial research and teaching; may be shared unmodified.
   Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -346,10 +346,18 @@ dialog h2 { margin: 0 0 12px; font-size: 16px; }
 .float-panel.fp-free { position: fixed; max-height: calc(100vh - 12px); }
 .float-panel.sized { max-width: none; max-height: none; min-width: 180px; min-height: 0; }
 .float-panel.sized > .fp-body { flex: 1 1 auto; max-height: none; }
-.fp-grip { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none; z-index: 2;
-  background: linear-gradient(135deg, transparent 50%, var(--muted, #888) 50%, var(--muted, #888) 58%, transparent 58%, transparent 70%, var(--muted, #888) 70%, var(--muted, #888) 78%, transparent 78%); opacity: .7; border-bottom-right-radius: 8px; }
-.fp-grip:hover { opacity: 1; }
-.float-panel.collapsed > .fp-grip, body.mobile .fp-grip { display: none; }
+.fp-grip { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; z-index: 3;
+  background: linear-gradient(135deg, transparent 45%, #b8c0cc 45%, #b8c0cc 53%, transparent 53%, transparent 63%, #b8c0cc 63%, #b8c0cc 71%, transparent 71%, transparent 81%, #b8c0cc 81%, #b8c0cc 89%, transparent 89%); opacity: .75; border-bottom-right-radius: 8px; }
+.fp-grip:hover { opacity: 1; background-color: rgba(61, 139, 253, 0.25); }
+/* v1.4.18：右边、下边也可拖动改大小 */
+.fp-edge { position: absolute; z-index: 2; touch-action: none; }
+.fp-edge-r { top: 8px; right: -3px; bottom: 20px; width: 7px; cursor: ew-resize; }
+.fp-edge-b { left: 8px; right: 20px; bottom: -3px; height: 7px; cursor: ns-resize; }
+.fp-edge:hover { background: rgba(61, 139, 253, 0.35); }
+.float-panel.collapsed > .fp-grip, .float-panel.collapsed > .fp-edge, body.mobile .fp-grip, body.mobile .fp-edge { display: none; }
+/* v1.4.18：对话框也可拖右下角改大小（大小记在本机） */
+dialog.dlg-resizable { resize: both; overflow: auto; min-width: 260px; min-height: 120px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
+body.mobile dialog.dlg-resizable { resize: none; }
 #hintBox { width: 270px; }
 #hintBody { max-height: min(46vh, 420px); font-size: 11.5px; }
 #hintBox.sized #hintBody { max-height: none; }
@@ -1163,21 +1171,16 @@ body.mobile .org-row button, body.mobile .org-row select { min-height: 36px; min
 .proj-menu button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; }
 .proj-menu button small { font-size: 11px; white-space: normal; line-height: 1.3; }
 .proj-menu hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
-.lib-dialog { width: 520px; max-width: 96vw; }
-.lib-list { display: flex; flex-direction: column; gap: 6px; max-height: 55vh; overflow-y: auto; margin: 8px 0; }
-.lib-row { display: flex; align-items: stretch; gap: 4px; }
-.lib-row .lib-open { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 8px 10px; min-width: 0; }
-.lib-row .lib-open b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-.lib-row.cur .lib-open { border-color: var(--accent); background: var(--accent-soft); }
-.lib-row .icon-btn { min-width: 40px; }
 /* 手机工具栏：文件类按钮合并到「项目 ▾」；保存、项目、目镜计数、快速录入显示文字 */
 body.mobile #toolbar [data-cmd="open"], body.mobile #btnSaveAs, body.mobile #btnExportPng, body.mobile #btnExportCsv { display: none; }
-body.mobile #btnSave span, body.mobile #btnProj span, body.mobile #btnTally span, body.mobile #btnQuick span { display: inline !important; }
+body.mobile #btnSave span, body.mobile #btnHome span, body.mobile #btnTally span, body.mobile #btnQuick span { display: inline !important; }
 body.mobile #btnSave { border-color: var(--accent); }
 /* v1.4.10.6：缩放百分比宽度固定，避免数字变化时工具栏换行、图片区域跳动 */
 .zoom-label { display: inline-block; min-width: 5.2ch; text-align: center; font-variant-numeric: tabular-nums; }
 /* 电脑：项目按钮只显示图标（不让工具栏多出一行）；手机上显示文字 */
-body:not(.mobile) #btnProj span { display: none; }
+/* v1.4.18：「📁 我的项目 ▾」一个按钮（原 🏠、新建项目、项目 ▾ 合并）：点左边打开项目主页，点 ▾ 是新建 / 保存 / 文件夹 / 导出 */
+#toolbar .home-btn { font-weight: 600; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+#toolbar .proj-caret { padding-left: 5px; padding-right: 5px; margin-left: -4px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 1px solid rgba(255,255,255,0.18); }
 body:not(.mobile) #btnExportPng span, body:not(.mobile) #btnExportCsv span { display: none; }
 /* 选择模式：当前图片只加边框，避免看起来像被选中 */
 #folderTree.selecting .img-item.active:not(.picked) { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px var(--accent); }
@@ -1298,6 +1301,50 @@ body.mobile #taskCard { bottom: 130px; }
 .adj-panel .adj-row b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 .adj-panel input[type=range] { width: 100%; }
 .adj-panel .adj-btns { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 4px; }
+
+/* ---- v1.4.18：项目主页 ---- */
+.home-view { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+.hv-head { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); }
+.hv-head .spacer { flex: 1; }
+.hv-logo { font-size: 15px; }
+.hv-body { flex: 1; overflow-y: auto; padding: 22px 32px 40px; }
+.hv-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.hv-new { font-size: 18px; padding: 16px 28px; border-radius: 12px; box-shadow: 0 4px 18px rgba(61, 139, 253, 0.35); }
+.hv-new b { font-size: 26px; line-height: 1; }
+.hv-big { padding: 12px 18px; border-radius: 12px; }
+.hv-title { margin: 26px 0 12px; font-size: 20px; }
+.hv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.hv-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; text-align: left; }
+.hv-card:hover { border-color: #557; }
+.hv-card.cur { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.hv-thumb { height: 120px; border-radius: 6px; background: var(--stage) center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 34px; color: var(--muted); }
+.hv-thumb.freed { background-image: repeating-linear-gradient(45deg, #2d3036 0 8px, #33363c 8px 16px); font-size: 12px; }
+.hv-card h3 { margin: 2px 0 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 26px; }
+.hv-card .hv-cur { font-size: 11px; font-weight: 400; background: var(--accent-soft); color: #8db8ff; border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+.hv-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+.hv-stats b { color: var(--text); }
+.hv-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
+.hv-chip { border: 1px solid var(--border); border-radius: 20px; padding: 1px 8px; color: var(--muted); }
+.hv-chip.data { border-color: #2f6f45; color: #7fd39b; }
+.hv-chip.img { border-color: #35557f; color: #8db8ff; }
+.hv-chip.warn { border-color: #7a5a1c; color: #e3b341; }
+.hv-more { position: absolute; top: 8px; right: 8px; padding: 2px 8px; z-index: 1; background: rgba(20,22,28,.78); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; font-size: 15px; line-height: 1.2; }
+.hv-empty { color: var(--muted); padding: 30px 0; }
+.hv-store { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+.hv-bar { flex: 1 1 200px; height: 10px; border-radius: 5px; background: var(--panel-2); overflow: hidden; display: flex; }
+.hv-bar i { display: block; height: 100%; }
+.hv-card-menu { min-width: 230px; z-index: 45; }
+.hv-open-dlg { width: 420px; max-width: 94vw; }
+.hv-snap-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.hv-snap-list button { justify-content: space-between; }
+#homeView .op-help { margin: 0 0 12px; }
+body.mobile .hv-body { padding: 14px 12px 40px; }
+body.mobile .hv-new { flex: 1 1 100%; justify-content: center; }
+body.mobile .hv-grid { grid-template-columns: 1fr; }
+body.mobile .hv-head .hv-logo { font-size: 13px; }
+/* v1.4.18：状态栏「图片缺失」 */
+.miss-chip { color: #e3b341; border: 1px solid #7a5a1c; border-radius: 4px; padding: 1px 6px; font-size: 12px; background: transparent; }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1311,14 +1358,13 @@ body.mobile #taskCard { bottom: 130px; }
 <body>
 <header id="toolbar">
   <div class="group">
-    <button class="icon-only" data-cmd="newProject" data-icon="newDoc" data-i18n-title="newProjectTip"></button>
+    <button id="btnHome" class="home-btn" data-cmd="home" data-i18n-title="c28_homeTip">📁 <span data-i18n="c28_myProj"></span></button><button id="btnProj" class="proj-caret" data-i18n-title="c28_projMoreTip">▾</button>
     <button id="btnAddImages" class="primary add-img" data-act="importImages" data-i18n-title="addImagesTip"><span data-i18n="addImagesBtn"></span></button><button id="btnAddMenu" class="primary add-caret" data-act="addMenu" data-i18n-title="c12_addMenuTip">▾</button>
     <button id="btnTally" class="tally-tb" data-act="newTally" data-i18n-title="c10_newTallyTip">🔢 <span data-i18n="c10_newTally"></span></button>
     <button id="btnQuick" class="toggle" data-cmd="toggleQuick" data-i18n-title="c12_quickTip">✎ <span data-i18n="c12_quickShort"></span></button>
     <button data-cmd="open" data-icon="open" data-i18n-title="openTip"><span data-i18n="open"></span></button>
     <button id="btnSave" data-cmd="save" data-icon="save" data-i18n-title="saveTip"><span data-i18n="save"></span></button>
     <button id="btnSaveAs" class="icon-only" data-cmd="saveAs" data-icon="saveAs" data-i18n-title="saveAsTip"></button>
-    <button id="btnProj" class="proj-btn" data-i18n-title="c15_projTip">📁 <span data-i18n="c15_proj"></span> ▾</button>
     <button id="btnExportPng" data-cmd="exportPng" data-icon="image" data-i18n-title="exportPngTip"><span data-i18n="exportPng"></span></button>
     <button id="btnExportCsv" data-cmd="exportCsv" data-icon="table" data-i18n-title="exportCsvTip"><span data-i18n="exportCsv"></span></button>
     <button id="btnInterop" data-icon="exchange" data-i18n-title="c8_ioTip"><span data-i18n="c8_ioBtn"></span> ▾</button>
@@ -1606,6 +1652,7 @@ body.mobile #taskCard { bottom: 130px; }
   <span id="stTotal"></span>
   <span id="stCats"></span>
   <span id="stAdj" class="adj-chip" hidden><button id="stAdjOpen" type="button"></button><button id="stAdjReset" type="button" data-i18n-title="c23_restoreTip">↺</button></span>
+  <button id="stMissing" type="button" class="miss-chip" hidden></button>
   <span id="stSel" class="sel-status" hidden></span>
   <span class="spacer"></span>
   <span id="stCoords"></span>
@@ -1744,12 +1791,37 @@ body.mobile #taskCard { bottom: 130px; }
   <div class="dlg-actions"><button type="button" id="keysReset" data-i18n="c10_keysReset"></button><button type="button" id="keysClose" class="primary" data-i18n="close"></button></div>
 </dialog>
 
-<dialog id="libDialog" class="lib-dialog">
-  <h2 data-i18n="c15_libTitle"></h2>
-  <p class="small muted" data-i18n="c15_libIntro"></p>
-  <div id="libList" class="lib-list"></div>
-  <div id="libUsage" class="small muted"></div>
-  <div class="dlg-actions"><button type="button" id="libSaveNow" data-i18n="c15_libSaveNow"></button><button type="button" id="libClose" class="primary" data-i18n="close"></button></div>
+<!-- v1.4.18：项目主页 -->
+<div id="homeView" class="home-view" hidden>
+  <div class="hv-head">
+    <b class="hv-logo">🔢 Counting Helper</b><span class="spacer"></span>
+    <label class="lang-select" data-i18n-title="language"><select id="hvLang"></select></label>
+    <button type="button" class="icon-btn hv-btn" data-cmd="settings" data-i18n-title="settings">⚙</button>
+    <button type="button" id="hvBack" class="hv-btn" hidden>← <span data-i18n="c28_back"></span></button>
+  </div>
+  <div class="hv-body">
+    <div class="hv-actions">
+      <button type="button" id="hvNew" class="primary hv-new"><b>＋</b> <span data-i18n="c28_newProject"></span></button>
+      <button type="button" id="hvOpenFile" class="hv-big">📥 <span data-i18n="c28_openBackup"></span></button>
+      <button type="button" id="hvOpenDir" class="hv-big">📂 <span data-i18n="c15_menuDirOpen"></span></button>
+    </div>
+    <h2 class="hv-title"><span data-i18n="c28_myProjects"></span> <span id="hvCount" class="small muted"></span></h2>
+    <div id="hvGrid" class="hv-grid"></div>
+    <div id="hvStore" class="hv-store small"></div>
+  </div>
+</div>
+<div id="hvCardMenu" class="ctx-menu hv-card-menu" hidden></div>
+<dialog id="hvOpenDlg" class="hv-open-dlg">
+  <h2 data-i18n="c28_openQ"></h2>
+  <p id="hvOpenText"></p>
+  <p id="hvOpenNote" class="small muted"></p>
+  <div class="dlg-actions"><button type="button" id="hvOpenNo" data-i18n="cancel"></button><button type="button" id="hvOpenYes" class="primary" data-i18n="c28_open"></button></div>
+</dialog>
+<dialog id="hvSnapDlg" class="hv-open-dlg">
+  <h2 data-i18n="c28_snapTitle"></h2>
+  <p class="small muted" data-i18n="c28_snapIntro"></p>
+  <div id="hvSnapList" class="hv-snap-list"></div>
+  <div class="dlg-actions"><button type="button" id="hvSnapClose" data-i18n="close"></button></div>
 </dialog>
 <dialog id="packDialog" class="pack-dialog">
   <h2 data-i18n="c16_exportPack"></h2>
@@ -1821,7 +1893,7 @@ body.mobile #taskCard { bottom: 130px; }
 
 <script>
 /*!
- * Counting Helper v1.4.17
+ * Counting Helper v1.4.18
  * Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
  * Free for non-commercial research and teaching; may be shared unmodified.
  * Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -16642,6 +16714,616 @@ I18N.ko = {
   }
 })();
 
+// ===== i18n-v1418.js =====
+// ---------------------------------------------------------------------------
+// i18n-v1418.js — v1.4.18：项目主页、项目自动保存进「我的项目」、数据与图片分开存、AI 训练包入口与分卷、框都可调大小
+// （由脚本生成；繁體中文由简体经 OpenCC s2twp 转换）
+// ---------------------------------------------------------------------------
+(function () {
+  const add = {
+ "zh": {
+  "c28_untitled": "未命名项目",
+  "c28_missingN": "{n} 张图片缺失，用灰色占位，计数数据都在。",
+  "c28_relinked": "已重新连接 {n} 张图片；还缺 {left} 张。",
+  "c28_menuHome": "项目主页",
+  "c28_menuHomeTip": "所有项目一览；新建、打开、管理项目",
+  "c28_menuBackup": "导出备份文件（换电脑 / 备份）",
+  "c28_menuBackupTip": "下载一个 .mark.zip（图片 + 数据）。平时不用：进度会自动保存在「我的项目」里",
+  "c28_menuOpenBackup": "打开备份文件",
+  "c28_menuOpenBackupTip": "打开 .mark.zip 项目文件；打开后自动存进「我的项目」",
+  "c28_back": "回到当前项目",
+  "c28_newProject": "新项目",
+  "c28_openBackup": "打开备份文件",
+  "c28_myProjects": "我的项目",
+  "c28_openQ": "打开项目？",
+  "c28_open": "打开",
+  "c28_snapTitle": "早先的版本",
+  "c28_snapIntro": "每 10 分钟左右自动留一份数据快照（只有数据，不含图片），保留最近 3 份。恢复前，现在的数据也会留一份，可以再换回来。",
+  "c28_count": "共 {n} 个 · 自动保存在这台电脑的浏览器里",
+  "c28_backupAt": "上次导出备份：{time}",
+  "c28_backupNever": "还没有导出过备份文件",
+  "c28_more": "更多操作",
+  "c28_freedShort": "图片已释放",
+  "c28_current": "当前",
+  "c28_statGroups": "{n} 组",
+  "c28_statImages": "{n} 张图",
+  "c28_statMarks": "{n} 个",
+  "c28_modified": "修改：{time}",
+  "c28_dataSize": "数据 {size}",
+  "c28_freedChip": "图片已释放 · 数据保留",
+  "c28_imgSize": "图片 {size}",
+  "c28_missingChip": "缺 {n} 张图",
+  "c28_empty": "还没有项目。点「＋ 新项目」开始。",
+  "c28_used": "本机已用 {size}",
+  "c28_free": "还可用 {size}",
+  "c28_storeNote": "卡片 ⋯：导出备份 · 早先的版本 · 只保留数据（释放图片）· 删除",
+  "c28_openText": "打开「{name}」？",
+  "c28_openNote": "当前的「{name}」已自动保存，随时可以回来。",
+  "c28_newTitle": "新项目名称",
+  "c28_newDefault": "项目 {date}",
+  "c28_newNote": "项目会自动保存在这台电脑的浏览器里（「我的项目」），不用再按保存。项目里可以建多个分组（文件夹）。",
+  "c28_created": "已新建项目「{name}」。添加图片开始计数；可在文件夹面板 ＋ 建分组。",
+  "c28_mOpen": "打开",
+  "c28_mRename": "改名",
+  "c28_mBackup": "导出备份文件",
+  "c28_mSnaps": "早先的版本…",
+  "c28_mFree": "只保留数据（释放图片空间）",
+  "c28_mDelete": "删除项目",
+  "c28_freeConfirm": "删除「{name}」的图片（约 {size}），只保留计数数据？\n\n标记、分组、样本信息、统计都保留，项目照样能打开（图片显示为灰色占位）。之后可以用原图片文件「重新连接」。\n建议先导出一份备份文件。",
+  "c28_freed": "「{name}」的图片已释放，数据保留。",
+  "c28_snapBefore": "恢复前的数据",
+  "c28_snapNone": "还没有快照（保存满 10 分钟后会有第一份）。",
+  "c28_snapConfirm": "把「{name}」的数据换成 {time} 的版本？\n现在的数据会另存一份快照，可以再换回来。",
+  "c28_snapRestored": "已恢复早先的版本（现在的数据已另存为快照）。",
+  "c28_myProj": "我的项目",
+  "c28_homeTip": "我的项目：所有项目一览、新建 / 打开项目",
+  "c28_projMoreTip": "更多：新建项目、保存进度、保存到 / 打开文件夹、导出备份、导出图片和计数表",
+  "c28_missingStatus": "图片缺失 · 数据保留 · 重新连接…",
+  "c28_relinkTip": "选原来的图片文件（按文件名和尺寸匹配），把图片接回来",
+  "c28_packMenu": "导出 AI 训练包（发给开发者）",
+  "c28_backupSaved": "已导出备份文件：{name}（项目仍自动保存在「我的项目」）",
+  "c13_h_home": [
+   "「＋ 新项目」：起个名字就开始；项目自动保存在这台电脑的浏览器里，不用按保存。",
+   "点项目卡片 → 确认后打开；当前项目已自动保存，随时可以切回来。",
+   "卡片上：分组数、图片数、总计数；「数据」与「图片」分开显示占用空间。",
+   "卡片 ⋯：改名、导出备份文件（换电脑用）、早先的版本、只保留数据（释放图片空间）、删除。",
+   "清除浏览器数据会删掉这里的项目：重要的项目请定期「导出备份文件」。"
+  ],
+  "saveTip": "保存进度到「我的项目」（Ctrl+S，不下载）",
+  "c16_continued": "已接着上次的项目：{name}（「📁 我的项目」可换）",
+  "saveAsTip": "导出备份文件 .mark.zip（Ctrl+Shift+S）",
+  "c16_menuPack": "导出 AI 训练包（发给开发者）",
+  "c16_exportPack": "导出 AI 训练包…",
+  "c20_packSplit": "按聊天附件大小分卷（每卷 ≤ 8 MB，可直接发给 Claude）",
+  "wn_hello18_t": "Counting Helper 1.4.18",
+  "wn_hello18": "<p>这一版：<b>项目主页</b>和<b>醒目的新项目</b>；电脑上项目也<b>自动保存在「我的项目」</b>，Ctrl+S 不再下载文件；<b>数据和图片分开存</b>，图片没了数据也在。</p>",
+  "wn_home18_t": "项目主页",
+  "wn_home18": "<p>「📁 我的项目」合并了原来的「新建项目」和「项目 ▾」：点它打开所有项目一览，点 ▾ 是新建、保存、文件夹、导出。</p><p>点卡片打开项目（会先问你）；「＋ 新项目」起个名字就开始，项目里可以建多个分组。</p>",
+  "wn_save18_t": "不用再管保存",
+  "wn_save18": "<p>进度一直自动保存在这台电脑的浏览器里。Ctrl+S 只是「马上存一下」，不会下载 zip。</p><p>换电脑 / 备份时，在「📁 项目 ▾」里「导出备份文件」。</p>",
+  "wn_pack18_t": "AI 训练包",
+  "wn_pack18": "<p>「数据统计 ▾」最下面：导出 AI 训练包。默认每卷不超过 8 MB，可以直接发给 Claude 训练模型。</p>",
+  "wn_resize18_t": "框都能调大小",
+  "wn_resize18": "<p>面板拖右下角 ◢、右边或下边都能改大小；对话框拖右下角改大小，大小会记住。</p>"
+ },
+ "zh-Hant": {
+  "c28_untitled": "未命名專案",
+  "c28_missingN": "{n} 張圖片缺失，用灰色佔位，計數資料都在。",
+  "c28_relinked": "已重新連線 {n} 張圖片；還缺 {left} 張。",
+  "c28_menuHome": "專案主頁",
+  "c28_menuHomeTip": "所有專案一覽；新建、開啟、管理專案",
+  "c28_menuBackup": "匯出備份檔案（換電腦 / 備份）",
+  "c28_menuBackupTip": "下載一個 .mark.zip（圖片 + 資料）。平時不用：進度會自動儲存在「我的專案」裡",
+  "c28_menuOpenBackup": "開啟備份檔案",
+  "c28_menuOpenBackupTip": "開啟 .mark.zip 專案檔案；開啟後自動存進「我的專案」",
+  "c28_back": "回到當前專案",
+  "c28_newProject": "新專案",
+  "c28_openBackup": "開啟備份檔案",
+  "c28_myProjects": "我的專案",
+  "c28_openQ": "開啟專案？",
+  "c28_open": "開啟",
+  "c28_snapTitle": "早先的版本",
+  "c28_snapIntro": "每 10 分鐘左右自動留一份資料快照（只有資料，不含圖片），保留最近 3 份。恢復前，現在的資料也會留一份，可以再換回來。",
+  "c28_count": "共 {n} 個 · 自動儲存在這臺電腦的瀏覽器裡",
+  "c28_backupAt": "上次匯出備份：{time}",
+  "c28_backupNever": "還沒有匯出過備份檔案",
+  "c28_more": "更多操作",
+  "c28_freedShort": "圖片已釋放",
+  "c28_current": "當前",
+  "c28_statGroups": "{n} 組",
+  "c28_statImages": "{n} 張圖",
+  "c28_statMarks": "{n} 個",
+  "c28_modified": "修改：{time}",
+  "c28_dataSize": "資料 {size}",
+  "c28_freedChip": "圖片已釋放 · 資料保留",
+  "c28_imgSize": "圖片 {size}",
+  "c28_missingChip": "缺 {n} 張圖",
+  "c28_empty": "還沒有專案。點「＋ 新專案」開始。",
+  "c28_used": "本機已用 {size}",
+  "c28_free": "還可用 {size}",
+  "c28_storeNote": "卡片 ⋯：匯出備份 · 早先的版本 · 只保留資料（釋放圖片）· 刪除",
+  "c28_openText": "開啟「{name}」？",
+  "c28_openNote": "當前的「{name}」已自動儲存，隨時可以回來。",
+  "c28_newTitle": "新專案名稱",
+  "c28_newDefault": "專案 {date}",
+  "c28_newNote": "專案會自動儲存在這臺電腦的瀏覽器裡（「我的專案」），不用再按儲存。專案裡可以建多個分組（資料夾）。",
+  "c28_created": "已新建專案「{name}」。新增圖片開始計數；可在資料夾面板 ＋ 建分組。",
+  "c28_mOpen": "開啟",
+  "c28_mRename": "改名",
+  "c28_mBackup": "匯出備份檔案",
+  "c28_mSnaps": "早先的版本…",
+  "c28_mFree": "只保留資料（釋放圖片空間）",
+  "c28_mDelete": "刪除專案",
+  "c28_freeConfirm": "刪除「{name}」的圖片（約 {size}），只保留計數資料？\n\n標記、分組、樣本資訊、統計都保留，專案照樣能開啟（圖片顯示為灰色佔位）。之後可以用原圖片檔案「重新連線」。\n建議先匯出一份備份檔案。",
+  "c28_freed": "「{name}」的圖片已釋放，資料保留。",
+  "c28_snapBefore": "恢復前的資料",
+  "c28_snapNone": "還沒有快照（儲存滿 10 分鐘後會有第一份）。",
+  "c28_snapConfirm": "把「{name}」的資料換成 {time} 的版本？\n現在的資料會另存一份快照，可以再換回來。",
+  "c28_snapRestored": "已恢復早先的版本（現在的資料已另存為快照）。",
+  "c28_myProj": "我的專案",
+  "c28_homeTip": "我的專案：所有專案一覽、新建 / 開啟專案",
+  "c28_projMoreTip": "更多：新建專案、儲存進度、儲存到 / 開啟資料夾、匯出備份、匯出圖片和計數表",
+  "c28_missingStatus": "圖片缺失 · 資料保留 · 重新連線…",
+  "c28_relinkTip": "選原來的圖片檔案（按檔名和尺寸匹配），把圖片接回來",
+  "c28_packMenu": "匯出 AI 訓練包（發給開發者）",
+  "c28_backupSaved": "已匯出備份檔案：{name}（專案仍自動儲存在「我的專案」）",
+  "c13_h_home": [
+   "「＋ 新專案」：起個名字就開始；專案自動儲存在這臺電腦的瀏覽器裡，不用按儲存。",
+   "點專案卡片 → 確認後開啟；當前專案已自動儲存，隨時可以切回來。",
+   "卡片上：分組數、圖片數、總計數；「資料」與「圖片」分開顯示佔用空間。",
+   "卡片 ⋯：改名、匯出備份檔案（換電腦用）、早先的版本、只保留資料（釋放圖片空間）、刪除。",
+   "清除瀏覽器資料會刪掉這裡的專案：重要的專案請定期「匯出備份檔案」。"
+  ],
+  "saveTip": "儲存進度到「我的專案」（Ctrl+S，不下載）",
+  "c16_continued": "已接著上次的專案：{name}（「📁 我的專案」可換）",
+  "saveAsTip": "匯出備份檔案 .mark.zip（Ctrl+Shift+S）",
+  "c16_menuPack": "匯出 AI 訓練包（發給開發者）",
+  "c16_exportPack": "匯出 AI 訓練包…",
+  "c20_packSplit": "按聊天附件大小分卷（每卷 ≤ 8 MB，可直接發給 Claude）",
+  "wn_hello18_t": "Counting Helper 1.4.18",
+  "wn_hello18": "<p>這一版：<b>專案主頁</b>和<b>醒目的新專案</b>；電腦上專案也<b>自動儲存在「我的專案」</b>，Ctrl+S 不再下載檔案；<b>資料和圖片分開存</b>，圖片沒了資料也在。</p>",
+  "wn_home18_t": "專案主頁",
+  "wn_home18": "<p>「📁 我的專案」合併了原來的「新建專案」和「專案 ▾」：點它開啟所有專案一覽，點 ▾ 是新建、儲存、資料夾、匯出。</p><p>點卡片開啟專案（會先問你）；「＋ 新專案」起個名字就開始，專案裡可以建多個分組。</p>",
+  "wn_save18_t": "不用再管儲存",
+  "wn_save18": "<p>進度一直自動儲存在這臺電腦的瀏覽器裡。Ctrl+S 只是「馬上存一下」，不會下載 zip。</p><p>換電腦 / 備份時，在「📁 專案 ▾」裡「匯出備份檔案」。</p>",
+  "wn_pack18_t": "AI 訓練包",
+  "wn_pack18": "<p>「資料統計 ▾」最下面：匯出 AI 訓練包。預設每卷不超過 8 MB，可以直接發給 Claude 訓練模型。</p>",
+  "wn_resize18_t": "框都能調大小",
+  "wn_resize18": "<p>面板拖右下角 ◢、右邊或下邊都能改大小；對話方塊拖右下角改大小，大小會記住。</p>"
+ },
+ "en": {
+  "c28_untitled": "Untitled project",
+  "c28_missingN": "{n} image(s) are missing and shown as grey placeholders; all count data is kept.",
+  "c28_relinked": "Reconnected {n} image(s); {left} still missing.",
+  "c28_menuHome": "Project home",
+  "c28_menuHomeTip": "All projects at a glance; create, open and manage projects",
+  "c28_menuBackup": "Export backup file (other computer / backup)",
+  "c28_menuBackupTip": "Downloads one .mark.zip (images + data). Not needed day to day: progress is saved automatically in “My projects”",
+  "c28_menuOpenBackup": "Open backup file",
+  "c28_menuOpenBackupTip": "Open a .mark.zip project file; it is then saved in “My projects” automatically",
+  "c28_back": "Back to current project",
+  "c28_newProject": "New project",
+  "c28_openBackup": "Open backup file",
+  "c28_myProjects": "My projects",
+  "c28_openQ": "Open project?",
+  "c28_open": "Open",
+  "c28_snapTitle": "Earlier versions",
+  "c28_snapIntro": "A data snapshot (data only, no images) is kept about every 10 minutes; the last 3 are kept. Before restoring, the current data is also kept so you can switch back.",
+  "c28_count": "{n} in total · saved automatically in this computer’s browser",
+  "c28_backupAt": "Last backup export: {time}",
+  "c28_backupNever": "No backup file exported yet",
+  "c28_more": "More actions",
+  "c28_freedShort": "Images released",
+  "c28_current": "Current",
+  "c28_statGroups": "{n} groups",
+  "c28_statImages": "{n} images",
+  "c28_statMarks": "{n} counted",
+  "c28_modified": "Modified: {time}",
+  "c28_dataSize": "Data {size}",
+  "c28_freedChip": "Images released · data kept",
+  "c28_imgSize": "Images {size}",
+  "c28_missingChip": "{n} images missing",
+  "c28_empty": "No projects yet. Click “＋ New project” to start.",
+  "c28_used": "Used on this device: {size}",
+  "c28_free": "{size} still available",
+  "c28_storeNote": "Card ⋯: export backup · earlier versions · keep data only (release images) · delete",
+  "c28_openText": "Open “{name}”?",
+  "c28_openNote": "The current project “{name}” has been saved automatically; you can come back at any time.",
+  "c28_newTitle": "New project name",
+  "c28_newDefault": "Project {date}",
+  "c28_newNote": "The project is saved automatically in this computer’s browser (“My projects”); no need to press Save. A project can contain several groups (folders).",
+  "c28_created": "Created project “{name}”. Add images to start counting; use ＋ in the folder panel to add groups.",
+  "c28_mOpen": "Open",
+  "c28_mRename": "Rename",
+  "c28_mBackup": "Export backup file",
+  "c28_mSnaps": "Earlier versions…",
+  "c28_mFree": "Keep data only (release image space)",
+  "c28_mDelete": "Delete project",
+  "c28_freeConfirm": "Delete the images of “{name}” (about {size}) and keep only the count data?\n\nMarks, groups, sample information and statistics are kept and the project still opens (images appear as grey placeholders). You can “reconnect” the original image files later.\nExporting a backup file first is recommended.",
+  "c28_freed": "Images of “{name}” released; data kept.",
+  "c28_snapBefore": "data before restoring",
+  "c28_snapNone": "No snapshots yet (the first one is made after 10 minutes of saving).",
+  "c28_snapConfirm": "Replace the data of “{name}” with the version from {time}?\nThe current data is kept as a snapshot so you can switch back.",
+  "c28_snapRestored": "Earlier version restored (the current data was kept as a snapshot).",
+  "c28_myProj": "My projects",
+  "c28_homeTip": "My projects: all projects, new / open a project",
+  "c28_projMoreTip": "More: new project, save progress, save to / open a folder, export a backup, export image and counts",
+  "c28_missingStatus": "Image missing · data kept · reconnect…",
+  "c28_relinkTip": "Choose the original image files (matched by file name and size) to bring the images back",
+  "c28_packMenu": "Export AI training pack (send to the developer)",
+  "c28_backupSaved": "Backup file exported: {name} (the project is still saved automatically in “My projects”)",
+  "c13_h_home": [
+   "“＋ New project”: give it a name and start; projects are saved automatically in this computer’s browser — no need to press Save.",
+   "Click a project card → confirm to open it; the current project has been saved and you can switch back at any time.",
+   "Each card shows groups, images and total count, with storage for “data” and “images” shown separately.",
+   "Card ⋯: rename, export backup file (for another computer), earlier versions, keep data only (release image space), delete.",
+   "Clearing browser data deletes the projects here: export a backup file of important projects regularly."
+  ],
+  "saveTip": "Save progress to “My projects” (Ctrl+S, no download)",
+  "c16_continued": "Continuing your last project: {name} (switch in “📁 My projects”)",
+  "saveAsTip": "Export backup file .mark.zip (Ctrl+Shift+S)",
+  "c16_menuPack": "Export AI training pack (send to the developer)",
+  "c16_exportPack": "Export AI training pack…",
+  "c20_packSplit": "Split to chat attachment size (≤ 8 MB per part, can be sent to Claude directly)",
+  "wn_hello18_t": "Counting Helper 1.4.18",
+  "wn_hello18": "<p>New: a <b>project home</b> with a prominent <b>New project</b> button; on computers too, projects are <b>saved automatically in “My projects”</b> and Ctrl+S no longer downloads a file; <b>data and images are stored separately</b>, so data survives even if images are gone.</p>",
+  "wn_home18_t": "Project home",
+  "wn_home18": "<p>“📁 My projects” combines the former New project and “Project ▾” buttons: click it for all your projects; ▾ has new, save, folder and export.</p><p>Click a card to open a project (you are asked first); “＋ New project”: name it and start; a project can contain several groups.</p>",
+  "wn_save18_t": "No need to think about saving",
+  "wn_save18": "<p>Progress is always saved automatically in this computer’s browser. Ctrl+S just saves right away — no zip download.</p><p>For another computer or a backup, use “Export backup file” in “📁 Project ▾”.</p>",
+  "wn_pack18_t": "AI training pack",
+  "wn_pack18": "<p>At the bottom of “Statistics ▾”: export an AI training pack. By default each part is at most 8 MB, so it can be sent to Claude directly for model training.</p>",
+  "wn_resize18_t": "Resize every box",
+  "wn_resize18": "<p>Panels: drag the ◢ corner, the right edge or the bottom edge. Dialogs: drag the bottom-right corner. Sizes are remembered.</p>"
+ },
+ "es": {
+  "c28_untitled": "Proyecto sin nombre",
+  "c28_missingN": "Faltan {n} imagen(es); se muestran como marcadores grises y se conservan todos los datos de conteo.",
+  "c28_relinked": "Se reconectaron {n} imagen(es); faltan {left}.",
+  "c28_menuHome": "Inicio de proyectos",
+  "c28_menuHomeTip": "Todos los proyectos de un vistazo; crear, abrir y gestionar proyectos",
+  "c28_menuBackup": "Exportar archivo de copia (otro equipo / copia)",
+  "c28_menuBackupTip": "Descarga un .mark.zip (imágenes + datos). No hace falta a diario: el progreso se guarda automáticamente en «Mis proyectos»",
+  "c28_menuOpenBackup": "Abrir archivo de copia",
+  "c28_menuOpenBackupTip": "Abrir un proyecto .mark.zip; después se guarda automáticamente en «Mis proyectos»",
+  "c28_back": "Volver al proyecto actual",
+  "c28_newProject": "Nuevo proyecto",
+  "c28_openBackup": "Abrir archivo de copia",
+  "c28_myProjects": "Mis proyectos",
+  "c28_openQ": "¿Abrir proyecto?",
+  "c28_open": "Abrir",
+  "c28_snapTitle": "Versiones anteriores",
+  "c28_snapIntro": "Cada 10 minutos aproximadamente se guarda una instantánea de los datos (solo datos, sin imágenes); se conservan las 3 últimas. Antes de restaurar también se guardan los datos actuales para poder volver.",
+  "c28_count": "{n} en total · guardados automáticamente en el navegador de este equipo",
+  "c28_backupAt": "Última copia exportada: {time}",
+  "c28_backupNever": "Aún no se ha exportado ninguna copia",
+  "c28_more": "Más acciones",
+  "c28_freedShort": "Imágenes liberadas",
+  "c28_current": "Actual",
+  "c28_statGroups": "{n} grupos",
+  "c28_statImages": "{n} imágenes",
+  "c28_statMarks": "{n} contados",
+  "c28_modified": "Modificado: {time}",
+  "c28_dataSize": "Datos {size}",
+  "c28_freedChip": "Imágenes liberadas · datos conservados",
+  "c28_imgSize": "Imágenes {size}",
+  "c28_missingChip": "faltan {n} imágenes",
+  "c28_empty": "Aún no hay proyectos. Pulse «＋ Nuevo proyecto» para empezar.",
+  "c28_used": "Usado en este dispositivo: {size}",
+  "c28_free": "{size} disponibles",
+  "c28_storeNote": "Tarjeta ⋯: exportar copia · versiones anteriores · conservar solo datos (liberar imágenes) · eliminar",
+  "c28_openText": "¿Abrir «{name}»?",
+  "c28_openNote": "El proyecto actual «{name}» se ha guardado automáticamente; puede volver cuando quiera.",
+  "c28_newTitle": "Nombre del nuevo proyecto",
+  "c28_newDefault": "Proyecto {date}",
+  "c28_newNote": "El proyecto se guarda automáticamente en el navegador de este equipo («Mis proyectos»); no hace falta pulsar Guardar. Un proyecto puede tener varios grupos (carpetas).",
+  "c28_created": "Proyecto «{name}» creado. Añada imágenes para empezar a contar; use ＋ en el panel de carpetas para crear grupos.",
+  "c28_mOpen": "Abrir",
+  "c28_mRename": "Renombrar",
+  "c28_mBackup": "Exportar archivo de copia",
+  "c28_mSnaps": "Versiones anteriores…",
+  "c28_mFree": "Conservar solo datos (liberar espacio de imágenes)",
+  "c28_mDelete": "Eliminar proyecto",
+  "c28_freeConfirm": "¿Eliminar las imágenes de «{name}» (unos {size}) y conservar solo los datos de conteo?\n\nSe conservan marcas, grupos, información de muestras y estadísticas, y el proyecto se sigue abriendo (las imágenes aparecen como marcadores grises). Más tarde puede «reconectar» los archivos originales.\nSe recomienda exportar antes un archivo de copia.",
+  "c28_freed": "Imágenes de «{name}» liberadas; datos conservados.",
+  "c28_snapBefore": "datos antes de restaurar",
+  "c28_snapNone": "Aún no hay instantáneas (la primera se crea tras 10 minutos guardando).",
+  "c28_snapConfirm": "¿Sustituir los datos de «{name}» por la versión de {time}?\nLos datos actuales se guardan como instantánea para poder volver.",
+  "c28_snapRestored": "Versión anterior restaurada (los datos actuales se guardaron como instantánea).",
+  "c28_myProj": "Mis proyectos",
+  "c28_homeTip": "Mis proyectos: todos los proyectos, nuevo / abrir",
+  "c28_projMoreTip": "Más: nuevo proyecto, guardar progreso, carpeta, exportar copia, imagen y recuentos",
+  "c28_missingStatus": "Falta la imagen · datos conservados · reconectar…",
+  "c28_relinkTip": "Elija los archivos de imagen originales (por nombre y tamaño) para recuperar las imágenes",
+  "c28_packMenu": "Exportar paquete de entrenamiento de IA (para el desarrollador)",
+  "c28_backupSaved": "Archivo de copia exportado: {name} (el proyecto sigue guardándose automáticamente en «Mis proyectos»)",
+  "c13_h_home": [
+   "«＋ Nuevo proyecto»: póngale nombre y empiece; los proyectos se guardan automáticamente en el navegador de este equipo, sin pulsar Guardar.",
+   "Pulse una tarjeta → confirme para abrirla; el proyecto actual ya está guardado y puede volver en cualquier momento.",
+   "Cada tarjeta muestra grupos, imágenes y conteo total, con el espacio de «datos» e «imágenes» por separado.",
+   "Tarjeta ⋯: renombrar, exportar copia (para otro equipo), versiones anteriores, conservar solo datos (liberar imágenes), eliminar.",
+   "Borrar los datos del navegador elimina estos proyectos: exporte periódicamente una copia de los proyectos importantes."
+  ],
+  "saveTip": "Guardar progreso en «Mis proyectos» (Ctrl+S, sin descarga)",
+  "c16_continued": "Continuando el último proyecto: {name} (cambie en «📁 Mis proyectos»)",
+  "saveAsTip": "Exportar archivo de copia .mark.zip (Ctrl+Mayús+S)",
+  "c16_menuPack": "Exportar paquete de entrenamiento de IA (para el desarrollador)",
+  "c16_exportPack": "Exportar paquete de entrenamiento de IA…",
+  "c20_packSplit": "Dividir al tamaño de adjunto de chat (≤ 8 MB por parte; se puede enviar a Claude directamente)",
+  "wn_hello18_t": "Counting Helper 1.4.18",
+  "wn_hello18": "<p>Novedades: <b>inicio de proyectos</b> con un botón visible de <b>nuevo proyecto</b>; también en el ordenador los proyectos <b>se guardan automáticamente en «Mis proyectos»</b> y Ctrl+S ya no descarga un archivo; <b>datos e imágenes se guardan por separado</b>: los datos se conservan aunque falten las imágenes.</p>",
+  "wn_home18_t": "Inicio de proyectos",
+  "wn_home18": "<p>«📁 Mis proyectos» reúne Nuevo proyecto y «Proyecto ▾»: púlselo para ver todos los proyectos; ▾ tiene nuevo, guardar, carpeta y exportar.</p><p>Pulse una tarjeta para abrirla (se le pregunta antes); «＋ Nuevo proyecto»: póngale nombre y empiece.</p>",
+  "wn_save18_t": "Ya no hay que pensar en guardar",
+  "wn_save18": "<p>El progreso se guarda siempre automáticamente en el navegador de este equipo. Ctrl+S solo guarda al momento: no descarga ningún zip.</p><p>Para otro equipo o una copia, use «Exportar archivo de copia» en «📁 Proyecto ▾».</p>",
+  "wn_pack18_t": "Paquete de entrenamiento de IA",
+  "wn_pack18": "<p>Al final de «Estadísticas ▾»: exportar paquete de entrenamiento de IA. Por defecto cada parte ocupa como máximo 8 MB y puede enviarse a Claude directamente.</p>",
+  "wn_resize18_t": "Todas las ventanas se pueden redimensionar",
+  "wn_resize18": "<p>Paneles: arrastre la esquina ◢, el borde derecho o el inferior. Diálogos: arrastre la esquina inferior derecha. Los tamaños se recuerdan.</p>"
+ },
+ "pt": {
+  "c28_untitled": "Projeto sem nome",
+  "c28_missingN": "Faltam {n} imagem(ns); aparecem como marcadores cinzentos e todos os dados de contagem são mantidos.",
+  "c28_relinked": "{n} imagem(ns) reconectada(s); ainda faltam {left}.",
+  "c28_menuHome": "Início de projetos",
+  "c28_menuHomeTip": "Todos os projetos de relance; criar, abrir e gerir projetos",
+  "c28_menuBackup": "Exportar arquivo de cópia (outro computador / cópia)",
+  "c28_menuBackupTip": "Baixa um .mark.zip (imagens + dados). Não é preciso no dia a dia: o progresso é salvo automaticamente em «Meus projetos»",
+  "c28_menuOpenBackup": "Abrir arquivo de cópia",
+  "c28_menuOpenBackupTip": "Abrir um projeto .mark.zip; depois é salvo automaticamente em «Meus projetos»",
+  "c28_back": "Voltar ao projeto atual",
+  "c28_newProject": "Novo projeto",
+  "c28_openBackup": "Abrir arquivo de cópia",
+  "c28_myProjects": "Meus projetos",
+  "c28_openQ": "Abrir projeto?",
+  "c28_open": "Abrir",
+  "c28_snapTitle": "Versões anteriores",
+  "c28_snapIntro": "Cerca de a cada 10 minutos é guardado um instantâneo dos dados (só dados, sem imagens); os 3 últimos são mantidos. Antes de restaurar, os dados atuais também são guardados para poder voltar.",
+  "c28_count": "{n} no total · salvos automaticamente no navegador deste computador",
+  "c28_backupAt": "Última cópia exportada: {time}",
+  "c28_backupNever": "Nenhuma cópia exportada ainda",
+  "c28_more": "Mais ações",
+  "c28_freedShort": "Imagens liberadas",
+  "c28_current": "Atual",
+  "c28_statGroups": "{n} grupos",
+  "c28_statImages": "{n} imagens",
+  "c28_statMarks": "{n} contados",
+  "c28_modified": "Modificado: {time}",
+  "c28_dataSize": "Dados {size}",
+  "c28_freedChip": "Imagens liberadas · dados mantidos",
+  "c28_imgSize": "Imagens {size}",
+  "c28_missingChip": "faltam {n} imagens",
+  "c28_empty": "Ainda não há projetos. Clique em «＋ Novo projeto» para começar.",
+  "c28_used": "Usado neste dispositivo: {size}",
+  "c28_free": "{size} disponíveis",
+  "c28_storeNote": "Cartão ⋯: exportar cópia · versões anteriores · manter só dados (liberar imagens) · excluir",
+  "c28_openText": "Abrir «{name}»?",
+  "c28_openNote": "O projeto atual «{name}» foi salvo automaticamente; pode voltar a qualquer momento.",
+  "c28_newTitle": "Nome do novo projeto",
+  "c28_newDefault": "Projeto {date}",
+  "c28_newNote": "O projeto é salvo automaticamente no navegador deste computador («Meus projetos»); não é preciso clicar em Salvar. Um projeto pode ter vários grupos (pastas).",
+  "c28_created": "Projeto «{name}» criado. Adicione imagens para começar a contar; use ＋ no painel de pastas para criar grupos.",
+  "c28_mOpen": "Abrir",
+  "c28_mRename": "Renomear",
+  "c28_mBackup": "Exportar arquivo de cópia",
+  "c28_mSnaps": "Versões anteriores…",
+  "c28_mFree": "Manter só dados (liberar espaço de imagens)",
+  "c28_mDelete": "Excluir projeto",
+  "c28_freeConfirm": "Excluir as imagens de «{name}» (cerca de {size}) e manter só os dados de contagem?\n\nMarcas, grupos, informação das amostras e estatísticas são mantidos e o projeto continua a abrir (as imagens aparecem como marcadores cinzentos). Pode «reconectar» os arquivos originais depois.\nRecomenda-se exportar antes um arquivo de cópia.",
+  "c28_freed": "Imagens de «{name}» liberadas; dados mantidos.",
+  "c28_snapBefore": "dados antes de restaurar",
+  "c28_snapNone": "Ainda não há instantâneos (o primeiro é criado após 10 minutos a salvar).",
+  "c28_snapConfirm": "Substituir os dados de «{name}» pela versão de {time}?\nOs dados atuais são guardados como instantâneo para poder voltar.",
+  "c28_snapRestored": "Versão anterior restaurada (os dados atuais foram guardados como instantâneo).",
+  "c28_myProj": "Meus projetos",
+  "c28_homeTip": "Meus projetos: todos os projetos, novo / abrir",
+  "c28_projMoreTip": "Mais: novo projeto, guardar progresso, pasta, exportar cópia, imagem e contagens",
+  "c28_missingStatus": "Imagem em falta · dados mantidos · reconectar…",
+  "c28_relinkTip": "Escolha os arquivos de imagem originais (por nome e tamanho) para recuperar as imagens",
+  "c28_packMenu": "Exportar pacote de treino de IA (para o desenvolvedor)",
+  "c28_backupSaved": "Arquivo de cópia exportado: {name} (o projeto continua a ser salvo automaticamente em «Meus projetos»)",
+  "c13_h_home": [
+   "«＋ Novo projeto»: dê um nome e comece; os projetos são salvos automaticamente no navegador deste computador, sem clicar em Salvar.",
+   "Clique num cartão → confirme para abrir; o projeto atual já está salvo e pode voltar a qualquer momento.",
+   "Cada cartão mostra grupos, imagens e contagem total, com o espaço de «dados» e «imagens» em separado.",
+   "Cartão ⋯: renomear, exportar cópia (para outro computador), versões anteriores, manter só dados (liberar imagens), excluir.",
+   "Limpar os dados do navegador apaga estes projetos: exporte regularmente uma cópia dos projetos importantes."
+  ],
+  "saveTip": "Salvar progresso em «Meus projetos» (Ctrl+S, sem download)",
+  "c16_continued": "A continuar o último projeto: {name} (troque em «📁 Meus projetos»)",
+  "saveAsTip": "Exportar arquivo de cópia .mark.zip (Ctrl+Shift+S)",
+  "c16_menuPack": "Exportar pacote de treino de IA (para o desenvolvedor)",
+  "c16_exportPack": "Exportar pacote de treino de IA…",
+  "c20_packSplit": "Dividir no tamanho de anexo de chat (≤ 8 MB por parte; pode ser enviado ao Claude diretamente)",
+  "wn_hello18_t": "Counting Helper 1.4.18",
+  "wn_hello18": "<p>Novidades: <b>início de projetos</b> com um botão visível de <b>novo projeto</b>; também no computador os projetos <b>são salvos automaticamente em «Meus projetos»</b> e Ctrl+S já não baixa um arquivo; <b>dados e imagens são guardados separadamente</b>: os dados ficam mesmo sem as imagens.</p>",
+  "wn_home18_t": "Início de projetos",
+  "wn_home18": "<p>«📁 Meus projetos» junta Novo projeto e «Projeto ▾»: clique para ver todos os projetos; ▾ tem novo, guardar, pasta e exportar.</p><p>Clique num cartão para abrir (é perguntado antes); «＋ Novo projeto»: dê um nome e comece.</p>",
+  "wn_save18_t": "Não precisa pensar em salvar",
+  "wn_save18": "<p>O progresso é sempre salvo automaticamente no navegador deste computador. Ctrl+S apenas salva na hora — não baixa nenhum zip.</p><p>Para outro computador ou cópia, use «Exportar arquivo de cópia» em «📁 Projeto ▾».</p>",
+  "wn_pack18_t": "Pacote de treino de IA",
+  "wn_pack18": "<p>No fim de «Estatísticas ▾»: exportar pacote de treino de IA. Por padrão cada parte tem no máximo 8 MB e pode ser enviada ao Claude diretamente.</p>",
+  "wn_resize18_t": "Todas as janelas redimensionáveis",
+  "wn_resize18": "<p>Painéis: arraste o canto ◢, a borda direita ou a inferior. Diálogos: arraste o canto inferior direito. Os tamanhos são lembrados.</p>"
+ },
+ "ja": {
+  "c28_untitled": "無題のプロジェクト",
+  "c28_missingN": "{n} 枚の画像がありません。灰色のプレースホルダーで表示し、計数データはすべて残っています。",
+  "c28_relinked": "{n} 枚の画像を再接続しました。残り {left} 枚。",
+  "c28_menuHome": "プロジェクトホーム",
+  "c28_menuHomeTip": "すべてのプロジェクトを一覧。新規作成・開く・管理",
+  "c28_menuBackup": "バックアップファイルを書き出す（別のPC / バックアップ）",
+  "c28_menuBackupTip": ".mark.zip（画像 + データ）を1つダウンロード。普段は不要：進捗は「マイプロジェクト」に自動保存されます",
+  "c28_menuOpenBackup": "バックアップファイルを開く",
+  "c28_menuOpenBackupTip": ".mark.zip プロジェクトを開きます。開いた後は「マイプロジェクト」に自動保存",
+  "c28_back": "現在のプロジェクトに戻る",
+  "c28_newProject": "新しいプロジェクト",
+  "c28_openBackup": "バックアップファイルを開く",
+  "c28_myProjects": "マイプロジェクト",
+  "c28_openQ": "プロジェクトを開きますか？",
+  "c28_open": "開く",
+  "c28_snapTitle": "以前のバージョン",
+  "c28_snapIntro": "約10分ごとにデータのスナップショット（データのみ、画像なし）を残し、最新3件を保存します。復元の前に現在のデータも残すので、元に戻せます。",
+  "c28_count": "全 {n} 件 · このPCのブラウザーに自動保存",
+  "c28_backupAt": "前回のバックアップ書き出し：{time}",
+  "c28_backupNever": "バックアップファイルはまだ書き出していません",
+  "c28_more": "その他の操作",
+  "c28_freedShort": "画像を解放済み",
+  "c28_current": "現在",
+  "c28_statGroups": "{n} グループ",
+  "c28_statImages": "{n} 枚",
+  "c28_statMarks": "{n} 個",
+  "c28_modified": "更新：{time}",
+  "c28_dataSize": "データ {size}",
+  "c28_freedChip": "画像は解放済み · データは保持",
+  "c28_imgSize": "画像 {size}",
+  "c28_missingChip": "画像 {n} 枚なし",
+  "c28_empty": "まだプロジェクトがありません。「＋ 新しいプロジェクト」から始めてください。",
+  "c28_used": "この端末で使用中：{size}",
+  "c28_free": "空き {size}",
+  "c28_storeNote": "カード ⋯：バックアップ書き出し · 以前のバージョン · データだけ残す（画像を解放）· 削除",
+  "c28_openText": "「{name}」を開きますか？",
+  "c28_openNote": "現在の「{name}」は自動保存済みです。いつでも戻れます。",
+  "c28_newTitle": "新しいプロジェクトの名前",
+  "c28_newDefault": "プロジェクト {date}",
+  "c28_newNote": "プロジェクトはこのPCのブラウザー（「マイプロジェクト」）に自動保存されます。保存ボタンは不要です。プロジェクト内に複数のグループ（フォルダー）を作れます。",
+  "c28_created": "プロジェクト「{name}」を作成しました。画像を追加して計数を始めてください。フォルダーパネルの ＋ でグループを作れます。",
+  "c28_mOpen": "開く",
+  "c28_mRename": "名前を変更",
+  "c28_mBackup": "バックアップファイルを書き出す",
+  "c28_mSnaps": "以前のバージョン…",
+  "c28_mFree": "データだけ残す（画像の容量を解放）",
+  "c28_mDelete": "プロジェクトを削除",
+  "c28_freeConfirm": "「{name}」の画像（約 {size}）を削除し、計数データだけ残しますか？\n\nマーク、グループ、サンプル情報、統計は残り、プロジェクトも開けます（画像は灰色のプレースホルダー）。後で元の画像ファイルを「再接続」できます。\n先にバックアップファイルを書き出すことをおすすめします。",
+  "c28_freed": "「{name}」の画像を解放しました。データは残っています。",
+  "c28_snapBefore": "復元前のデータ",
+  "c28_snapNone": "スナップショットはまだありません（保存開始から10分後に最初の1件ができます）。",
+  "c28_snapConfirm": "「{name}」のデータを {time} のバージョンに置き換えますか？\n現在のデータはスナップショットとして残すので、元に戻せます。",
+  "c28_snapRestored": "以前のバージョンに戻しました（現在のデータはスナップショットとして保存）。",
+  "c28_myProj": "マイプロジェクト",
+  "c28_homeTip": "マイプロジェクト：全プロジェクト一覧、新規作成 / 開く",
+  "c28_projMoreTip": "その他：新規作成、進捗を保存、フォルダー、バックアップ書き出し、画像と計数表",
+  "c28_missingStatus": "画像なし · データは保持 · 再接続…",
+  "c28_relinkTip": "元の画像ファイルを選ぶと（ファイル名とサイズで照合）画像を戻せます",
+  "c28_packMenu": "AI 学習パックを書き出す（開発者へ送る）",
+  "c28_backupSaved": "バックアップファイルを書き出しました：{name}（プロジェクトは引き続き「マイプロジェクト」に自動保存）",
+  "c13_h_home": [
+   "「＋ 新しいプロジェクト」：名前を付けて開始。プロジェクトはこのPCのブラウザーに自動保存され、保存ボタンは不要です。",
+   "カードをクリック → 確認して開きます。現在のプロジェクトは保存済みで、いつでも戻れます。",
+   "カードにはグループ数・画像数・合計数と、「データ」「画像」の使用容量を別々に表示。",
+   "カード ⋯：名前変更、バックアップ書き出し（別PC用）、以前のバージョン、データだけ残す（画像を解放）、削除。",
+   "ブラウザーのデータを消去するとここのプロジェクトも消えます。大事なプロジェクトは定期的にバックアップを書き出してください。"
+  ],
+  "saveTip": "進捗を「マイプロジェクト」に保存（Ctrl+S、ダウンロードなし）",
+  "c16_continued": "前回のプロジェクトを開きました：{name}（「📁 マイプロジェクト」で切り替え）",
+  "saveAsTip": "バックアップファイル .mark.zip を書き出す（Ctrl+Shift+S）",
+  "c16_menuPack": "AI 学習パックを書き出す（開発者へ送る）",
+  "c16_exportPack": "AI 学習パックを書き出す…",
+  "c20_packSplit": "チャット添付サイズで分割（1 個 ≤ 8 MB、そのまま Claude に送れます）",
+  "wn_hello18_t": "Counting Helper 1.4.18",
+  "wn_hello18": "<p>新機能：<b>プロジェクトホーム</b>と目立つ<b>新規プロジェクト</b>ボタン。PCでもプロジェクトは<b>「マイプロジェクト」に自動保存</b>され、Ctrl+S でファイルをダウンロードしなくなりました。<b>データと画像を別々に保存</b>するので、画像がなくてもデータは残ります。</p>",
+  "wn_home18_t": "プロジェクトホーム",
+  "wn_home18": "<p>「📁 マイプロジェクト」は従来の「新規プロジェクト」と「プロジェクト ▾」をまとめたものです。クリックで全プロジェクト一覧、▾ で新規・保存・フォルダー・書き出し。</p><p>カードをクリックすると（確認のうえ）開きます。「＋ 新しいプロジェクト」：名前を付けて開始。</p>",
+  "wn_save18_t": "保存を気にしなくて大丈夫",
+  "wn_save18": "<p>進捗は常にこのPCのブラウザーに自動保存されます。Ctrl+S はすぐ保存するだけで、zip はダウンロードしません。</p><p>別のPCやバックアップには「📁 プロジェクト ▾」の「バックアップファイルを書き出す」を使います。</p>",
+  "wn_pack18_t": "AI 学習パック",
+  "wn_pack18": "<p>「統計 ▾」の一番下：AI 学習パックを書き出す。既定で 1 個 8 MB 以下に分割され、そのまま Claude に送ってモデル学習に使えます。</p>",
+  "wn_resize18_t": "どの枠もサイズ変更可能",
+  "wn_resize18": "<p>パネル：右下の ◢、右端、下端をドラッグ。ダイアログ：右下の角をドラッグ。サイズは記憶されます。</p>"
+ },
+ "ko": {
+  "c28_untitled": "이름 없는 프로젝트",
+  "c28_missingN": "이미지 {n}장이 없습니다. 회색 자리표시로 보이며 계수 데이터는 모두 남아 있습니다.",
+  "c28_relinked": "이미지 {n}장을 다시 연결했습니다. {left}장이 아직 없습니다.",
+  "c28_menuHome": "프로젝트 홈",
+  "c28_menuHomeTip": "모든 프로젝트 한눈에 보기; 새로 만들기·열기·관리",
+  "c28_menuBackup": "백업 파일 내보내기(다른 컴퓨터 / 백업)",
+  "c28_menuBackupTip": ".mark.zip(이미지 + 데이터) 하나를 다운로드합니다. 평소에는 필요 없음: 진행은 「내 프로젝트」에 자동 저장됩니다",
+  "c28_menuOpenBackup": "백업 파일 열기",
+  "c28_menuOpenBackupTip": ".mark.zip 프로젝트를 엽니다. 연 뒤에는 「내 프로젝트」에 자동 저장",
+  "c28_back": "현재 프로젝트로 돌아가기",
+  "c28_newProject": "새 프로젝트",
+  "c28_openBackup": "백업 파일 열기",
+  "c28_myProjects": "내 프로젝트",
+  "c28_openQ": "프로젝트를 열까요?",
+  "c28_open": "열기",
+  "c28_snapTitle": "이전 버전",
+  "c28_snapIntro": "약 10분마다 데이터 스냅숏(데이터만, 이미지 제외)을 남기고 최근 3개를 보관합니다. 복원하기 전에 현재 데이터도 남기므로 다시 되돌릴 수 있습니다.",
+  "c28_count": "총 {n}개 · 이 컴퓨터의 브라우저에 자동 저장",
+  "c28_backupAt": "마지막 백업 내보내기: {time}",
+  "c28_backupNever": "아직 백업 파일을 내보내지 않았습니다",
+  "c28_more": "더 보기",
+  "c28_freedShort": "이미지 해제됨",
+  "c28_current": "현재",
+  "c28_statGroups": "{n}개 그룹",
+  "c28_statImages": "이미지 {n}장",
+  "c28_statMarks": "{n}개",
+  "c28_modified": "수정: {time}",
+  "c28_dataSize": "데이터 {size}",
+  "c28_freedChip": "이미지 해제됨 · 데이터 보존",
+  "c28_imgSize": "이미지 {size}",
+  "c28_missingChip": "이미지 {n}장 없음",
+  "c28_empty": "아직 프로젝트가 없습니다. 「＋ 새 프로젝트」를 눌러 시작하세요.",
+  "c28_used": "이 기기 사용량: {size}",
+  "c28_free": "남은 공간 {size}",
+  "c28_storeNote": "카드 ⋯: 백업 내보내기 · 이전 버전 · 데이터만 남기기(이미지 해제) · 삭제",
+  "c28_openText": "「{name}」을(를) 열까요?",
+  "c28_openNote": "현재 「{name}」은(는) 자동 저장되었습니다. 언제든 돌아올 수 있습니다.",
+  "c28_newTitle": "새 프로젝트 이름",
+  "c28_newDefault": "프로젝트 {date}",
+  "c28_newNote": "프로젝트는 이 컴퓨터의 브라우저(「내 프로젝트」)에 자동 저장되며 저장 버튼을 누를 필요가 없습니다. 프로젝트에 여러 그룹(폴더)을 만들 수 있습니다.",
+  "c28_created": "프로젝트 「{name}」을(를) 만들었습니다. 이미지를 추가해 계수를 시작하세요. 폴더 패널의 ＋로 그룹을 만들 수 있습니다.",
+  "c28_mOpen": "열기",
+  "c28_mRename": "이름 바꾸기",
+  "c28_mBackup": "백업 파일 내보내기",
+  "c28_mSnaps": "이전 버전…",
+  "c28_mFree": "데이터만 남기기(이미지 공간 해제)",
+  "c28_mDelete": "프로젝트 삭제",
+  "c28_freeConfirm": "「{name}」의 이미지(약 {size})를 삭제하고 계수 데이터만 남길까요?\n\n표시, 그룹, 시료 정보, 통계는 남고 프로젝트도 열립니다(이미지는 회색 자리표시). 나중에 원본 이미지 파일로 「다시 연결」할 수 있습니다.\n먼저 백업 파일을 내보내는 것을 권장합니다.",
+  "c28_freed": "「{name}」의 이미지를 해제했습니다. 데이터는 남아 있습니다.",
+  "c28_snapBefore": "복원 전 데이터",
+  "c28_snapNone": "아직 스냅숏이 없습니다(저장 10분 후 첫 스냅숏이 생깁니다).",
+  "c28_snapConfirm": "「{name}」의 데이터를 {time} 버전으로 바꿀까요?\n현재 데이터는 스냅숏으로 남겨 다시 되돌릴 수 있습니다.",
+  "c28_snapRestored": "이전 버전을 복원했습니다(현재 데이터는 스냅숏으로 보관).",
+  "c28_myProj": "내 프로젝트",
+  "c28_homeTip": "내 프로젝트: 모든 프로젝트, 새로 만들기 / 열기",
+  "c28_projMoreTip": "더보기: 새 프로젝트, 진행 저장, 폴더, 백업 내보내기, 이미지와 계수표",
+  "c28_missingStatus": "이미지 없음 · 데이터 보존 · 다시 연결…",
+  "c28_relinkTip": "원본 이미지 파일을 선택하면(파일 이름과 크기로 대조) 이미지를 되살립니다",
+  "c28_packMenu": "AI 학습 팩 내보내기(개발자에게 보내기)",
+  "c28_backupSaved": "백업 파일을 내보냈습니다: {name}(프로젝트는 계속 「내 프로젝트」에 자동 저장)",
+  "c13_h_home": [
+   "「＋ 새 프로젝트」: 이름을 정하고 시작합니다. 프로젝트는 이 컴퓨터의 브라우저에 자동 저장되며 저장 버튼이 필요 없습니다.",
+   "카드를 클릭 → 확인 후 엽니다. 현재 프로젝트는 저장되어 있어 언제든 돌아올 수 있습니다.",
+   "카드에 그룹 수·이미지 수·총 개수와 「데이터」「이미지」 사용량을 따로 표시합니다.",
+   "카드 ⋯: 이름 바꾸기, 백업 내보내기(다른 컴퓨터용), 이전 버전, 데이터만 남기기(이미지 해제), 삭제.",
+   "브라우저 데이터를 지우면 여기의 프로젝트도 삭제됩니다. 중요한 프로젝트는 정기적으로 백업 파일을 내보내세요."
+  ],
+  "saveTip": "진행을 「내 프로젝트」에 저장(Ctrl+S, 다운로드 없음)",
+  "c16_continued": "지난 프로젝트를 이어서 엽니다: {name} (「📁 내 프로젝트」에서 전환)",
+  "saveAsTip": "백업 파일 .mark.zip 내보내기(Ctrl+Shift+S)",
+  "c16_menuPack": "AI 학습 팩 내보내기(개발자에게 보내기)",
+  "c16_exportPack": "AI 학습 팩 내보내기…",
+  "c20_packSplit": "채팅 첨부 크기로 나누기(한 개 ≤ 8 MB, Claude에 바로 보낼 수 있음)",
+  "wn_hello18_t": "Counting Helper 1.4.18",
+  "wn_hello18": "<p>새 기능: <b>프로젝트 홈</b>과 눈에 띄는 <b>새 프로젝트</b> 버튼. 컴퓨터에서도 프로젝트가 <b>「내 프로젝트」에 자동 저장</b>되며 Ctrl+S가 더 이상 파일을 다운로드하지 않습니다. <b>데이터와 이미지를 따로 저장</b>하므로 이미지가 없어도 데이터는 남습니다.</p>",
+  "wn_home18_t": "프로젝트 홈",
+  "wn_home18": "<p>「📁 내 프로젝트」는 기존 「새 프로젝트」와 「프로젝트 ▾」를 합친 것입니다. 클릭하면 모든 프로젝트, ▾ 에는 새로 만들기·저장·폴더·내보내기가 있습니다.</p><p>카드를 클릭하면(확인 후) 열립니다. 「＋ 새 프로젝트」: 이름을 정하고 시작합니다.</p>",
+  "wn_save18_t": "저장은 신경 쓰지 않아도 됩니다",
+  "wn_save18": "<p>진행은 항상 이 컴퓨터의 브라우저에 자동 저장됩니다. Ctrl+S는 바로 저장만 하며 zip을 다운로드하지 않습니다.</p><p>다른 컴퓨터나 백업에는 「📁 프로젝트 ▾」의 「백업 파일 내보내기」를 사용하세요.</p>",
+  "wn_pack18_t": "AI 학습 팩",
+  "wn_pack18": "<p>「통계 ▾」 맨 아래: AI 학습 팩 내보내기. 기본으로 한 개 8 MB 이하로 나뉘어 Claude에 바로 보내 모델 학습에 쓸 수 있습니다.</p>",
+  "wn_resize18_t": "모든 창 크기 조절",
+  "wn_resize18": "<p>패널: 오른쪽 아래 ◢, 오른쪽 가장자리, 아래 가장자리를 끌어 조절. 대화상자: 오른쪽 아래 모서리를 끌어 조절. 크기는 기억됩니다.</p>"
+ }
+};
+  for (const [lang, d] of Object.entries(add)) {
+    const L = I18N[lang];
+    if (!L) continue;
+    for (const [k, v] of Object.entries(d)) L[k] = v;
+  }
+})();
+
 // ===== util.js =====
 // ---------------------------------------------------------------------------
 // util.js — 通用工具函数
@@ -16863,6 +17545,17 @@ const idb = {
       });
     } catch (e) { return undefined; }
   },
+  // v1.4.17.1：同步发出写入并立即提交（不等事件循环）。用于每次操作后的小量增量备份，以及刷新 / 关闭页面时的最后一次写入。
+  putNow(key, val) {
+    const db = this._db;
+    if (!db) { this.set(key, val); return false; }
+    try {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(val, key);
+      if (tx.commit) tx.commit();
+      return true;
+    } catch (e) { return false; }
+  },
   async set(key, val) {
     try {
       const db = await this.open();
@@ -16874,6 +17567,18 @@ const idb = {
       });
       return true;
     } catch (e) { return false; }
+  },
+  // v1.4.18：列出以 prefix 开头的键（「我的项目」按 lib:<id>:meta 找回索引里缺的项目）
+  async keys(prefix) {
+    try {
+      const db = await this.open();
+      return await new Promise((resolve) => {
+        const st = db.transaction('kv').objectStore('kv');
+        const r = st.getAllKeys(IDBKeyRange.bound(prefix, prefix + '\uffff'));
+        r.onsuccess = () => resolve(r.result || []);
+        r.onerror = () => resolve([]);
+      });
+    } catch (e) { return []; }
   },
   async del(key) {
     try {
@@ -16971,13 +17676,13 @@ const TOUR_STEPS = [
 ];
 
 // v1.4.14：版本更新后第一次打开时，用同样的箭头引导展示新功能（「新功能导览」）；新用户先看普通教程
-const WHATSNEW_VER = '1.4.17';
+const WHATSNEW_VER = '1.4.18';
 const WHATSNEW_STEPS = [
-  { key: 'hello17', emoji: '🎉' },
-  { key: 'free17', emoji: '🪟', target: ['#folderPanel', '[data-cmd="toggleFolders"]'] },
-  { key: 'nav17', emoji: '↔', target: ['#navNext'] },
-  { key: 'save17', emoji: '💾', target: ['#stSaved'] },
-  { key: 'update17', emoji: '⬆️' }
+  { key: 'hello18', emoji: '🎉' },
+  { key: 'home18', emoji: '📁', target: ['#btnHome'] },
+  { key: 'save18', emoji: '💾', target: ['#btnSave'] },
+  { key: 'pack18', emoji: '🧠', target: ['#btnStats'] },
+  { key: 'resize18', emoji: '↘', target: ['#folderPanel', '[data-cmd="toggleFolders"]'] }
 ];
 const tour = { i: -1, el: null, ring: null, card: null, target: null, steps: TOUR_STEPS, wn: false };
 
@@ -19239,7 +19944,7 @@ function initStackBar() {
 // 命令是纯数据（可序列化为 JSON），随项目文件一起保存，重新打开项目后仍可撤回。
 // 坐标单位：图片原始像素。尺寸单位："u" = max(图宽, 图高)/1000 像素。
 // ---------------------------------------------------------------------------
-const APP_VERSION = '1.4.17';
+const APP_VERSION = '1.4.18';
 const FORMAT_ID = 'counting-tool-project';          // v1.0：单张图片的 .mark.json
 const WS_FORMAT_ID = 'counting-tool-workspace';     // v1.1 起：多图项目 .mark.zip
 const WS_FORMAT_VERSION = 5;   // v1.3：图形对象 shape、标记单独大小 mw/mh、图层顺序、锁定
@@ -19619,7 +20324,8 @@ function serializeEntry(e) {
   delete doc.categories;
   return {
     id: e.id, folderId: e.folderId, no: e.no, customName: e.customName || null, done: !!e.done,
-    file: e.file, doc, history: e.history, view: e.view || null
+    file: e.file, doc, history: e.history, view: e.view || null,
+    ...(e.imgMissing ? { imgMissing: true } : {})
   };
 }
 
@@ -25571,7 +26277,9 @@ function deleteFolder(id) {
 async function replaceWorkspace(ws, activeId) {
   lastRename = null;   // v1.4.10.1：撤销批量命名只对本项目有效
   if (typeof orgUndo !== 'undefined') { orgUndo = null; if (orgSel) orgSel.clear(); }   // v1.4.10.6
+  state.projNamed = false;
   state.libId = null;      // v1.4.10.6：本机项目库 / 文件夹（打开后由调用者重新设置）
+  persistedSid.clear(); lastFullStruct = null;   // v1.4.17.1：增量备份的记录属于原项目（图片 id 在不同项目间会重复）
   setLibOpen(null);   // v1.4.11：打开别的项目 / 新建后，下次不再自动接上原项目（IndexedDB 写入按顺序排队，之后的 setLibOpen(pid) 在它后面）
   if ($('#dropContinue')) $('#dropContinue').remove();
   state.dirHandle = null;
@@ -26724,6 +27432,7 @@ function isTypingTarget(el) {
 }
 
 function onKeyDown(e) {
+  if (typeof homeIsOpen === 'function' && homeIsOpen() && !isTypingTarget(e.target)) return;   // v1.4.18：项目主页打开时不响应计数快捷键
   const mod = e.ctrlKey || e.metaKey;
   const key = e.key.toLowerCase();
   if ((e.key === 'Control' || e.key === 'Meta') && !isTypingTarget(e.target)) { setCtrlHeld(true); return; }
@@ -26882,7 +27591,9 @@ async function openFileDialog() {
 }
 
 // 打开若干文件：项目文件（.zip / .json）替换当前项目；图片加入当前文件夹
+let userOpenSeq = 0;   // v1.4.18：用户打开文件 / 图片的次数（启动时自动接上项目若与之重叠，放弃自动接上）
 async function openFiles(files, handles) {
+  userOpenSeq++;
   files = Array.from(files || []).filter(Boolean);
   if (!files.length) return;
   const projects = [], images = [];
@@ -27010,7 +27721,7 @@ async function openProject(file, handle) {
   const u8 = new Uint8Array(buf);
   if (isZip(u8)) {
     await loadWorkspaceZip(buf);
-    state.fileHandle = handle || null;
+    state.fileHandle = null;   // v1.4.18：打开的备份文件只是来源；之后自动保存进「我的项目」
     state.fileName = file.name;
   } else {
     await loadLegacyProject(JSON.parse(new TextDecoder().decode(u8)));
@@ -27068,6 +27779,7 @@ function buildWorkspace(meta, getBlob, getAssetBlob, getPlanes) {
       id: se.id, folderId: se.folderId, no: se.no, customName: se.customName || null, done: !!se.done,
       doc, history, savedStateId: 0, view: se.view || null, blob, file: se.file
     };
+    if (se.imgMissing) e.imgMissing = true;   // v1.4.18：占位图（原图已释放 / 缺失），数据完整
     // v1.4.9.8：堆栈的各个平面；缺失时退回只显示预览图
     if (doc.stack) {
       const planes = getPlanes ? getPlanes(se) : null;
@@ -27166,50 +27878,43 @@ const PROJECT_SUMMARY_CSV = 'counts_summary.csv';
 
 // v1.4.10.6：「保存」按项目来源分流 —— 文件夹 → 写回文件夹；手机（没有打开的项目文件）→ 本机项目库（不下载）；
 // 其余 → 项目文件 .mark.zip。「另存为」总是另存为项目文件
+// v1.4.18：Ctrl+S = 存进「我的项目」（不下载）；Ctrl+Shift+S / 「导出备份文件」= 下载项目文件（换电脑 / 备份）
 async function saveProject(saveAs) {
   if (!saveAs && state.dirHandle) return saveProjectToFolder(false);
-  if (!saveAs && !state.fileHandle && (isMobile() || state.libId)) return saveToLibrary();
-  return saveProjectFile(saveAs);
+  if (!saveAs) return saveToLibrary();
+  return saveProjectFile(true);
 }
 
-async function saveProjectFile(saveAs) {
+// v1.4.18：导出备份文件（.mark.zip，换电脑 / 备份 / 发给别人）。只是导出一份副本：项目仍保存在「我的项目」（或项目文件夹）里
+async function saveProjectFile() {
   if (!state.ws || !orderedEntries().length || busySaving) return;
   commitTextEditor();
+  if (savesToLibrary() && isDirty()) await saveToLibrary({ auto: true });   // 先把进度存好
   busySaving = true;
   showBusy(true);
   try {
     const now = new Date().toISOString();
     for (const e of orderedEntries()) {
-      if (isEntryDirty(e)) {
-        e.doc.meta.modifiedAt = now;
+      if (isEntryDirty(e) || !e.doc.meta.modifiedAt) {
+        e.doc.meta.modifiedAt = e.doc.meta.modifiedAt || now;
         if (state.settings.operator) e.doc.meta.operator = state.settings.operator;
       }
     }
     const blob = await buildProjectZip();
-    let result = null;
-    if (state.fileHandle && !saveAs) {
-      try {
-        await writeToHandle(state.fileHandle, blob);
-        result = { name: state.fileHandle.name, handle: state.fileHandle };
-      } catch (e) { result = null; }
-    }
-    if (!result) {
-      // state.fileName 也可能是项目库名或「文件夹/」，只有 .zip 名才沿用
-      const zipName = state.fileName && /\.zip$/i.test(state.fileName) ? state.fileName : null;
-      const suggested = (!saveAs && zipName) || projectFileName();
-      result = await saveBlobAs(blob, suggested, { description: 'Counting project', accept: { 'application/zip': ['.zip'] } }, { ask: saveAs || !zipName });
-    }
+    const name = safeFileName(projectDisplayName() || 'project') + '.mark.zip';
+    const result = await saveBlobAs(blob, name, { description: 'Counting project', accept: { 'application/zip': ['.zip'] } });
     if (!result) return;
-    state.fileHandle = result.handle;
-    state.fileName = result.name;
-    state.dirHandle = null;
-    // 注意：保存不清空撤回/重做栈
-    for (const e of orderedEntries()) e.savedStateId = entryStateId(e);
-    state.ws.savedStructVersion = state.ws.structVersion;
-    await clearBackup();
-    onWorkspaceChanged();
+    if (state.libId) {
+      const rec = libRecCache.get(state.libId) || (await libIndex()).find(r => r.id === state.libId);
+      if (rec) { rec.exportedAt = Date.now(); await libRecSet(Object.assign({}, rec)); }
+    }
+    if (savesToLibrary() && !state.libId) {   // 没能存进「我的项目」：导出的文件就是保存
+      for (const e of orderedEntries()) e.savedStateId = entryStateId(e);
+      state.ws.savedStructVersion = state.ws.structVersion;
+      onWorkspaceChanged();
+    }
     updateStatus();
-    toast(t('savedToast', { name: result.name }));
+    toast(t('c28_backupSaved', { name: result.name }), 5000);
   } finally {
     busySaving = false;
     showBusy(false);
@@ -27391,6 +28096,8 @@ async function exportAll() {
 // 图片（Blob）每张只备份一次；之后每 30 秒只备份标注与历史（很小），并在浏览器空闲时执行。
 let backedUpBlobs = new Set();
 let lastAutosaveSig = null;
+let wsBid = null;            // v1.4.17.1：本次崩溃备份的编号（增量备份按它对应）
+let lastFullStruct = null;   // 最近一次整份备份（崩溃备份或项目库）时的 structVersion
 
 function resetAutosaveTracking() {
   lastAutosaveSig = null;
@@ -27407,39 +28114,63 @@ function autosave() {
   autosaveRun = autosaveOnce().catch(e => { console.error(e); }).finally(() => { autosaveRun = null; });
   return autosaveRun;
 }
+// v1.4.18：保存去向——打开的是电脑上的项目文件夹时写回文件夹；其余（电脑和手机）都自动保存进「我的项目」
+const savesToLibrary = () => !state.dirHandle;
 async function autosaveOnce() {
   if (!state.ws || !isDirty()) return;
   const sig = autosaveSignature();
   if (sig === lastAutosaveSig) return;
-  // v1.4.10.6：手机上（没有打开的项目文件 / 文件夹）或项目来自本机项目库时，直接自动保存到本机项目库
-  if ((isMobile() && !state.fileHandle && !state.dirHandle) || (state.libId && !state.fileHandle && !state.dirHandle)) {
+  if (savesToLibrary()) {
     if (await saveToLibrary({ auto: true })) { lastAutosaveSig = sig; return; }
   }
+  const db = idb._db || await idb.open().catch(() => null);
+  if (!db) return;
+  return writeCrashBackup(db, sig);
+}
+// 崩溃备份 'ws'（项目文件夹的项目；或「我的项目」暂时写不了时）
+// v1.4.17.1：新图片、素材与项目数据放进同一个事务，同步发出并立即提交（中间没有 await）。
+// 这样即使在刷新 / 关闭页面的事件里调用，写入也已全部交给浏览器；而且图片与项目数据要么都写入、要么都不写。
+async function writeCrashBackup(db, sig) {
   const entries = orderedEntries();
-  for (const e of entries) {
-    if (backedUpBlobs.has(e.id)) continue;
-    if (!(await idb.set('blob:' + e.id, e.blob))) return;
-    if (e.planes && !(await idb.set('planes:' + e.id, e.planes))) return;
-    backedUpBlobs.add(e.id);
-  }
-  for (const a of Object.values(state.ws.assets || {})) {
-    const key = 'asset:' + a.id;
-    if (backedUpBlobs.has(key)) continue;
-    if (!(await idb.set(key, a.blob))) return;
-    backedUpBlobs.add(key);
-  }
-  const meta = serializeWorkspace();
-  meta.savedStates = {};
-  entries.forEach(e => { meta.savedStates[e.id] = e.savedStateId; });
-  const ok = await idb.set('ws', {
-    time: Date.now(),
-    fileName: state.fileName,
-    libId: state.libId || null,
-    title: projectFileName(),
-    blobIds: Array.from(backedUpBlobs),
-    meta
-  });
-  if (ok) lastAutosaveSig = sig;
+  const added = [];
+  let tx;
+  try {
+    tx = db.transaction('kv', 'readwrite');
+    const st = tx.objectStore('kv');
+    for (const e of entries) {
+      if (backedUpBlobs.has(e.id)) continue;
+      st.put(e.blob, 'blob:' + e.id);
+      if (e.planes) st.put(e.planes, 'planes:' + e.id);
+      added.push(e.id);
+    }
+    for (const a of Object.values(state.ws.assets || {})) {
+      const key = 'asset:' + a.id;
+      if (backedUpBlobs.has(key)) continue;
+      st.put(a.blob, key);
+      added.push(key);
+    }
+    const meta = serializeWorkspace();
+    meta.savedStates = {};
+    entries.forEach(e => { meta.savedStates[e.id] = e.savedStateId; });
+    if (!wsBid) wsBid = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    st.put({
+      bid: wsBid,
+      time: Date.now(),
+      fileName: state.fileName,
+      libId: state.libId || null,
+      title: projectFileName(),
+      blobIds: Array.from(backedUpBlobs).concat(added),
+      meta
+    }, 'ws');
+    if (tx.commit) tx.commit();
+  } catch (e) { console.error(e); return; }
+  const struct = state.ws.structVersion;
+  const sids = new Map(entries.map(e => [e.id, entryStateId(e)]));
+  const ok = await new Promise((resolve) => { tx.oncomplete = () => resolve(true); tx.onerror = tx.onabort = () => resolve(false); });
+  if (!ok) return;
+  for (const k of added) backedUpBlobs.add(k);
+  lastAutosaveSig = sig; lastFullStruct = struct;
+  for (const [id, sid] of sids) persistedSid.set(id, sid);
 }
 
 // v1.4.17：自动保存要把整个项目写进 IndexedDB（结构化克隆在主线程，大项目几十毫秒）。
@@ -27461,6 +28192,86 @@ function autosaveWhenIdle() {
   else autosave();
 }
 
+// v1.4.17.1：新加的图片尽快备份（约 0.2 秒后，不等停手；整份备份在一个事务里同步发出）。第一次备份要写整张图片，较慢；
+// 若在那之前刷新 / 关闭，这张图上的工作会丢。图片备份好之后，每次只写标注，几十毫秒即可完成。
+function pendingImageBackup() {
+  if (!state.ws || !isDirty()) return false;
+  if (savesToLibrary()) { const done = state.libId && libWritten.get(state.libId); return orderedEntries().some(e => !e.imgMissing && (!done || !done.has(e.blob))); }
+  return orderedEntries().some(e => !backedUpBlobs.has(e.id));
+}
+let autosaveSoonTimer = null;
+function autosaveSoon(ms) {
+  clearTimeout(autosaveSoonTimer);
+  autosaveSoonTimer = setTimeout(() => { autosaveSoonTimer = null; autosave(); }, ms == null ? 1500 : ms);
+}
+
+// ---- v1.4.17.1：单张图的增量备份 ------------------------------------------------
+// 整份备份（崩溃备份 'ws' 或「我的项目」）要克隆整个项目，只在停手后做；每次操作后只写当前这一张图
+// （标注 + 撤回记录 + 类别），数据小、立即提交。恢复时用比整份备份新的增量覆盖对应图片。
+// 刷新 / 关闭页面时同步再写一次，不依赖页面卸载期间的异步保存（「离开」提示显示时页面是暂停的）。
+const persistedSid = new Map();   // 图片 id → 已写入备份（整份或增量）时的 entryStateId
+function markEntriesPersisted() { if (state.ws) for (const e of orderedEntries()) persistedSid.set(e.id, entryStateId(e)); }
+function deltaBase() {
+  if (!state.ws) return null;
+  if (savesToLibrary() && state.libId) return 'lib:' + state.libId;
+  if (savesToLibrary() && libBusy) return null;
+  return wsBid ? 'ws:' + wsBid : null;
+}
+function writeEntryDelta(e) {
+  const base = deltaBase();
+  if (!base || !e) return false;
+  const sid = entryStateId(e);
+  if (persistedSid.get(e.id) === sid) return true;
+  // 整份备份里要已有这张图（图片本身只在整份备份中）
+  const inBase = base.startsWith('ws:') ? backedUpBlobs.has(e.id) : !!(libWritten.get(state.libId) && libWritten.get(state.libId).has(e.blob));
+  if (!inBase) return false;
+  const ok = idb.putNow('delta:' + base + ':' + e.id, { base, time: Date.now(), sid, entry: serializeEntry(e), categories: state.ws.categories, nextCatId: state.ws.nextCatId });
+  if (ok) persistedSid.set(e.id, sid);
+  return ok;
+}
+let deltaQueued = false;
+function queueEntryDelta() {
+  if (deltaQueued) return;
+  deltaQueued = true;
+  requestAnimationFrame(() => {
+    deltaQueued = false;
+    // 还没有整份备份（刚打开项目文件、手机上第一次）：尽快做一份，之后才能写增量
+    if (!writeEntryDelta(state.entry) && state.ws && isDirty()) autosaveSoon();
+  });
+}
+// 恢复：把比整份备份新的增量放进 meta（返回用了增量的图片 id）
+async function applyDeltas(meta, base, baseTime) {
+  const used = [];
+  let catFrom = null;
+  for (let i = 0; i < meta.images.length; i++) {
+    const d = await idb.get('delta:' + base + ':' + meta.images[i].id);
+    if (!d || d.base !== base || !(d.time > baseTime) || !d.entry || d.entry.id !== meta.images[i].id) continue;
+    // 与整份记录相同（增量在整份保存期间写入）：不算未保存的改动
+    if (JSON.stringify(d.entry) === JSON.stringify(meta.images[i]) && (!d.categories || JSON.stringify(d.categories) === JSON.stringify(meta.categories))) continue;
+    meta.images[i] = d.entry;
+    used.push(d.entry.id);
+    if (d.categories && (!catFrom || d.time > catFrom.time)) catFrom = d;
+  }
+  if (catFrom) { meta.categories = catFrom.categories; meta.nextCatId = catFrom.nextCatId; }
+  return used;
+}
+// 整份备份落后（有新图片还没备份，或文件夹 / 图片结构改过）时尽快补一份整份备份
+function fullBackupBehind() {
+  if (!state.ws || !isDirty()) return false;
+  return pendingImageBackup() || (lastFullStruct !== null && lastFullStruct !== state.ws.structVersion) || (lastFullStruct === null && orderedEntries().length > 0 && !deltaBase());
+}
+
+// 刷新 / 关闭页面时：同步发出整份保存（不等缩略图等异步工作）。返回 false = 没能发出
+function autosaveUnload() {
+  if (!state.ws || !isDirty()) return true;
+  const db = idb._db;
+  if (!db) return false;
+  const lib = savesToLibrary() && (orderedEntries().length || state.libId) && (!state.libId || libRecCache.has(state.libId)) && !libBusy;
+  if (lib) saveToLibrary({ auto: true, sync: true });
+  else writeCrashBackup(db, autosaveSignature());
+  return true;
+}
+
 async function clearBackup() {
   const rec = await idb.get('ws');
   const ids = new Set([...(rec && rec.blobIds ? rec.blobIds : []), ...backedUpBlobs]);
@@ -27473,6 +28284,7 @@ async function clearBackup() {
   await idb.del('recoveryImage');
   backedUpBlobs = new Set();
   lastAutosaveSig = null;
+  wsBid = null;
 }
 
 async function checkRecovery() {
@@ -27484,6 +28296,7 @@ async function checkRecovery() {
   }
   // v1.4.17：不再询问，直接恢复（以前点「取消」会删掉备份，工作就丢了）；不想要时可新建项目
   try {
+    const used = rec.bid ? await applyDeltas(rec.meta, 'ws:' + rec.bid, rec.time || 0) : [];
     const blobs = {};
     const planes = {};
     for (const se of rec.meta.images) {
@@ -27492,6 +28305,7 @@ async function checkRecovery() {
     }
     const assetBlobs = {};
     for (const am of rec.meta.assets || []) assetBlobs[am.id] = await idb.get('asset:' + am.id);
+    await fillMissingImages(rec.meta, blobs);   // v1.4.18：缺图片也恢复数据
     const ws = buildWorkspace(rec.meta, se => blobs[se.id], am => assetBlobs[am.id], se => planes[se.id]);
     Object.values(ws.images).forEach(e => {
       if (rec.meta.savedStates && rec.meta.savedStates[e.id] !== undefined) e.savedStateId = rec.meta.savedStates[e.id];
@@ -27500,9 +28314,15 @@ async function checkRecovery() {
     await replaceWorkspace(ws, rec.meta.activeId);
     state.fileName = rec.fileName || null;
     state.libId = rec.libId || null;
-    if (state.libId) await setLibOpen(state.libId);
+    if (state.libId) { await setLibOpen(state.libId); const lr = (await libIndex()).find(r => r.id === state.libId); if (lr) libRecCache.set(lr.id, lr); else state.libId = null; }
     backedUpBlobs = new Set(rec.blobIds || []);
-    toast(t('c27_recovered', { time: formatTime(rec.time) }), 5000);
+    wsBid = rec.bid || null;
+    lastFullStruct = state.ws.structVersion;
+    markEntriesPersisted();
+    for (const id of used) persistedSid.delete(id);   // 增量里的内容尽快并进整份备份
+    if (used.length) lastAutosaveSig = null;
+    const lastTime = used.length ? Date.now() : rec.time;
+    toast(t('c27_recovered', { time: formatTime(lastTime) }), 5000);
   } catch (e) {
     // 恢复失败也不删备份：下次（或新版本）还能再试
     console.error(e);
@@ -27548,9 +28368,18 @@ function initAutosave() {
   window.addEventListener('pagehide', () => autosave());
   // v1.4.17：请浏览器把本机数据设为「持久」，存储紧张时不自动清除（Chrome 对常用网站 / 已安装应用会同意）
   requestPersistentStorage();
+  // v1.4.17.1：刷新 / 关闭时同步写入当前图片的增量（立即提交）；本机备份已包含全部内容时不弹「离开」提示
+  // （刷新后自动恢复）。只有新图片 / 结构改动还没进整份备份时才提示（尽量保存，但不能保证）。
   window.addEventListener('beforeunload', (e) => {
-    if (isDirty() && !window.__ctReloading) { autosave(); e.preventDefault(); e.returnValue = ''; }
+    if (window.__ctReloading || !state.ws) return;
+    const deltaOk = writeEntryDelta(state.entry);
+    if (!isDirty()) return;
+    if (!fullBackupBehind() && deltaOk) return;
+    // v1.4.18：整份保存（「我的项目」或崩溃备份）在本函数内同步发出并提交，不需要提示
+    if (autosaveUnload()) return;
+    e.preventDefault(); e.returnValue = '';   // 数据库没打开：请浏览器先问一下
   });
+  window.addEventListener('pagehide', () => { if (state.ws) writeEntryDelta(state.entry); });
 }
 
 // ===== statmath.js =====
@@ -29309,7 +30138,9 @@ function initStats() {
     if (!menu.hidden) return;   // 已展开：不重建（否则正在点击的按钮会被替换）
     // 分组显示（与统计窗口的标签一致）
     menu.innerHTML = [['c6_grpAnalysis', ['overview', 'compare', 'within', 'countm', 'chart']], ['c6_grpCalc', ['conc', 'pfu', 'cfu']], ['c6_grpOut', ['export']]]
-      .map(([g, ks]) => `<div class="ctx-head ctx-grp">${escapeHtml(t(g))}</div>` + ks.map(k => `<button data-st="${k}">${escapeHtml(t('stab_' + k))}</button>`).join('')).join('');
+      .map(([g, ks]) => `<div class="ctx-head ctx-grp">${escapeHtml(t(g))}</div>` + ks.map(k => `<button data-st="${k}">${escapeHtml(t('stab_' + k))}</button>`).join('')).join('') +
+      // v1.4.18：导出 AI 训练包（发给开发者训练内置模型；默认按聊天附件大小分卷）
+      `<div class="ctx-sep"></div><button data-st="learnPack">🧠 ${escapeHtml(t('c28_packMenu'))}</button>`;
     const r = btn.getBoundingClientRect();
     menu.hidden = false;
     menu.style.left = Math.max(8, Math.min(r.left, innerWidth - menu.offsetWidth - 8)) + 'px';   // 不超出屏幕右边（手机）
@@ -29334,6 +30165,7 @@ function initStats() {
     const b = e.target.closest('button[data-st]');
     if (!b) return;
     menu.hidden = true;
+    if (b.dataset.st === 'learnPack') { exportLearnPack(); return; }
     openStats(b.dataset.st);
   });
 }
@@ -31690,7 +32522,7 @@ const HELP_SPOTS = [
   { id: 'renameDialog', key: () => 'rename' },
   { id: 'nameDialog', key: () => 'name' },
   { id: 'delImgDialog', key: () => 'delimg' },
-  { id: 'libDialog', key: () => 'lib' },
+  { id: 'homeView', head: '.hv-head', after: '.hv-actions', key: () => 'home' },
   { id: 'folderDialog', key: () => 'folderdlg' },
   { id: 'imgDialog', key: () => 'imginfo' },
   { id: 'packDialog', key: () => 'pack' },
@@ -32311,15 +33143,14 @@ async function renameProjectUI() {
   if (v == null) return;
   const name = v.slice(0, 80);
   if (state.libId) {   // 本机项目库：改名单上的名字
-    const idx = await libIndex(), rec = idx.find(r => r.id === state.libId);
-    if (rec) { rec.name = name; rec.named = true; await idb.set(LIB_INDEX, idx); }
+    await setLibName(state.libId, name);
     state.fileName = name;
   } else if (state.dirHandle) {
     state.fileName = state.dirHandle.name + '/';   // 文件夹名由系统决定
     toast(t('c18_projRenameDir'), 5000);
-  } else {   // 项目文件：下次保存用新名字（另存为新文件）
-    state.fileName = safeFileName(name) + '.mark.zip';
-    state.fileHandle = null;
+  } else {   // 还没进「我的项目」：存进去时用这个名字
+    state.fileName = name;
+    state.projNamed = true;
   }
   updateStatus();
   renderFolderTree();
@@ -32346,10 +33177,65 @@ const libWritten = new Map();   // 项目 id → WeakSet(已写入的 Blob / 平
 // v1.4.17：项目 id → 上次写入的图片键列表。自动保存不必每次把整个旧记录从 IndexedDB 读回（反序列化在主线程，大项目约 10–30 ms，停顿后移动鼠标会卡一下）
 const libKeysCache = new Map();
 
-const libIndex = async () => (await idb.get(LIB_INDEX)) || [];
+// v1.4.18：每个项目一条记录 lib:<id>:rec（名称、统计、占用空间、上次导出备份）——保存时随数据一起写，不用先读索引；
+// lib:index 仍维护（项目顺序、旧版本读取）。索引里缺的项目按 lib:<id>:meta 找回（例如刷新时索引没写进去）。
+const libRecCache = new Map();   // 项目 id → 记录
+const LIB_SNAP_MS = 10 * 60 * 1000, LIB_SNAPS = 3;   // 数据快照：至少隔 10 分钟一份，保留最近 3 份
+async function libIndex() {
+  const idx = ((await idb.get(LIB_INDEX)) || []).map(r => Object.assign({}, r));
+  const have = new Set(idx.map(r => r.id));
+  for (const k of await idb.keys('lib:')) {
+    const m = /^lib:([^:]+):meta$/.exec(k);
+    if (m && !have.has(m[1])) { have.add(m[1]); idx.push({ id: m[1], name: m[1], time: 0, images: 0 }); }
+  }
+  for (const r of idx) {
+    let rec = libRecCache.get(r.id) || await idb.get(`lib:${r.id}:rec`);
+    if (!rec) rec = await migrateLibRec(r);   // v1.4.17.1 及以前保存的项目：没有 rec，一次性从数据算出卡片信息
+    if (rec) { libRecCache.set(r.id, rec); Object.assign(r, rec); }
+  }
+  return idx;
+}
+// 旧版本「我的项目」：从保存的数据算出组数、计数、数据 / 图片大小，写成 rec（只做一次）
+async function migrateLibRec(r) {
+  try {
+    const m = await idb.get(`lib:${r.id}:meta`);
+    if (!m || !m.meta) return null;
+    const imgs = m.meta.images || [];
+    let marks = 0, imgBytes = 0;
+    for (const se of imgs) { try { marks += markerCount(se); } catch (e) { /* 忽略 */ } }
+    for (const k of m.keys || []) { const b = await idb.get(k); if (b && b.size) imgBytes += b.size; }
+    let dataBytes = 0;
+    try { dataBytes = JSON.stringify(m.meta).length; } catch (e) { /* 忽略 */ }
+    const rec = Object.assign({}, r, { images: imgs.length, folders: (m.meta.folders || []).length, marks, imgBytes, dataBytes,
+      missing: imgs.filter(se => se.imgMissing).length, time: r.time || Date.parse(m.meta.savedAt) || 0, created: r.time || Date.now() });
+    await idb.set(`lib:${r.id}:rec`, rec);
+    return rec;
+  } catch (e) { console.error(e); return null; }
+}
+async function libIndexPut(rec) {   // 新项目 / 改名时更新 lib:index（不是数据安全的关键路径）
+  const idx = (await idb.get(LIB_INDEX)) || [];
+  const row = { id: rec.id, name: rec.name, named: !!rec.named, time: rec.time, images: rec.images };
+  const i = idx.findIndex(r => r.id === rec.id);
+  if (i >= 0) idx[i] = row; else idx.unshift(row);
+  await idb.set(LIB_INDEX, idx);
+}
+async function libRecSet(rec) {
+  libRecCache.set(rec.id, rec);
+  await idb.set(`lib:${rec.id}:rec`, rec);
+  await libIndexPut(rec);
+}
+async function setLibName(pid, name) {
+  const rec = (await libIndex()).find(r => r.id === pid);
+  if (!rec) return;
+  rec.name = name; rec.named = true;
+  await libRecSet(rec);
+  if (state.libId === pid) { state.fileName = name; updateStatus(); }
+}
 const libKey = (pid, kind, id) => `lib:${pid}:${kind}:${id}`;
 const fmtBytes = (b) => (b >= 1073741824 ? (b / 1073741824).toFixed(1) + ' GB' : fmtSize(b));
 const canPickDir = () => typeof window.showDirectoryPicker === 'function';
+const newLibId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const defaultProjName = () => (state.fileName || projectFileName()).replace(/\.mark\.zip$/i, '').replace(/\.zip$/i, '').replace(/\/$/, '');
 
 function markProjectSaved() {
   for (const e of orderedEntries()) e.savedStateId = entryStateId(e);
@@ -32359,62 +33245,122 @@ function markProjectSaved() {
   updateStatus();
 }
 
+// 项目统计（卡片上显示）
+function projectStats() {
+  const es = orderedEntries();
+  let imgBytes = 0;
+  for (const e of es) if (!e.imgMissing && e.blob) imgBytes += e.blob.size || 0;
+  for (const a of Object.values(state.ws.assets || {})) imgBytes += (a.blob && a.blob.size) || 0;
+  return { images: es.length, folders: state.ws.folders.length, marks: es.reduce((n, e) => n + markerCount(e), 0), imgBytes,
+    missing: es.filter(e => e.imgMissing).length };
+}
+// 卡片缩略图：当前图片缩成 320×200（JPEG，约 10 KB）
+async function projectThumb() {
+  try {
+    const img = state.img;
+    if (!img || !img.width) return null;
+    const W = 320, H = 200, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const s = Math.max(W / img.width, H / img.height);
+    g.fillStyle = '#3b3d41'; g.fillRect(0, 0, W, H);
+    g.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
+    return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.8));
+  } catch (e) { return null; }
+}
+
 // ---- 本机项目库 -------------------------------------------------------------------
+// v1.4.18：新图片、数据记录、项目记录（以及到期的快照 / 缩略图）放进同一个事务，数据库已打开时同步发出并提交：
+// 刷新 / 关闭页面时调用也能写完，且图片与数据要么都写入、要么都不写。opts.sync：不做需要等待的事（缩略图、改名询问）。
 let libBusy = false;
 async function saveToLibrary(opts) {
   opts = opts || {};
-  if (!state.ws || !orderedEntries().length || libBusy) return false;
+  if (!state.ws || libBusy) return false;
+  if (!orderedEntries().length && !state.libId) return false;
   commitTextEditor();
-  const index = await libIndex();
-  let rec = state.libId && index.find(r => r.id === state.libId);
+  let rec = state.libId ? (libRecCache.get(state.libId) || null) : null;
+  if (state.libId && !rec && !opts.sync) rec = (await libIndex()).find(r => r.id === state.libId) || null;
+  if (state.libId && !rec && opts.sync) return false;   // 关闭页面时不知道项目记录：交给崩溃备份，不覆盖名称
+  const prevImages = rec ? rec.images : -1;
   if (!opts.auto && (!rec || !rec.named)) {
     // 第一次手动保存：起个名字（自动保存时不打扰，用默认名）
-    const v = await askText({ title: t('c15_libName'), value: (rec && rec.name) || projectFileName().replace(/\.mark\.zip$/, ''), note: t('c15_libNameNote') });
+    const v = await askText({ title: t('c15_libName'), value: (rec && rec.name) || defaultProjName(), note: t('c15_libNameNote') });
     if (v == null) return false;
-    rec = rec || { id: 'p' + Date.now().toString(36) };
+    rec = Object.assign({}, rec || { id: state.libId || newLibId(), created: Date.now() });
     rec.name = v.slice(0, 80);
     rec.named = true;
   }
-  if (!rec) rec = { id: 'p' + Date.now().toString(36), name: projectFileName().replace(/\.mark\.zip$/, ''), named: false };
+  if (!rec) rec = { id: state.libId || newLibId(), name: defaultProjName(), named: !!state.projNamed, created: Date.now() };
+  rec = Object.assign({}, rec);
+  const pid = rec.id;
+  const isNew = !libRecCache.has(pid);
+  const now = Date.now();
+  const snapDue = !rec.snapAt || now - rec.snapAt >= LIB_SNAP_MS;
+  let thumb = null;
+  if (!opts.sync && (snapDue || !opts.auto || !rec.hasThumb)) thumb = await projectThumb();
+  if (libBusy) return false;
+  const db = idb._db || (opts.sync ? null : await idb.open().catch(() => null));
+  if (!db || libBusy) return false;
+  // 旧的图片键要在写入新 meta 之前读出，之后才能删掉已不在项目中的图片
+  let oldKeys = libKeysCache.get(pid) || null;
+  if (!oldKeys && !isNew && !opts.sync) { const old = await idb.get(`lib:${pid}:meta`).catch(() => null); oldKeys = old && old.keys ? old.keys : []; }
+  if (libBusy) return false;
   libBusy = true;
   if (!opts.auto) showBusy(true);
   try {
-    const pid = rec.id;
     if (!libWritten.has(pid)) libWritten.set(pid, new WeakSet());
     const done = libWritten.get(pid);
-    const keys = [];
+    const keys = [], added = [];
+    const tx = db.transaction('kv', 'readwrite');
+    const st = tx.objectStore('kv');
     for (const e of orderedEntries()) {
+      if (e.imgMissing) continue;   // 图片缺失（已释放）：只存数据
       const k = libKey(pid, 'b', e.id);
       keys.push(k);
-      if (!done.has(e.blob)) { if (!(await idb.set(k, e.blob))) throw new Error('storage'); done.add(e.blob); }
+      if (!done.has(e.blob)) { st.put(e.blob, k); added.push(e.blob); }
       if (e.planes) {
         const kp = libKey(pid, 'p', e.id);
         keys.push(kp);
-        if (!done.has(e.planes)) { if (!(await idb.set(kp, e.planes))) throw new Error('storage'); done.add(e.planes); }
+        if (!done.has(e.planes)) { st.put(e.planes, kp); added.push(e.planes); }
       }
     }
     for (const a of Object.values(state.ws.assets || {})) {
       const k = libKey(pid, 'a', a.id);
       keys.push(k);
-      if (!done.has(a.blob)) { if (!(await idb.set(k, a.blob))) throw new Error('storage'); done.add(a.blob); }
+      if (!done.has(a.blob)) { st.put(a.blob, k); added.push(a.blob); }
     }
-    let oldKeys = libKeysCache.get(pid);
-    if (!oldKeys) { const old = await idb.get(`lib:${pid}:meta`); oldKeys = old && old.keys ? old.keys : []; }
-    if (!(await idb.set(`lib:${pid}:meta`, { meta: serializeWorkspace(), keys }))) throw new Error('storage');
+    const meta = serializeWorkspace();
+    st.put({ meta, keys }, `lib:${pid}:meta`);
+    Object.assign(rec, projectStats(), { time: now });
+    if (snapDue) {
+      const slot = (rec.snapN || 0) % LIB_SNAPS;
+      st.put({ time: now, images: rec.images, marks: rec.marks, meta }, `lib:${pid}:snap:${slot}`);
+      rec.snapN = (rec.snapN || 0) + 1; rec.snapAt = now;
+      if (!opts.sync) { try { rec.dataBytes = JSON.stringify(meta).length; } catch (e) { /* 忽略 */ } }
+    }
+    if (thumb) { st.put(thumb, `lib:${pid}:thumb`); rec.hasThumb = true; }
+    st.put(rec, `lib:${pid}:rec`);
+    if (state.libId !== pid) st.put(pid, 'libOpen');   // 第一次保存：下次直接接上这个项目
+    if (tx.commit) tx.commit();
+    const struct = state.ws.structVersion;
+    const sids = new Map(orderedEntries().map(e => [e.id, entryStateId(e)]));
+    const ok = await new Promise((resolve) => { tx.oncomplete = () => resolve(true); tx.onerror = tx.onabort = () => resolve(false); });
+    if (!ok) throw new Error('storage');
+    for (const b of added) done.add(b);
+    libRecCache.set(pid, rec);
     libKeysCache.set(pid, keys);
     // 删掉已不在项目中的图片
-    { const keep = new Set(keys); for (const k of oldKeys) if (!keep.has(k)) await idb.del(k); }
-    rec.time = Date.now();
-    rec.images = orderedEntries().length;
-    const idx = await libIndex();
-    const i = idx.findIndex(r => r.id === pid);
-    if (i >= 0) idx[i] = rec; else idx.unshift(rec);
-    await idb.set(LIB_INDEX, idx);
+    if (oldKeys) { const keep = new Set(keys); for (const k of oldKeys) if (!keep.has(k)) await idb.del(k); }
+    if (isNew || !opts.auto || rec.images !== prevImages) await libIndexPut(rec);   // lib:index 也给旧版本看（图片数变化时更新）
+    const first = state.libId !== pid;
     state.libId = pid;
-    await setLibOpen(pid);   // v1.4.11：下次打开（包括新版本）自动接上
+    if (first || !state.fileName) state.fileName = rec.name;
+    if (first) await setLibOpen(pid);   // v1.4.11：下次打开（包括新版本）自动接上
     requestPersistentStorage();
-    // 项目没有对应的文件 / 文件夹时，本机项目库就是它的「保存位置」
-    if (!opts.auto || (!state.fileHandle && !state.dirHandle)) { markProjectSaved(); await clearBackup(); }
+    lastFullStruct = struct;
+    for (const [id, sid] of sids) persistedSid.set(id, sid);   // v1.4.17.1
+    // 项目没有对应的文件夹时，本机项目库就是它的「保存位置」
+    if (!opts.auto || !state.dirHandle) { markProjectSaved(); if (!opts.sync) await clearBackup(); }
     if (!opts.auto) toast(t('c15_libSaved', { name: rec.name }), 3000);
     return true;
   } catch (err) {
@@ -32427,34 +33373,88 @@ async function saveToLibrary(opts) {
   }
 }
 
+// v1.4.18：新项目——先把当前项目存进「我的项目」，再建一个空项目（马上出现在「我的项目」里）
+async function createLibraryProject(name) {
+  if (!(await keepCurrentInLibrary()) && isDirty() && !confirm(t('confirmDiscard'))) return false;
+  commitTextEditor(true);
+  await clearBackup();
+  state.fileHandle = null;
+  await replaceWorkspace(null);
+  ensureWorkspace();
+  const pid = newLibId();
+  const rec = { id: pid, name: (name || '').slice(0, 80) || t('c28_untitled'), named: true, created: Date.now(), time: Date.now(), images: 0, folders: 0, marks: 0, imgBytes: 0 };
+  const meta = serializeWorkspace();
+  await idb.set(`lib:${pid}:meta`, { meta, keys: [] });
+  await libRecSet(rec);
+  libWritten.set(pid, new WeakSet());
+  libKeysCache.set(pid, []);
+  state.libId = pid;
+  state.fileName = rec.name;
+  await setLibOpen(pid);
+  markProjectSaved();
+  renderFolderTree();
+  return true;
+}
+
 // v1.4.13：换项目（新建 / 打开另一个）前，先把当前项目存进「我的项目」，记录不丢；存不了时才询问是否放弃
 async function keepCurrentInLibrary() {
-  if (!state.ws || !orderedEntries().length) return true;
+  if (!state.ws || (!orderedEntries().length && !state.libId)) return true;
   if (!isDirty() && state.libId) return true;
   const ok = await saveToLibrary({ auto: true });
-  if (ok) { const rec = (await libIndex()).find(r => r.id === state.libId); toast(t('c22_kept', { name: rec ? rec.name : '' }), 4000); }
+  if (ok) { const rec = libRecCache.get(state.libId); toast(t('c22_kept', { name: rec ? rec.name : '' }), 4000); }
   return ok;
 }
-async function openFromLibrary(pid) {
+
+// v1.4.18：图片缺失（已释放 / 没读到）时的占位图：与原图同样大小的灰色斜纹，标记坐标不变
+async function missingPlaceholder(w, h) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w) || 1); c.height = Math.max(1, Math.round(h) || 1);
+  const g = c.getContext('2d');
+  g.fillStyle = '#55585e'; g.fillRect(0, 0, c.width, c.height);
+  const step = Math.max(16, Math.min(c.width, c.height) / 14);
+  g.strokeStyle = '#61646a'; g.lineWidth = step / 4;
+  g.beginPath();
+  for (let x = -c.height; x < c.width; x += step) { g.moveTo(x, 0); g.lineTo(x + c.height, c.height); }
+  g.stroke();
+  return await new Promise(res => c.toBlob(res, 'image/png'));
+}
+async function fillMissingImages(meta, blobs) {
+  let n = 0;
+  for (const se of meta.images || []) {
+    if (blobs[se.id]) continue;
+    const im = (se.doc && se.doc.image) || {};
+    blobs[se.id] = await missingPlaceholder(im.width, im.height);
+    se.imgMissing = true;
+    n++;
+  }
+  return n;
+}
+
+async function openFromLibrary(pid, opts) {
+  opts = opts || {};
   const rec = (await libIndex()).find(r => r.id === pid);
-  const data = await idb.get(`lib:${pid}:meta`);
-  if (!rec || !data) { toast(t('c15_libMissing')); return; }
-  if (state.libId !== pid && !(await keepCurrentInLibrary()) && isDirty() && !confirm(t('confirmDiscard'))) return;
+  const data = opts.meta ? { meta: opts.meta, keys: (await idb.get(`lib:${pid}:meta`) || {}).keys } : await idb.get(`lib:${pid}:meta`);
+  if (!rec || !data) { toast(t('c15_libMissing')); return false; }
+  if (state.libId !== pid && !(await keepCurrentInLibrary()) && isDirty() && !confirm(t('confirmDiscard'))) return false;
   showBusy(true);
   try {
+    const used = opts.meta ? [] : await applyDeltas(data.meta, 'lib:' + pid, Date.parse(data.meta.savedAt) || 0);   // v1.4.17.1：比整份记录新的单图增量
     const blobs = {}, planes = {}, assets = {};
     for (const se of data.meta.images) {
-      blobs[se.id] = await idb.get(libKey(pid, 'b', se.id));
-      if (se.doc && se.doc.stack) planes[se.id] = await idb.get(libKey(pid, 'p', se.id));
+      blobs[se.id] = se.imgMissing ? null : await idb.get(libKey(pid, 'b', se.id));
+      if (se.doc && se.doc.stack && blobs[se.id]) planes[se.id] = await idb.get(libKey(pid, 'p', se.id));
     }
     for (const am of data.meta.assets || []) assets[am.id] = await idb.get(libKey(pid, 'a', am.id));
+    const missing = await fillMissingImages(data.meta, blobs);   // v1.4.18：图片没了，数据照样打开
     const ws = buildWorkspace(data.meta, se => blobs[se.id], am => assets[am.id], se => planes[se.id]);
+    if (opts.abortIf && opts.abortIf()) return false;   // 启动时自动接上：用户已打开了别的文件
     await replaceWorkspace(ws, data.meta.activeId);
     state.libId = pid;
-    await setLibOpen(pid);
     state.fileHandle = null;
     state.dirHandle = null;
     state.fileName = rec.name;
+    libRecCache.set(pid, rec);
+    await setLibOpen(pid);
     // 刚读出来的图片已在库中，不必再写
     const done = new WeakSet();
     for (const e of orderedEntries()) { done.add(e.blob); if (e.planes) done.add(e.planes); }
@@ -32462,59 +33462,129 @@ async function openFromLibrary(pid) {
     libWritten.set(pid, done);
     libKeysCache.set(pid, data.keys || []);
     markProjectSaved();
-    toast(t('c15_libOpened', { name: rec.name }));
+    lastFullStruct = state.ws.structVersion; markEntriesPersisted();
+    if (used.length || opts.meta) {   // 用了增量的图片 / 恢复的早先版本：记为未保存，尽快并进「我的项目」的整份记录
+      for (const e of orderedEntries()) if (opts.meta || used.includes(e.id)) { e.savedStateId = -1; persistedSid.delete(e.id); }
+      updateStatus(); autosaveSoon();
+    }
+    toast(t('c15_libOpened', { name: rec.name }) + (missing ? ' ' + t('c28_missingN', { n: missing }) : ''), missing ? 6000 : 3000);
+    return true;
   } catch (err) {
     console.error(err);
     alert(t('openFailed', { msg: err && err.message ? err.message : String(err) }));
+    return false;
   } finally {
     showBusy(false);
   }
 }
 
 async function deleteFromLibrary(pid) {
-  const data = await idb.get(`lib:${pid}:meta`);
-  if (data && data.keys) for (const k of data.keys) await idb.del(k);
-  await idb.del(`lib:${pid}:meta`);
-  await idb.set(LIB_INDEX, (await libIndex()).filter(r => r.id !== pid));
+  for (const k of await idb.keys(`lib:${pid}:`)) await idb.del(k);
+  for (const k of await idb.keys(`delta:lib:${pid}:`)) await idb.del(k);
+  await idb.set(LIB_INDEX, ((await idb.get(LIB_INDEX)) || []).filter(r => r.id !== pid));
   libWritten.delete(pid);
   libKeysCache.delete(pid);
+  libRecCache.delete(pid);
   if (state.libId === pid) state.libId = null;
 }
 
 async function renameInLibrary(pid) {
-  const idx = await libIndex();
-  const rec = idx.find(r => r.id === pid);
+  const rec = (await libIndex()).find(r => r.id === pid);
   if (!rec) return;
   const v = await askText({ title: t('c15_libRename'), value: rec.name });
   if (v == null) return;
-  rec.name = v.slice(0, 80);
-  rec.named = true;
-  await idb.set(LIB_INDEX, idx);
-  if (state.libId === pid) { state.fileName = rec.name; updateStatus(); }
+  await setLibName(pid, v.slice(0, 80));
 }
 
-// 「我的项目」对话框
-async function openLibraryDialog() {
-  const d = $('#libDialog');
-  await renderLibrary();
-  if (!d.open) d.showModal();
+// v1.4.18：只保留数据（释放图片空间）。目镜计数条目的占位图很小，保留。
+async function freeLibraryImages(pid) {
+  if (state.libId === pid && isDirty()) await saveToLibrary({ auto: true });
+  const data = await idb.get(`lib:${pid}:meta`);
+  const rec = (await libIndex()).find(r => r.id === pid);
+  if (!data || !rec) return false;
+  const keep = [];
+  for (const se of data.meta.images) {
+    if (isTallyDoc(se.doc) || se.imgMissing) continue;
+    await idb.del(libKey(pid, 'b', se.id));
+    await idb.del(libKey(pid, 'p', se.id));
+    se.imgMissing = true;
+  }
+  for (const k of data.keys || []) if (!/:[bp]:/.test(k) || data.meta.images.some(se => !se.imgMissing && (k === libKey(pid, 'b', se.id) || k === libKey(pid, 'p', se.id)))) keep.push(k);
+  data.keys = keep;
+  await idb.set(`lib:${pid}:meta`, data);
+  for (const k of await idb.keys(`delta:lib:${pid}:`)) await idb.del(k);   // 增量里的标注已在数据记录中
+  rec.freed = true;
+  rec.imgBytes = 0;
+  await libRecSet(rec);
+  libKeysCache.set(pid, keep);
+  if (state.libId === pid) await openFromLibrary(pid);   // 当前项目：重新打开（图片换成占位图）
+  return true;
 }
-async function renderLibrary() {
-  const idx = await libIndex();
-  let usage = '';
+
+// v1.4.18：早先的数据版本（快照）
+async function librarySnapshots(pid) {
+  const out = [];
+  for (let i = 0; i < LIB_SNAPS; i++) { const s = await idb.get(`lib:${pid}:snap:${i}`); if (s && s.meta) out.push(Object.assign({ slot: i }, s)); }
+  return out.sort((a, b) => b.time - a.time);
+}
+async function restoreSnapshot(pid, slot) {
+  const s = await idb.get(`lib:${pid}:snap:${slot}`);
+  if (!s || !s.meta) return false;
+  // 恢复前把现在的数据也存成一份快照（可以再换回来）
+  if (state.libId === pid && isDirty()) await saveToLibrary({ auto: true });
+  const cur = await idb.get(`lib:${pid}:meta`);
+  const rec = (await libIndex()).find(r => r.id === pid);
+  if (cur && rec) {
+    const slot2 = (rec.snapN || 0) % LIB_SNAPS === slot ? (slot + 1) % LIB_SNAPS : (rec.snapN || 0) % LIB_SNAPS;
+    await idb.set(`lib:${pid}:snap:${slot2}`, { time: Date.now(), images: rec.images, marks: rec.marks, meta: cur.meta, before: true });
+    rec.snapN = slot2 + 1; rec.snapAt = Date.now();
+    await libRecSet(rec);
+  }
+  if (state.libId === pid) state.libId = null;   // 不把当前（被替换的）内容再存一遍
+  return openFromLibrary(pid, { meta: JSON.parse(JSON.stringify(s.meta)) });
+}
+
+// v1.4.18：重新连接缺失的图片（按原文件名 + 尺寸匹配）
+async function relinkMissingImages(files) {
+  const missing = orderedEntries().filter(e => e.imgMissing);
+  if (!missing.length) return 0;
+  let n = 0;
+  showBusy(true);
   try {
-    if (navigator.storage && navigator.storage.estimate) {
-      const est = await navigator.storage.estimate();
-      if (est && est.usage != null) usage = t('c15_libUsage', { used: fmtBytes(est.usage), free: fmtBytes(Math.max(0, (est.quota || 0) - est.usage)) });
+    for (const f of files) {
+      const cands = missing.filter(e => e.imgMissing && e.doc.image && e.doc.image.name === f.name);
+      if (!cands.length) continue;
+      let spec;
+      try {
+        const head = new Uint8Array(await f.slice(0, 16).arrayBuffer());
+        const specs = await readStackFile(f, head, { remaining: 0 }) || [await readImageFile(f.name, await f.arrayBuffer())];
+        spec = specs[0];
+      } catch (err) { console.error(err); continue; }
+      const e = cands.find(x => x.doc.image.width === spec.image.width && x.doc.image.height === spec.image.height);
+      if (!e) continue;
+      e.blob = spec.blob;
+      delete e.imgMissing;
+      e.savedStateId = -1;
+      n++;
     }
-  } catch (e) { /* 忽略 */ }
-  $('#libList').innerHTML = idx.length ? idx.map(r => `<div class="lib-row${r.id === state.libId ? ' cur' : ''}" data-pid="${escapeHtml(r.id)}">
-      <button type="button" class="lib-open" data-lib="open"><b>${escapeHtml(r.name)}</b><span class="small muted">${escapeHtml(t('c15_libMeta', { n: r.images || 0, time: formatTime(r.time) }))}</span></button>
-      <button type="button" class="icon-btn" data-lib="rename" title="${escapeHtml(t('rename'))}">✎</button>
-      <button type="button" class="icon-btn" data-lib="del" title="${escapeHtml(t('c15_delete'))}">🗑</button></div>`).join('')
-    : `<p class="muted">${escapeHtml(t('c15_libEmpty'))}</p>`;
-  $('#libUsage').textContent = usage;
-  $('#libSaveNow').disabled = !state.ws || !orderedEntries().length;
+  } finally { showBusy(false); }
+  if (n) {
+    markStructChanged();
+    if (state.entry && !state.entry.imgMissing) await activateImage(state.entry.id, { force: true });
+    onWorkspaceChanged(); updateStatus(); renderFolderTree();
+    autosaveSoon(200);
+  }
+  return n;
+}
+function pickRelinkFiles() {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.multiple = true; inp.accept = 'image/*,.tif,.tiff,.czi';
+  inp.addEventListener('change', async () => {
+    const n = await relinkMissingImages([...inp.files]);
+    const left = orderedEntries().filter(e => e.imgMissing).length;
+    toast(t('c28_relinked', { n, left }), 6000);
+  });
+  inp.click();
 }
 
 // ---- 文件夹 -----------------------------------------------------------------------
@@ -32659,13 +33729,12 @@ function openProjMenu(anchor) {
   const item = (act, icon, label, on, tip) => `<button data-proj="${act}"${on === false ? ' disabled' : ''}><span>${icon} ${escapeHtml(t(label))}</span>${tip ? `<small class="muted">${escapeHtml(t(tip))}</small>` : ''}</button>`;
   menu.innerHTML = [
     item('new', '＋', 'c22_menuNew', true, 'c22_menuNewTip'),
-    item('lib', '💾', 'c15_menuLib', has, 'c15_menuLibTip'),
-    item('libList', '🗂', 'c15_menuLibList', true, 'c15_menuLibListTip'),
+    item('lib', '💾', 'c15_menuLib', !!(state.ws && (has || state.libId)), 'c15_menuLibTip'),
     canPickDir() ? item('dirSave', '📁', 'c15_menuDirSave', has, 'c15_menuDirSaveTip') : '',
     canPickDir() || !isMobile() ? item('dirOpen', '📂', 'c15_menuDirOpen', true, 'c15_menuDirOpenTip') : '',
     '<hr>',
-    item('fileSave', '📤', 'c15_menuFileSave', has, 'c15_menuFileSaveTip'),
-    item('fileOpen', '📥', 'c15_menuFileOpen', true, 'c15_menuFileOpenTip'),
+    item('fileSave', '📤', 'c28_menuBackup', has, 'c28_menuBackupTip'),
+    item('fileOpen', '📥', 'c28_menuOpenBackup', true, 'c28_menuOpenBackupTip'),
     '<hr>',
     item('png', '🖼', 'c15_menuPng', doc, 'c15_menuPngTip'),
     item('csv', '📊', 'c15_menuCsv', has, 'c15_menuCsvTip'),
@@ -32673,14 +33742,15 @@ function openProjMenu(anchor) {
     item('learnPack', '🧠', 'c16_menuPack', has, 'c16_menuPackTip')
   ].join('');
   menu.hidden = false;
-  const r = anchor.getBoundingClientRect();
+  const r = ($('#btnHome') && $('#btnHome').offsetWidth ? $('#btnHome') : anchor).getBoundingClientRect();   // 菜单对齐整个「我的项目 ▾」按钮
   menu.style.left = Math.max(8, Math.min(r.left, innerWidth - menu.offsetWidth - 8)) + 'px';
   menu.style.top = (r.bottom + 2) + 'px';
 }
 function runProjAction(act) {
-  if (act === 'new') newProject();
+  if (act === 'home') openHome();
+  else if (act === 'new') newProjectUI();
   else if (act === 'lib') saveToLibrary();
-  else if (act === 'libList') openLibraryDialog();
+  else if (act === 'libList') openHome();
   else if (act === 'dirSave') saveProjectToFolder(true);
   else if (act === 'dirOpen') openProjectFolder();
   else if (act === 'fileSave') saveProjectFile(true);
@@ -32691,23 +33761,11 @@ function runProjAction(act) {
 }
 
 function initProjects() {
+  $('#stMissing').addEventListener('click', pickRelinkFiles);
   const btn = $('#btnProj'), menu = $('#projMenu');
   btn.addEventListener('click', (e) => { e.stopPropagation(); if (menu.hidden) openProjMenu(btn); else menu.hidden = true; btn.blur(); });
   menu.addEventListener('click', (e) => { const b = e.target.closest('[data-proj]'); if (!b || b.disabled) return; menu.hidden = true; runProjAction(b.dataset.proj); });
   document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !e.target.closest('#projMenu, #btnProj')) menu.hidden = true; });
-  $('#libList').addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-lib]');
-    if (!b) return;
-    const pid = b.closest('.lib-row').dataset.pid;
-    if (b.dataset.lib === 'open') { $('#libDialog').close(); await openFromLibrary(pid); }
-    else if (b.dataset.lib === 'rename') { await renameInLibrary(pid); renderLibrary(); }
-    else if (b.dataset.lib === 'del') {
-      const rec = (await libIndex()).find(r => r.id === pid);
-      if (rec && confirm(t('c15_libDelConfirm', { name: rec.name }))) { await deleteFromLibrary(pid); renderLibrary(); }
-    }
-  });
-  $('#libSaveNow').addEventListener('click', async () => { if (await saveToLibrary()) renderLibrary(); });
-  $('#libClose').addEventListener('click', () => $('#libDialog').close());
   // 手机：切到后台（换应用、锁屏）时立即自动保存进度，浏览器可能随时回收后台标签页
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && isMobile() && state.ws && isDirty()) autosave();   // 与定时自动保存同样的去向
@@ -32721,28 +33779,19 @@ function initProjects() {
 //   - 否则项目库中有项目 → 开始页显示「继续：项目名」按钮（例如从 1.4.10.6 升级时还没有 libOpen 记录）。
 async function autoContinue() {
   if (state.ws && orderedEntries().length) return;
+  const seq = userOpenSeq, userOpened = () => userOpenSeq !== seq || !!(state.ws && orderedEntries().length);
   const idx = await libIndex();
   if (!idx.length) return;
   const pid = await getLibOpen();
+  if (userOpened()) return;   // 等待期间用户已打开了文件 / 图片
   if (pid && idx.some(r => r.id === pid)) {
-    await openFromLibrary(pid);
+    if (!(await openFromLibrary(pid, { abortIf: userOpened }))) return;
     const rec = idx.find(r => r.id === pid);
     toast(t('c16_continued', { name: rec.name }), 5000);
     return;
   }
-  const latest = idx.slice().sort((a, b) => (b.time || 0) - (a.time || 0))[0];
-  showContinueButton(latest);
-}
-function showContinueButton(rec) {
-  const host = $('#dropHint');
-  if (!host || $('#dropContinue')) return;
-  const b = document.createElement('button');
-  b.id = 'dropContinue';
-  b.type = 'button';
-  b.className = 'drop-continue';
-  b.textContent = t('c16_continueBtn', { name: rec.name });
-  b.addEventListener('click', () => { b.remove(); openFromLibrary(rec.id); });
-  host.insertBefore(b, host.firstChild);
+  // v1.4.18：没有要自动接上的项目时显示项目主页（以前是开始页上的「继续：项目名」按钮）
+  openHome();
 }
 
 // ---- v1.4.14：从微信 / QQ 等应用「临时打开」的 HTML（content:// 地址）会被清理，之后打不开、进度也可能找不到 ----
@@ -32757,6 +33806,189 @@ function warnTempFile() {
     <button type="button" class="small" data-tw="off">${escapeHtml(t('c23_tempOff'))}</button><button type="button" class="small" data-tw="x">✕</button></div>`;
   card.addEventListener('click', (e) => { const b = e.target.closest('[data-tw]'); if (!b) return; if (b.dataset.tw === 'off') prefs.set('tempWarnOff', true); card.remove(); });
   document.body.appendChild(card);
+}
+
+// ===== home.js =====
+// ---------------------------------------------------------------------------
+// home.js — v1.4.18：项目主页
+//   - 醒目的「＋ 新项目」；「我的项目」每个项目一张卡片：分组 / 图片 / 计数、最后修改、占用空间（数据与图片分开）、上次导出备份。
+//   - 点卡片 → 询问是否打开（当前项目已自动保存）；卡片 ⋯：打开、改名、导出备份、早先的版本、只保留数据（释放图片）、删除。
+//   - 打开软件时没有可自动接上的项目就显示主页；工具栏「📁 项目 ▾ → 🏠 项目主页」随时回来。
+// 数据（标记、分组、样本信息、统计设置）与图片分开存（projects.js）：图片释放或丢失后项目仍能打开，计数与统计都在。
+// ---------------------------------------------------------------------------
+const homeThumbUrls = [];
+const homeIsOpen = () => !$('#homeView').hidden;
+const hasCurrentProject = () => !!(state.ws && (orderedEntries().length || state.libId));
+
+async function openHome() {
+  commitTextEditor();
+  if (state.ws && isDirty() && state.libId) await saveToLibrary({ auto: true });   // 卡片上显示最新的统计
+  await renderHome();
+  $('#homeView').hidden = false;
+  document.body.classList.add('home-open');
+  refreshOpHelp('homeView');
+}
+function closeHome() {
+  $('#homeView').hidden = true;
+  document.body.classList.remove('home-open');
+  $('#hvCardMenu').hidden = true;
+}
+
+function homeLangSelect() {
+  const src = $('#langSelect'), sel = $('#hvLang');
+  if (sel.options.length !== src.options.length) sel.innerHTML = src.innerHTML;
+  sel.value = LANG;
+}
+
+async function renderHome() {
+  for (const u of homeThumbUrls.splice(0)) URL.revokeObjectURL(u);
+  homeLangSelect();
+  $('#hvBack').hidden = !hasCurrentProject();
+  const idx = (await libIndex()).sort((a, b) => (b.time || 0) - (a.time || 0));
+  $('#hvCount').textContent = idx.length ? t('c28_count', { n: idx.length }) : '';
+  const cards = [];
+  for (const r of idx) {
+    const thumb = r.hasThumb && !r.freed ? await idb.get(`lib:${r.id}:thumb`) : null;
+    let style = '', icon = '🔬';
+    if (thumb) { const u = URL.createObjectURL(thumb); homeThumbUrls.push(u); style = ` style="background-image:url('${u}')"`; icon = ''; }
+    const cur = r.id === state.libId;
+    const backup = r.exportedAt ? t('c28_backupAt', { time: formatTime(r.exportedAt) }) : t('c28_backupNever');
+    cards.push(`<div class="hv-card${cur ? ' cur' : ''}" data-pid="${escapeHtml(r.id)}" role="button" tabindex="0">
+      <button type="button" class="icon-btn hv-more" data-hv="more" title="${escapeHtml(t('c28_more'))}">⋯</button>
+      <div class="hv-thumb${r.freed ? ' freed' : ''}"${style}>${r.freed ? escapeHtml(t('c28_freedShort')) : icon}</div>
+      <h3>${escapeHtml(r.name)}${cur ? `<span class="hv-cur">${escapeHtml(t('c28_current'))}</span>` : ''}</h3>
+      <div class="hv-stats"><span>${escapeHtml(t('c28_statGroups', { n: r.folders || 0 }))}</span><span>${escapeHtml(t('c28_statImages', { n: r.images || 0 }))}</span><span>${escapeHtml(t('c28_statMarks', { n: (r.marks || 0).toLocaleString() }))}</span></div>
+      <div class="small muted">${escapeHtml(t('c28_modified', { time: r.time ? formatTime(r.time) : '—' }))}</div>
+      <div class="hv-chips"><span class="hv-chip data">${escapeHtml(t('c28_dataSize', { size: r.dataBytes ? fmtBytes(r.dataBytes) : '—' }))}</span>${r.freed
+        ? `<span class="hv-chip">${escapeHtml(t('c28_freedChip'))}</span>`
+        : `<span class="hv-chip img">${escapeHtml(t('c28_imgSize', { size: fmtBytes(r.imgBytes || 0) }))}</span>`}${r.missing && !r.freed ? `<span class="hv-chip warn">${escapeHtml(t('c28_missingChip', { n: r.missing }))}</span>` : ''}</div>
+      <div class="small muted">${escapeHtml(backup)}</div>
+    </div>`);
+  }
+  $('#hvGrid').innerHTML = cards.join('') || `<p class="hv-empty">${escapeHtml(t('c28_empty'))}</p>`;
+  // 占用空间
+  const data = idx.reduce((n, r) => n + (r.dataBytes || 0), 0), img = idx.reduce((n, r) => n + (r.imgBytes || 0), 0);
+  let quota = 0, usage = 0;
+  try { if (navigator.storage && navigator.storage.estimate) { const est = await navigator.storage.estimate(); quota = est.quota || 0; usage = est.usage || 0; } } catch (e) { /* 忽略 */ }
+  const pct = (b) => quota ? Math.max(b ? 0.5 : 0, Math.min(100, b / quota * 100)) : 0;
+  $('#hvStore').innerHTML = idx.length ? `<span>${escapeHtml(t('c28_used', { size: fmtBytes(usage || data + img) }))}</span>
+    ${quota ? `<span class="hv-bar"><i style="width:${pct(data)}%;background:#3fb950"></i><i style="width:${pct(img)}%;background:#3d8bfd"></i></span>` : ''}
+    <span><span style="color:#7fd39b">■</span> ${escapeHtml(t('c28_dataSize', { size: fmtBytes(data) }))}　<span style="color:#8db8ff">■</span> ${escapeHtml(t('c28_imgSize', { size: fmtBytes(img) }))}</span>
+    ${quota ? `<span class="muted">${escapeHtml(t('c28_free', { size: fmtBytes(Math.max(0, quota - usage)) }))}</span>` : ''}
+    <span class="muted">${escapeHtml(t('c28_storeNote'))}</span>` : '';
+}
+
+// ---- 打开（先询问） ----
+let hvPending = null;
+async function askOpenProject(pid) {
+  if (pid === state.libId) { closeHome(); return; }
+  const rec = (await libIndex()).find(r => r.id === pid);
+  if (!rec) return;
+  hvPending = pid;
+  $('#hvOpenText').textContent = t('c28_openText', { name: rec.name });
+  const cur = state.libId && libRecCache.get(state.libId);
+  $('#hvOpenNote').textContent = hasCurrentProject() ? t('c28_openNote', { name: cur ? cur.name : projectDisplayName() }) : '';
+  $('#hvOpenDlg').showModal();
+}
+async function doOpenProject(pid) {
+  closeHome();
+  if (!(await openFromLibrary(pid))) openHome();
+}
+
+// ---- 新项目 ----
+function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+async function newProjectUI() {
+  const v = await askText({ title: t('c28_newTitle'), value: t('c28_newDefault', { date: todayStr() }), note: t('c28_newNote') });
+  if (v == null) return false;
+  const ok = await createLibraryProject(v.trim());
+  if (ok) { closeHome(); toast(t('c28_created', { name: v.trim() || t('c28_untitled') }), 4000); }
+  return ok;
+}
+
+// ---- 卡片菜单 ----
+function openCardMenu(pid, anchor) {
+  const menu = $('#hvCardMenu');
+  const rec = libRecCache.get(pid) || {};
+  const it = (act, label) => `<button type="button" data-hvm="${act}"><span>${escapeHtml(t(label))}</span></button>`;
+  menu.innerHTML = [it('open', 'c28_mOpen'), it('rename', 'c28_mRename'), it('backup', 'c28_mBackup'), it('snaps', 'c28_mSnaps'),
+    '<div class="ctx-sep"></div>', rec.freed ? '' : it('free', 'c28_mFree'), it('del', 'c28_mDelete')].join('');
+  menu.dataset.pid = pid;
+  menu.hidden = false;
+  const r = anchor.getBoundingClientRect();
+  menu.style.left = Math.max(8, Math.min(r.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 8)) + 'px';
+  menu.style.top = Math.min(r.bottom + 2, innerHeight - menu.offsetHeight - 8) + 'px';
+}
+async function runCardAction(act, pid) {
+  const rec = (await libIndex()).find(r => r.id === pid);
+  if (!rec) return;
+  if (act === 'open') return askOpenProject(pid);
+  if (act === 'rename') { await renameInLibrary(pid); return renderHome(); }
+  if (act === 'backup') {
+    if (pid !== state.libId) { closeHome(); if (!(await openFromLibrary(pid))) return openHome(); }
+    else closeHome();
+    return saveProjectFile(true);
+  }
+  if (act === 'snaps') return openSnapshots(pid);
+  if (act === 'free') {
+    if (!confirm(t('c28_freeConfirm', { name: rec.name, size: fmtBytes(rec.imgBytes || 0) }))) return;
+    showBusy(true);
+    try { await freeLibraryImages(pid); } finally { showBusy(false); }
+    toast(t('c28_freed', { name: rec.name }), 5000);
+    return renderHome();
+  }
+  if (act === 'del') {
+    if (!confirm(t('c15_libDelConfirm', { name: rec.name }))) return;
+    const wasCur = pid === state.libId;
+    await deleteFromLibrary(pid);
+    if (wasCur) { await clearBackup(); await replaceWorkspace(null); }
+    return renderHome();
+  }
+}
+
+// ---- 早先的版本（数据快照） ----
+let hvSnapPid = null;
+async function openSnapshots(pid) {
+  hvSnapPid = pid;
+  const list = await librarySnapshots(pid);
+  $('#hvSnapList').innerHTML = list.length ? list.map(s => `<button type="button" data-slot="${s.slot}"><span>${escapeHtml(formatTime(s.time))}${s.before ? ' · ' + escapeHtml(t('c28_snapBefore')) : ''}</span><span class="muted small">${escapeHtml(t('c28_statImages', { n: s.images || 0 }))} · ${escapeHtml(t('c28_statMarks', { n: (s.marks || 0).toLocaleString() }))}</span></button>`).join('')
+    : `<p class="muted">${escapeHtml(t('c28_snapNone'))}</p>`;
+  $('#hvSnapDlg').showModal();
+}
+
+function initHome() {
+  $('#hvNew').addEventListener('click', () => newProjectUI());
+  $('#hvOpenFile').addEventListener('click', () => { closeHome(); openFileDialog(); });
+  $('#hvOpenDir').addEventListener('click', () => { closeHome(); openProjectFolder(); });
+  $('#hvBack').addEventListener('click', closeHome);
+  $('#hvLang').addEventListener('change', () => { setLanguage($('#hvLang').value); renderHome(); });
+  $('#hvGrid').addEventListener('click', (e) => {
+    const card = e.target.closest('.hv-card');
+    if (!card) return;
+    if (e.target.closest('[data-hv="more"]')) { e.stopPropagation(); openCardMenu(card.dataset.pid, e.target.closest('[data-hv="more"]')); return; }
+    askOpenProject(card.dataset.pid);
+  });
+  $('#hvGrid').addEventListener('keydown', (e) => { const card = e.target.closest('.hv-card'); if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); askOpenProject(card.dataset.pid); } });
+  $('#hvCardMenu').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-hvm]'); if (!b) return;
+    const menu = $('#hvCardMenu'); menu.hidden = true;
+    runCardAction(b.dataset.hvm, menu.dataset.pid);
+  });
+  document.addEventListener('pointerdown', (e) => { const m = $('#hvCardMenu'); if (!m.hidden && !e.target.closest('#hvCardMenu, .hv-more')) m.hidden = true; });
+  $('#hvOpenNo').addEventListener('click', () => { hvPending = null; $('#hvOpenDlg').close(); });
+  $('#hvOpenYes').addEventListener('click', () => { const pid = hvPending; hvPending = null; $('#hvOpenDlg').close(); if (pid) doOpenProject(pid); });
+  $('#hvSnapClose').addEventListener('click', () => $('#hvSnapDlg').close());
+  $('#hvSnapList').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-slot]'); if (!b) return;
+    const rec = (await libIndex()).find(r => r.id === hvSnapPid);
+    if (!rec || !confirm(t('c28_snapConfirm', { name: rec.name, time: b.querySelector('span').textContent }))) return;
+    $('#hvSnapDlg').close(); closeHome();
+    if (await restoreSnapshot(hvSnapPid, +b.dataset.slot)) toast(t('c28_snapRestored'), 5000);
+  });
+  // 主页打开时 Esc 回到当前项目
+  document.addEventListener('keydown', (e) => {
+    if (!homeIsOpen() || e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    if (hasCurrentProject()) { e.preventDefault(); closeHome(); }
+  }, true);
 }
 
 // ===== learnlib.js =====
@@ -34088,7 +35320,7 @@ function trainableEntries(ws, all) {
   const use = [], skipped = { machine: 0, stack: 0, tally: 0 };
   for (const e of wsEntries(ws)) {
     const marks = e.doc.objects.filter(o => o.type === 'marker');
-    if (!marks.length) continue;
+    if (!marks.length || e.imgMissing) continue;   // v1.4.18：图片缺失的不学
     if (isTallyDoc(e.doc)) { skipped.tally++; continue; }
     if (e.doc.stack) { skipped.stack++; continue; }
     if (!all && !e.done && marks.some(o => MACHINE_SRC.has(o.src))) { skipped.machine++; continue; }
@@ -34522,7 +35754,7 @@ function exportLearnPack() {
   const pre = (typeof orgSel !== 'undefined' && orgSel && orgSel.size) ? [...orgSel].filter(id => usable.has(id)) : [];
   pk.sel = new Set(pre.length ? pre : usable);
   $('#pkNames').checked = !!prefs.get('lcPackNames', false);
-  $('#pkSplit').checked = !!prefs.get('lcPackSplit', false);
+  $('#pkSplit').checked = !!prefs.get('packSplit18', true);   // v1.4.18：默认分卷（每卷 ≤ 8 MB，可直接发到聊天）
   $('#pkDoneOnly').checked = false;
   renderPackTree();
   $('#packDialog').showModal();
@@ -34554,7 +35786,7 @@ async function runPackExport() {
   const ids = orderedEntries().filter(e => pk.sel.has(e.id)).map(e => e.id);
   if (!ids.length) return;
   prefs.set('lcPackNames', $('#pkNames').checked);
-  prefs.set('lcPackSplit', $('#pkSplit').checked);
+  prefs.set('packSplit18', $('#pkSplit').checked);
   $('#packDialog').close();
   const n = ids.length;
   pk.busy = true; pk.cancel = false;
@@ -34566,7 +35798,7 @@ async function runPackExport() {
     if (pk.cancel) throw new Error('cancelled');
     if (!pack.manifest || !pack.manifest.images.length) { taskCard(null); toast(t('c18_packNoMarks'), 6000); return; }
     taskCard(t('c18_packSaving'), 1);
-    // 默认一个完整文件（本地拖入不限大小）；勾选「分卷发送」才按 8 MB 拆分，方便发到聊天
+    // v1.4.18：默认按 8 MB 分卷（Claude 等聊天附件单个上限约 30 MB，一次可拖几卷）；取消勾选才导出一个完整文件
     const parts = $('#pkSplit').checked ? splitPack(pack, PACK_PART_BYTES) : [pack];
     const base = safeFileName(projName());
     if (parts.length === 1) {
@@ -35381,19 +36613,19 @@ function makeFloating(panel, key, anchor, defPos, defaultOpen) {
       apply();
     }, saveShown);
   });
-  // 右下角 ◢：拖动改大小（左上角不动），双击恢复默认大小
+  // 右下角 ◢：拖动改大小（左上角不动），双击恢复默认大小。v1.4.18：右边、下边也可以拖（更容易找到）
   const grip = document.createElement('div');
   grip.className = 'fp-grip';
   grip.setAttribute('aria-hidden', 'true');
   grip.dataset.i18nTitle = 'c27_gripTip';
   grip.title = t('c27_gripTip');
   panel.appendChild(grip);
-  grip.addEventListener('pointerdown', (e) => {
+  const resizer = (el, ax) => el.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || !free()) return;
     e.stopPropagation();
     const R = panel.getBoundingClientRect();
-    drag(grip, e, (dx, dy) => {
-      size = { w: Math.round(clamp(R.width + dx, 180, vw() - R.left)), h: Math.round(clamp(R.height + dy, 120, vh() - R.top)) };
+    drag(el, e, (dx, dy) => {
+      size = { w: Math.round(clamp(R.width + (ax.includes('x') ? dx : 0), 180, vw() - R.left)), h: Math.round(clamp(R.height + (ax.includes('y') ? dy : 0), 120, vh() - R.top)) };
       fromRect(R.left, R.top, size.w, size.h);
       apply();
     }, () => {
@@ -35401,6 +36633,14 @@ function makeFloating(panel, key, anchor, defPos, defaultOpen) {
       saveShown();
     });
   });
+  resizer(grip, 'xy');
+  for (const [cls, ax] of [['fp-edge fp-edge-r', 'x'], ['fp-edge fp-edge-b', 'y']]) {
+    const ed = document.createElement('div');
+    ed.className = cls;
+    ed.setAttribute('aria-hidden', 'true');
+    panel.appendChild(ed);
+    resizer(ed, ax);
+  }
   grip.addEventListener('dblclick', () => {
     const R = panel.getBoundingClientRect();
     size = null; prefs.set('size.' + key, null);
@@ -35555,6 +36795,30 @@ function initFolderPanel() {
     }
   });
   makeFloating($('#folderPanel'), 'folders', 'bl');
+  initDialogResize();
+}
+
+// v1.4.18：对话框拖右下角改大小（CSS resize），大小按对话框记在本机（dsize.<id>）；手机上不用
+const DIALOG_NO_RESIZE = new Set(['nameDialog', 'hvOpenDlg', 'delImgDialog']);
+function initDialogResize() {
+  for (const d of $$('dialog')) {
+    if (!d.id || DIALOG_NO_RESIZE.has(d.id)) continue;
+    d.classList.add('dlg-resizable');
+    let applied = false;
+    new MutationObserver(() => {
+      if (!d.open) return;
+      applied = false;
+      const s = isMobile() ? null : prefs.get('dsize.' + d.id, null);
+      if (s && s.w && s.h) { d.style.width = Math.min(s.w, innerWidth - 16) + 'px'; d.style.height = Math.min(s.h, innerHeight - 16) + 'px'; applied = true; }
+    }).observe(d, { attributes: true, attributeFilter: ['open'] });
+    d.addEventListener('close', () => {
+      if (isMobile()) return;
+      // close 事件时对话框已不显示（offsetWidth = 0）：用拖动调整后写在 style 上的大小
+      const w = parseFloat(d.style.width), h = parseFloat(d.style.height);
+      if (w > 0 && h > 0) prefs.set('dsize.' + d.id, { w: Math.round(w), h: Math.round(h) });
+      if (applied || d.style.width) { d.style.width = ''; d.style.height = ''; }   // 下次打开时再按记下的大小
+    });
+  }
 }
 
 function renderFolderTree() {
@@ -35619,6 +36883,7 @@ function onWorkspaceChanged() {
   renderFolderTree();
   updateStatus();
   refreshAiPanel();
+  if (fullBackupBehind()) autosaveSoon(pendingImageBackup() ? 200 : 1500);   // v1.4.17.1：新图片 / 结构改动尽快进整份备份
 }
 
 // ---- 快捷键提示框 -----------------------------------------------------------------
@@ -37433,7 +38698,8 @@ function initUI() {
   $$('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', svgIcon(el.dataset.icon)));
 
   const commands = {
-    newProject,
+    newProject: () => newProjectUI(),
+    home: () => openHome(),
     open: openFileDialog,
     exportAll,
     summary: openSummary,
@@ -37517,6 +38783,7 @@ let lastCatSig = null;
 const catSignature = () => (state.doc ? JSON.stringify([state.doc.categories, state.currentCat, LANG]) : '');
 
 function onDocChanged() {
+  queueEntryDelta();   // v1.4.17.1：当前图片的增量备份（下一帧，立即提交）
   const sig = catSignature();
   const catsChanged = sig !== lastCatSig;
   if (catsChanged) {
@@ -37611,6 +38878,8 @@ function updateStatus() {
   }
   // v1.4.14：图像调整 / 处理打开时在状态栏提示（原图不变），一键恢复原样；点文字打开「调整」面板
   const adjOn = typeof adjActive === 'function' && adjActive(doc), procOn = typeof procActive === 'function' && procActive(doc);
+  const stMiss = $('#stMissing');   // v1.4.18：图片缺失（数据保留），点一下重新连接
+  if (stMiss) { const m = !!(state.entry && state.entry.imgMissing); stMiss.hidden = !m; if (m) { stMiss.textContent = '🖼 ' + t('c28_missingStatus'); stMiss.title = t('c28_relinkTip'); } }
   const stAdj = $('#stAdj');
   if (stAdj) { stAdj.hidden = !(adjOn || procOn); $('#stAdjOpen').textContent = '🎨 ' + t(procOn ? 'c23_procOn' : 'c23_adjOn'); }
   if (typeof updateAdjPanel === 'function') updateAdjPanel();
@@ -38017,9 +39286,9 @@ function setLanguage(lang) {
   updateZoomLabel();
   $('#appVersion').textContent = 'v' + APP_VERSION;
   updateCopyright();
-  checkRecovery().then(() => autoContinue()).catch(e => console.error(e));   // v1.4.11：恢复未保存的工作，或自动接上上次的项目
+  checkRecovery().then(() => autoContinue()).catch(e => console.error(e)).finally(() => { window.__ctStarted = true; });   // v1.4.11：恢复未保存的工作，或自动接上上次的项目（__ctStarted：测试用，启动完成）
   initImporter(); initGuides(); initSampleSheet(); initReport(); initStatusNav(); initStackBar(); initImageJ(); initPreview(); initInteropMenu(); initAiAutoCountSwitch();
-  initTally(); initKeys(); initRename(); initLivePanel(); initQuickPanel(); initAddMenu(); initOpHelp(); initNaming(); initOrganize(); initProjects(); initPackDialog(); initBatchCount();   // v1.4.10
+  initTally(); initKeys(); initRename(); initLivePanel(); initQuickPanel(); initAddMenu(); initOpHelp(); initNaming(); initOrganize(); initProjects(); initHome(); initPackDialog(); initBatchCount();   // v1.4.10
   initMobileCat();
   initAdjPanel();   // v1.4.15
   initTour();
