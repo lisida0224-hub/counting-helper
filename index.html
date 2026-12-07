@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Counting Helper v1.4.18
+  Counting Helper v1.4.19
   Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
   Free for non-commercial research and teaching; may be shared unmodified.
   Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -1893,7 +1893,7 @@ body.mobile .hv-head .hv-logo { font-size: 13px; }
 
 <script>
 /*!
- * Counting Helper v1.4.18
+ * Counting Helper v1.4.19
  * Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
  * Free for non-commercial research and teaching; may be shared unmodified.
  * Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -17324,6 +17324,273 @@ I18N.ko = {
   }
 })();
 
+// ===== i18n-v1419.js =====
+// ---------------------------------------------------------------------------
+// i18n-v1419.js — v1.4.19：图表中心值（均值 / 中位数）、只算 >0 的样本、感染率圈图与「感染率」Excel 表
+// （由脚本生成；繁體中文由简体经 OpenCC s2twp 转换）
+// ---------------------------------------------------------------------------
+(function () {
+  const add = {
+ "zh": {
+  "c29_ch_prev": "感染率圈图",
+  "c29_center": "中心值",
+  "c29_mean": "均值",
+  "c29_median": "中位数",
+  "c29_posOnly": "只算 >0 的样本",
+  "c29_posOnlyTip": "只统计计数大于 0 的样本（感染强度：被感染的个体中平均有多少个）；显著性检验也只用这些样本",
+  "c29_ylabPos": "（仅 >0）",
+  "c29_noteMedian": "中位数与四分位距（IQR）",
+  "c29_notePos": "只含计数 > 0 的样本",
+  "c29_warnNoPos": "有的组没有计数 > 0 的样本，图中该组为空",
+  "c29_pieD": "圈直径",
+  "c29_infected": "感染（{cat} > 0）",
+  "c29_uninfected": "未感染（= 0）",
+  "c29_ffh": "Fisher–Freeman–Halton 精确检验",
+  "c29_ffhMc": "Fisher–Freeman–Halton 检验（蒙特卡洛）",
+  "c29_prevNote": "感染率 = 计数 > 0 的样本比例；Wilson 95% CI",
+  "c29_prevNoteTest": "感染率 = 计数 > 0 的样本比例；Wilson 95% CI；Fisher 精确检验",
+  "c29_infShort": "感染 (>0)",
+  "c29_uninfShort": "未感染 (0)",
+  "c29_prevalence": "感染率",
+  "c29_diffPct": "差值（百分点）",
+  "c29_fisherP": "Fisher 精确检验 p",
+  "c29_inclPrev": "导出 Excel 时包含「感染率」表",
+  "c29_xlsxPrev": "感染率",
+  "c29_sheetPrevNote": "每组样本数、感染数（COUNTIF >0）、感染率与 Wilson 95% CI（公式）；组间 Fisher 精确检验",
+  "c29_xlNote": "感染 = 所选类别计数 > 0 的样本（同一样本 ID 的图片先合并）。样本数、感染数、感染率与 Wilson 95% CI 为公式；Fisher 与 Fisher–Freeman–Halton 精确检验的 p 为程序计算值（Excel 没有对应函数）。",
+  "c29_mPrev": "感染率定义为计数大于 0 的样本所占比例，95% 置信区间用 Wilson 得分法计算。",
+  "c29_mPrevTest2": "两组感染率用 Fisher 精确检验（双侧）比较。",
+  "c29_mPrevTestK": "多组感染率先用 Fisher–Freeman–Halton 精确检验做总体比较，事后两两比较用 Fisher 精确检验（双侧），",
+  "c29_mPosOnly": "感染强度只在计数大于 0 的样本中统计。",
+  "wn_hello19_t": "Counting Helper 1.4.19",
+  "wn_hello19": "<p>这一版在「数据统计 → 图表」里加了：<b>中心值可选均值或中位数</b>、<b>只算 >0 的样本</b>（感染强度），以及<b>感染率圈图</b>。</p>",
+  "wn_chart19_t": "感染率圈图",
+  "wn_chart19": "<p>「数据统计 ▾ → 图表」：图表类型选「感染率圈图」，每组一个小圈，中间是感染率（计数 > 0 的样本比例）和 x/N，下面是 Wilson 95% CI。</p><p>选了检验类型后，组间用 Fisher 精确检验并标出显著性；Excel 里另有「感染率」表。</p>"
+ },
+ "zh-Hant": {
+  "c29_ch_prev": "感染率圈圖",
+  "c29_center": "中心值",
+  "c29_mean": "均值",
+  "c29_median": "中位數",
+  "c29_posOnly": "只算 >0 的樣本",
+  "c29_posOnlyTip": "只統計計數大於 0 的樣本（感染強度：被感染的個體中平均有多少個）；顯著性檢驗也只用這些樣本",
+  "c29_ylabPos": "（僅 >0）",
+  "c29_noteMedian": "中位數與四分位距（IQR）",
+  "c29_notePos": "只含計數 > 0 的樣本",
+  "c29_warnNoPos": "有的組沒有計數 > 0 的樣本，圖中該組為空",
+  "c29_pieD": "圈直徑",
+  "c29_infected": "感染（{cat} > 0）",
+  "c29_uninfected": "未感染（= 0）",
+  "c29_ffh": "Fisher–Freeman–Halton 精確檢驗",
+  "c29_ffhMc": "Fisher–Freeman–Halton 檢驗（蒙特卡洛）",
+  "c29_prevNote": "感染率 = 計數 > 0 的樣本比例；Wilson 95% CI",
+  "c29_prevNoteTest": "感染率 = 計數 > 0 的樣本比例；Wilson 95% CI；Fisher 精確檢驗",
+  "c29_infShort": "感染 (>0)",
+  "c29_uninfShort": "未感染 (0)",
+  "c29_prevalence": "感染率",
+  "c29_diffPct": "差值（百分點）",
+  "c29_fisherP": "Fisher 精確檢驗 p",
+  "c29_inclPrev": "匯出 Excel 時包含「感染率」表",
+  "c29_xlsxPrev": "感染率",
+  "c29_sheetPrevNote": "每組樣本數、感染數（COUNTIF >0）、感染率與 Wilson 95% CI（公式）；組間 Fisher 精確檢驗",
+  "c29_xlNote": "感染 = 所選類別計數 > 0 的樣本（同一樣本 ID 的圖片先合併）。樣本數、感染數、感染率與 Wilson 95% CI 為公式；Fisher 與 Fisher–Freeman–Halton 精確檢驗的 p 為程式計算值（Excel 沒有對應函式）。",
+  "c29_mPrev": "感染率定義為計數大於 0 的樣本所佔比例，95% 置信區間用 Wilson 得分法計算。",
+  "c29_mPrevTest2": "兩組感染率用 Fisher 精確檢驗（雙側）比較。",
+  "c29_mPrevTestK": "多組感染率先用 Fisher–Freeman–Halton 精確檢驗做總體比較，事後兩兩比較用 Fisher 精確檢驗（雙側），",
+  "c29_mPosOnly": "感染強度只在計數大於 0 的樣本中統計。",
+  "wn_hello19_t": "Counting Helper 1.4.19",
+  "wn_hello19": "<p>這一版在「資料統計 → 圖表」里加了：<b>中心值可選均值或中位數</b>、<b>只算 >0 的樣本</b>（感染強度），以及<b>感染率圈圖</b>。</p>",
+  "wn_chart19_t": "感染率圈圖",
+  "wn_chart19": "<p>「資料統計 ▾ → 圖表」：圖表型別選「感染率圈圖」，每組一個小圈，中間是感染率（計數 > 0 的樣本比例）和 x/N，下面是 Wilson 95% CI。</p><p>選了檢驗型別後，組間用 Fisher 精確檢驗並標出顯著性；Excel 裡另有「感染率」表。</p>"
+ },
+ "en": {
+  "c29_ch_prev": "Prevalence donuts",
+  "c29_center": "Center",
+  "c29_mean": "Mean",
+  "c29_median": "Median",
+  "c29_posOnly": "Only samples > 0",
+  "c29_posOnlyTip": "Use only samples with a count above 0 (intensity: how many per infected individual); significance tests also use only these samples",
+  "c29_ylabPos": "(> 0 only)",
+  "c29_noteMedian": "median and interquartile range (IQR)",
+  "c29_notePos": "samples with count > 0 only",
+  "c29_warnNoPos": "Some groups have no samples with a count > 0; they are empty in the chart",
+  "c29_pieD": "Donut diameter",
+  "c29_infected": "Infected ({cat} > 0)",
+  "c29_uninfected": "Uninfected (= 0)",
+  "c29_ffh": "Fisher–Freeman–Halton exact test",
+  "c29_ffhMc": "Fisher–Freeman–Halton test (Monte Carlo)",
+  "c29_prevNote": "prevalence = proportion of samples with count > 0; Wilson 95% CI",
+  "c29_prevNoteTest": "prevalence = proportion of samples with count > 0; Wilson 95% CI; Fisher's exact test",
+  "c29_infShort": "Infected (>0)",
+  "c29_uninfShort": "Uninfected (0)",
+  "c29_prevalence": "Prevalence",
+  "c29_diffPct": "Difference (percentage points)",
+  "c29_fisherP": "Fisher's exact p",
+  "c29_inclPrev": "Include the “Prevalence” sheet in the Excel export",
+  "c29_xlsxPrev": "Prevalence",
+  "c29_sheetPrevNote": "samples, infected (COUNTIF >0), prevalence and Wilson 95% CI per group (formulas); Fisher's exact tests between groups",
+  "c29_xlNote": "Infected = samples whose count in the chosen category is > 0 (images with the same sample ID are combined first). Samples, infected, prevalence and Wilson 95% CI are formulas; p values of Fisher's and Fisher–Freeman–Halton exact tests are computed by the program (Excel has no such function).",
+  "c29_mPrev": "Prevalence was defined as the proportion of samples with a count above 0, with 95% confidence intervals by the Wilson score method.",
+  "c29_mPrevTest2": "Prevalence was compared between the two groups with Fisher's exact test (two-sided).",
+  "c29_mPrevTestK": "Prevalence was compared across groups with the Fisher–Freeman–Halton exact test, followed by pairwise Fisher's exact tests (two-sided);",
+  "c29_mPosOnly": "Intensity was summarized among samples with a count above 0 only.",
+  "wn_hello19_t": "Counting Helper 1.4.19",
+  "wn_hello19": "<p>New in “Statistics → Chart”: <b>center as mean or median</b>, <b>only samples > 0</b> (intensity), and <b>prevalence donuts</b>.</p>",
+  "wn_chart19_t": "Prevalence donuts",
+  "wn_chart19": "<p>“Statistics ▾ → Chart”: choose “Prevalence donuts”. One small donut per group shows the prevalence (proportion of samples with count > 0) and x/N, with the Wilson 95% CI below.</p><p>Once a test type is chosen, groups are compared with Fisher's exact test and marked; Excel gets a “Prevalence” sheet.</p>"
+ },
+ "es": {
+  "c29_ch_prev": "Anillos de prevalencia",
+  "c29_center": "Centro",
+  "c29_mean": "Media",
+  "c29_median": "Mediana",
+  "c29_posOnly": "Solo muestras > 0",
+  "c29_posOnlyTip": "Usar solo muestras con recuento mayor que 0 (intensidad: cuántos por individuo infectado); las pruebas también usan solo estas muestras",
+  "c29_ylabPos": "(solo > 0)",
+  "c29_noteMedian": "mediana y rango intercuartílico (RIC)",
+  "c29_notePos": "solo muestras con recuento > 0",
+  "c29_warnNoPos": "Algunos grupos no tienen muestras con recuento > 0; aparecen vacíos",
+  "c29_pieD": "Diámetro del anillo",
+  "c29_infected": "Infectado ({cat} > 0)",
+  "c29_uninfected": "No infectado (= 0)",
+  "c29_ffh": "Prueba exacta de Fisher–Freeman–Halton",
+  "c29_ffhMc": "Prueba de Fisher–Freeman–Halton (Monte Carlo)",
+  "c29_prevNote": "prevalencia = proporción de muestras con recuento > 0; IC 95 % de Wilson",
+  "c29_prevNoteTest": "prevalencia = proporción de muestras con recuento > 0; IC 95 % de Wilson; prueba exacta de Fisher",
+  "c29_infShort": "Infectados (>0)",
+  "c29_uninfShort": "No infectados (0)",
+  "c29_prevalence": "Prevalencia",
+  "c29_diffPct": "Diferencia (puntos porcentuales)",
+  "c29_fisherP": "p exacta de Fisher",
+  "c29_inclPrev": "Incluir la hoja «Prevalencia» en el Excel",
+  "c29_xlsxPrev": "Prevalencia",
+  "c29_sheetPrevNote": "muestras, infectados (CONTAR.SI >0), prevalencia e IC 95 % de Wilson por grupo (fórmulas); pruebas exactas de Fisher entre grupos",
+  "c29_xlNote": "Infectado = muestra cuyo recuento en la categoría elegida es > 0 (las imágenes con el mismo ID de muestra se combinan antes). Muestras, infectados, prevalencia e IC de Wilson son fórmulas; los p de las pruebas exactas de Fisher y Fisher–Freeman–Halton los calcula el programa (Excel no tiene esa función).",
+  "c29_mPrev": "La prevalencia se definió como la proporción de muestras con recuento mayor que 0, con intervalos de confianza del 95 % por el método de Wilson.",
+  "c29_mPrevTest2": "La prevalencia de los dos grupos se comparó con la prueba exacta de Fisher (bilateral).",
+  "c29_mPrevTestK": "La prevalencia se comparó entre grupos con la prueba exacta de Fisher–Freeman–Halton y después por pares con la prueba exacta de Fisher (bilateral);",
+  "c29_mPosOnly": "La intensidad se resumió solo entre las muestras con recuento mayor que 0.",
+  "wn_hello19_t": "Counting Helper 1.4.19",
+  "wn_hello19": "<p>Novedades en «Estadística → Gráfico»: <b>centro como media o mediana</b>, <b>solo muestras > 0</b> (intensidad) y <b>anillos de prevalencia</b>.</p>",
+  "wn_chart19_t": "Anillos de prevalencia",
+  "wn_chart19": "<p>«Estadística ▾ → Gráfico»: elija «Anillos de prevalencia». Un anillo por grupo muestra la prevalencia (muestras con recuento > 0) y x/N, con el IC 95 % de Wilson debajo.</p><p>Con un tipo de prueba elegido, los grupos se comparan con la prueba exacta de Fisher; el Excel incluye la hoja «Prevalencia».</p>"
+ },
+ "pt": {
+  "c29_ch_prev": "Anéis de prevalência",
+  "c29_center": "Centro",
+  "c29_mean": "Média",
+  "c29_median": "Mediana",
+  "c29_posOnly": "Só amostras > 0",
+  "c29_posOnlyTip": "Usar só amostras com contagem acima de 0 (intensidade: quantos por indivíduo infetado); os testes também usam só estas amostras",
+  "c29_ylabPos": "(só > 0)",
+  "c29_noteMedian": "mediana e intervalo interquartil (IIQ)",
+  "c29_notePos": "só amostras com contagem > 0",
+  "c29_warnNoPos": "Alguns grupos não têm amostras com contagem > 0; ficam vazios no gráfico",
+  "c29_pieD": "Diâmetro do anel",
+  "c29_infected": "Infetado ({cat} > 0)",
+  "c29_uninfected": "Não infetado (= 0)",
+  "c29_ffh": "Teste exato de Fisher–Freeman–Halton",
+  "c29_ffhMc": "Teste de Fisher–Freeman–Halton (Monte Carlo)",
+  "c29_prevNote": "prevalência = proporção de amostras com contagem > 0; IC 95% de Wilson",
+  "c29_prevNoteTest": "prevalência = proporção de amostras com contagem > 0; IC 95% de Wilson; teste exato de Fisher",
+  "c29_infShort": "Infetados (>0)",
+  "c29_uninfShort": "Não infetados (0)",
+  "c29_prevalence": "Prevalência",
+  "c29_diffPct": "Diferença (pontos percentuais)",
+  "c29_fisherP": "p exato de Fisher",
+  "c29_inclPrev": "Incluir a folha «Prevalência» no Excel",
+  "c29_xlsxPrev": "Prevalência",
+  "c29_sheetPrevNote": "amostras, infetados (CONTAR.SE >0), prevalência e IC 95% de Wilson por grupo (fórmulas); testes exatos de Fisher entre grupos",
+  "c29_xlNote": "Infetado = amostra cuja contagem na categoria escolhida é > 0 (imagens com o mesmo ID de amostra são combinadas antes). Amostras, infetados, prevalência e IC de Wilson são fórmulas; os p dos testes exatos de Fisher e Fisher–Freeman–Halton são calculados pelo programa (o Excel não tem essa função).",
+  "c29_mPrev": "A prevalência foi definida como a proporção de amostras com contagem acima de 0, com intervalos de confiança de 95% pelo método de Wilson.",
+  "c29_mPrevTest2": "A prevalência dos dois grupos foi comparada com o teste exato de Fisher (bilateral).",
+  "c29_mPrevTestK": "A prevalência foi comparada entre grupos com o teste exato de Fisher–Freeman–Halton e depois aos pares com o teste exato de Fisher (bilateral);",
+  "c29_mPosOnly": "A intensidade foi resumida apenas entre as amostras com contagem acima de 0.",
+  "wn_hello19_t": "Counting Helper 1.4.19",
+  "wn_hello19": "<p>Novidades em «Estatística → Gráfico»: <b>centro como média ou mediana</b>, <b>só amostras > 0</b> (intensidade) e <b>anéis de prevalência</b>.</p>",
+  "wn_chart19_t": "Anéis de prevalência",
+  "wn_chart19": "<p>«Estatística ▾ → Gráfico»: escolha «Anéis de prevalência». Um anel por grupo mostra a prevalência (amostras com contagem > 0) e x/N, com o IC 95% de Wilson por baixo.</p><p>Com um tipo de teste escolhido, os grupos são comparados com o teste exato de Fisher; o Excel inclui a folha «Prevalência».</p>"
+ },
+ "ja": {
+  "c29_ch_prev": "感染率ドーナツ",
+  "c29_center": "中心値",
+  "c29_mean": "平均",
+  "c29_median": "中央値",
+  "c29_posOnly": "> 0 のサンプルのみ",
+  "c29_posOnlyTip": "計数が 0 より大きいサンプルだけを使います（感染強度：感染個体あたりの数）。検定もこのサンプルだけで行います",
+  "c29_ylabPos": "（> 0 のみ）",
+  "c29_noteMedian": "中央値と四分位範囲（IQR）",
+  "c29_notePos": "計数 > 0 のサンプルのみ",
+  "c29_warnNoPos": "計数 > 0 のサンプルがないグループがあります（図では空になります）",
+  "c29_pieD": "ドーナツの直径",
+  "c29_infected": "感染（{cat} > 0）",
+  "c29_uninfected": "非感染（= 0）",
+  "c29_ffh": "Fisher–Freeman–Halton 正確検定",
+  "c29_ffhMc": "Fisher–Freeman–Halton 検定（モンテカルロ）",
+  "c29_prevNote": "感染率 = 計数 > 0 のサンプルの割合；Wilson 95% CI",
+  "c29_prevNoteTest": "感染率 = 計数 > 0 のサンプルの割合；Wilson 95% CI；Fisher の正確検定",
+  "c29_infShort": "感染 (>0)",
+  "c29_uninfShort": "非感染 (0)",
+  "c29_prevalence": "感染率",
+  "c29_diffPct": "差（パーセントポイント）",
+  "c29_fisherP": "Fisher 正確検定 p",
+  "c29_inclPrev": "Excel 書き出しに「感染率」シートを含める",
+  "c29_xlsxPrev": "感染率",
+  "c29_sheetPrevNote": "グループごとのサンプル数・感染数（COUNTIF >0）・感染率と Wilson 95% CI（数式）；グループ間の Fisher 正確検定",
+  "c29_xlNote": "感染 = 選んだカテゴリの計数が > 0 のサンプル（同じサンプル ID の画像は先にまとめます）。サンプル数・感染数・感染率・Wilson CI は数式；Fisher と Fisher–Freeman–Halton 正確検定の p はプログラムによる計算値です（Excel に該当関数がないため）。",
+  "c29_mPrev": "感染率は計数が 0 より大きいサンプルの割合とし、95% 信頼区間は Wilson スコア法で求めた。",
+  "c29_mPrevTest2": "2 群の感染率は Fisher の正確検定（両側）で比較した。",
+  "c29_mPrevTestK": "多群の感染率は Fisher–Freeman–Halton 正確検定で全体比較し、その後 Fisher の正確検定（両側）で対比較した。",
+  "c29_mPosOnly": "感染強度は計数が 0 より大きいサンプルのみで要約した。",
+  "wn_hello19_t": "Counting Helper 1.4.19",
+  "wn_hello19": "<p>「統計 → グラフ」に追加：<b>中心値を平均か中央値で</b>、<b>> 0 のサンプルのみ</b>（感染強度）、<b>感染率ドーナツ</b>。</p>",
+  "wn_chart19_t": "感染率ドーナツ",
+  "wn_chart19": "<p>「統計 ▾ → グラフ」で「感染率ドーナツ」を選ぶと、グループごとに小さなドーナツで感染率（計数 > 0 のサンプルの割合）と x/N、その下に Wilson 95% CI を表示します。</p><p>検定の種類を選ぶと Fisher の正確検定でグループを比較して表示します。Excel には「感染率」シートが加わります。</p>"
+ },
+ "ko": {
+  "c29_ch_prev": "감염률 도넛",
+  "c29_center": "중심값",
+  "c29_mean": "평균",
+  "c29_median": "중앙값",
+  "c29_posOnly": "> 0 샘플만",
+  "c29_posOnlyTip": "계수가 0보다 큰 샘플만 사용합니다(감염 강도: 감염 개체당 개수). 유의성 검정도 이 샘플만 사용합니다",
+  "c29_ylabPos": "(> 0만)",
+  "c29_noteMedian": "중앙값과 사분위 범위(IQR)",
+  "c29_notePos": "계수 > 0 샘플만",
+  "c29_warnNoPos": "계수 > 0 샘플이 없는 그룹이 있습니다(그래프에서 비어 있음)",
+  "c29_pieD": "도넛 지름",
+  "c29_infected": "감염 ({cat} > 0)",
+  "c29_uninfected": "비감염 (= 0)",
+  "c29_ffh": "Fisher–Freeman–Halton 정확 검정",
+  "c29_ffhMc": "Fisher–Freeman–Halton 검정(몬테카를로)",
+  "c29_prevNote": "감염률 = 계수 > 0 샘플의 비율; Wilson 95% CI",
+  "c29_prevNoteTest": "감염률 = 계수 > 0 샘플의 비율; Wilson 95% CI; Fisher 정확 검정",
+  "c29_infShort": "감염 (>0)",
+  "c29_uninfShort": "비감염 (0)",
+  "c29_prevalence": "감염률",
+  "c29_diffPct": "차이(퍼센트포인트)",
+  "c29_fisherP": "Fisher 정확 검정 p",
+  "c29_inclPrev": "Excel 내보내기에 「감염률」 시트 포함",
+  "c29_xlsxPrev": "감염률",
+  "c29_sheetPrevNote": "그룹별 샘플 수, 감염 수(COUNTIF >0), 감염률과 Wilson 95% CI(수식); 그룹 간 Fisher 정확 검정",
+  "c29_xlNote": "감염 = 선택한 카테고리의 계수가 > 0인 샘플(같은 샘플 ID의 이미지는 먼저 합칩니다). 샘플 수, 감염 수, 감염률, Wilson CI는 수식이며, Fisher 및 Fisher–Freeman–Halton 정확 검정의 p는 프로그램 계산값입니다(Excel에 해당 함수가 없음).",
+  "c29_mPrev": "감염률은 계수가 0보다 큰 샘플의 비율로 정의했으며, 95% 신뢰구간은 Wilson 점수법으로 구했다.",
+  "c29_mPrevTest2": "두 그룹의 감염률은 Fisher 정확 검정(양측)으로 비교했다.",
+  "c29_mPrevTestK": "여러 그룹의 감염률은 Fisher–Freeman–Halton 정확 검정으로 전체 비교한 뒤 Fisher 정확 검정(양측)으로 쌍별 비교했다.",
+  "c29_mPosOnly": "감염 강도는 계수가 0보다 큰 샘플에서만 요약했다.",
+  "wn_hello19_t": "Counting Helper 1.4.19",
+  "wn_hello19": "<p>「통계 → 그래프」에 추가: <b>중심값을 평균 또는 중앙값으로</b>, <b>> 0 샘플만</b>(감염 강도), <b>감염률 도넛</b>.</p>",
+  "wn_chart19_t": "감염률 도넛",
+  "wn_chart19": "<p>「통계 ▾ → 그래프」에서 「감염률 도넛」을 고르면 그룹마다 작은 도넛으로 감염률(계수 > 0 샘플의 비율)과 x/N, 아래에 Wilson 95% CI를 보여 줍니다.</p><p>검정 종류를 고르면 Fisher 정확 검정으로 그룹을 비교해 표시하며, Excel에는 「감염률」 시트가 추가됩니다.</p>"
+ }
+};
+  for (const [lang, d] of Object.entries(add)) {
+    const L = I18N[lang];
+    if (!L) continue;
+    for (const [k, v] of Object.entries(d)) L[k] = v;
+  }
+})();
+
 // ===== util.js =====
 // ---------------------------------------------------------------------------
 // util.js — 通用工具函数
@@ -17676,13 +17943,10 @@ const TOUR_STEPS = [
 ];
 
 // v1.4.14：版本更新后第一次打开时，用同样的箭头引导展示新功能（「新功能导览」）；新用户先看普通教程
-const WHATSNEW_VER = '1.4.18';
+const WHATSNEW_VER = '1.4.19';
 const WHATSNEW_STEPS = [
-  { key: 'hello18', emoji: '🎉' },
-  { key: 'home18', emoji: '📁', target: ['#btnHome'] },
-  { key: 'save18', emoji: '💾', target: ['#btnSave'] },
-  { key: 'pack18', emoji: '🧠', target: ['#btnStats'] },
-  { key: 'resize18', emoji: '↘', target: ['#folderPanel', '[data-cmd="toggleFolders"]'] }
+  { key: 'hello19', emoji: '🎉' },
+  { key: 'chart19', emoji: '🍩', target: ['#btnStats'] }
 ];
 const tour = { i: -1, el: null, ring: null, card: null, target: null, steps: TOUR_STEPS, wn: false };
 
@@ -19944,7 +20208,7 @@ function initStackBar() {
 // 命令是纯数据（可序列化为 JSON），随项目文件一起保存，重新打开项目后仍可撤回。
 // 坐标单位：图片原始像素。尺寸单位："u" = max(图宽, 图高)/1000 像素。
 // ---------------------------------------------------------------------------
-const APP_VERSION = '1.4.18';
+const APP_VERSION = '1.4.19';
 const FORMAT_ID = 'counting-tool-project';          // v1.0：单张图片的 .mark.json
 const WS_FORMAT_ID = 'counting-tool-workspace';     // v1.1 起：多图项目 .mark.zip
 const WS_FORMAT_VERSION = 5;   // v1.3：图形对象 shape、标记单独大小 mw/mh、图层顺序、锁定
@@ -29066,6 +29330,59 @@ function fisherExact(a, b, c, d) {
   return { or: (a * d) / (b * c), p: Math.min(1, s) };
 }
 
+// v1.4.19：k×2 表的 Fisher–Freeman–Halton 精确检验（感染率的多组比较）
+//   Freeman GH, Halton JH (1951). Note on an exact treatment of contingency, goodness of fit and other problems of significance.
+//     Biometrika 38:141–149。行和（每组 n_i）与列和（感染总数）固定时，表的概率 = Π C(n_i, x_i) / C(N, X)；
+//   p = 所有概率 ≤ 观察表概率的表的概率之和（与 R fisher.test 相同，比较时容差 1e-7）。
+//   表的个数超过 maxTables 时改用蒙特卡洛（Hope ACA 1968, J R Stat Soc B 30:582–598）：在固定边际下随机生成表，
+//   p = (1 + #{P ≤ P_obs}) / (B + 1)，伪随机数用固定种子（结果可重复）。
+function fisherRx2(x, n, opts) {
+  opts = opts || {};
+  const k = n.length, N = n.reduce((a, b) => a + b, 0), X = x.reduce((a, b) => a + b, 0);
+  if (k < 2 || !(N > 0)) return { p: NaN, method: 'exact', tables: 0 };
+  const lf = new Float64Array(N + 1);
+  for (let i = 2; i <= N; i++) lf[i] = lf[i - 1] + Math.log(i);
+  const lc = (m, r) => lf[m] - lf[r] - lf[m - r];
+  const lDen = lc(N, X);
+  const lObs = x.reduce((s, xi, i) => s + lc(n[i], xi), 0) - lDen;
+  const tol = 1e-7;
+  // 表的个数：DP（第 i 组之后还能放多少个）
+  const cap = new Array(k + 1).fill(0);
+  for (let i = k - 1; i >= 0; i--) cap[i] = cap[i + 1] + n[i];
+  let count = new Map([[X, 1]]);
+  for (let i = 0; i < k && count.size; i++) {
+    const nx = new Map();
+    for (const [r, c] of count) for (let a = Math.max(0, r - cap[i + 1]); a <= Math.min(n[i], r); a++) nx.set(r - a, (nx.get(r - a) || 0) + c);
+    count = nx;
+  }
+  const tables = count.get(0) || 0;
+  const maxT = opts.maxTables || 2e6;
+  if (tables <= maxT) {
+    let pSum = 0;
+    const rec = (i, r, l) => {
+      if (i === k - 1) { const lp = l + lc(n[i], r) - lDen; if (lp <= lObs + Math.log1p(tol)) pSum += Math.exp(lp); return; }
+      for (let a = Math.max(0, r - cap[i + 1]); a <= Math.min(n[i], r); a++) rec(i + 1, r - a, l + lc(n[i], a));
+    };
+    rec(0, X, 0);
+    return { p: Math.min(1, pSum), method: 'exact', tables };
+  }
+  // 蒙特卡洛：逐组按超几何分布抽（条件抽样），等价于随机重排感染标签
+  let seed = opts.seed || 20261207;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const B = opts.B || 20000;
+  let hit = 0;
+  for (let b = 0; b < B; b++) {
+    let rem = N, r = X, l = 0;
+    for (let i = 0; i < k; i++) {
+      let a = 0;
+      for (let j = 0; j < n[i]; j++) { if (rnd() * rem < r) { a++; r--; } rem--; }
+      l += lc(n[i], a);
+    }
+    if (l - lDen <= lObs + Math.log1p(tol)) hit++;
+  }
+  return { p: (1 + hit) / (B + 1), method: 'mc', tables, B };
+}
+
 // ---- 广义线性模型（单因素：截距 + 组的虚拟变量；参照 = 第 0 组） ---------------------------------
 // 线性代数：小矩阵求逆（高斯–若尔当）
 function matInv(M) {
@@ -30104,6 +30421,7 @@ function renderExportOpts() {
     ${item('compare', t('xlsxCompare'), t('sheetCompareNote'))}
     ${item('within', t('xlsxWithin'), t('sheetWithinNote'))}
     ${item('countm', t('c4_xlsxCountm'), t('c4_sheetCountmNote'))}
+    ${item('prev', t('c29_xlsxPrev'), t('c29_sheetPrevNote'))}
     ${item('methods', t('c4_xlsxMethods'), t('c4_sheetMethodsNote'))}
     ${item('conc', t('xlsxConc'), t('sheetConcNote'))}
     ${item('pfu', t('xlsxPfu'), t('sheetPlateNote'))}
@@ -30188,8 +30506,9 @@ const STATS4_DEFAULTS = {
   testType: null, cmpMode: 'control', eqVar: false, padj: 'holm', alpha: 0.05,
   countCfg: { mode: 'count', family: 'auto', cat: 'total', pos: null, den: 'total' },
   chartCfg: { type: 'dot', err: 'sd', cat: 'total', brackets: true, showNs: true, title: '', ylab: '', xlab: '', font: 13,
-    yscale: 'linear', ymin: '', ymax: '', ystep: '', brk: false, brkFrom: '', brkTo: '', plotH: 300, groupW: 90 },
-  countm: false, methods: true
+    yscale: 'linear', ymin: '', ymax: '', ystep: '', brk: false, brkFrom: '', brkTo: '', plotH: 300, groupW: 90,
+    center: 'mean', posOnly: false, pieD: 110 },   // v1.4.19：中心值（均值 / 中位数）、只算 >0 的样本、感染率圈图直径
+  countm: false, methods: true, prev: false
 };
 function stats4Cfg() {
   const c = statsCfg();
@@ -30379,6 +30698,12 @@ function methodsText(lang) {
     const cc = cfg.countCfg;
     if (cfg.countm) parts.push(L(cc.mode === 'prop' ? 'c4_mProp' : 'c4_mCount'));
   }
+  // v1.4.19：感染率
+  if (cfg.prev) {
+    parts.push(L('c29_mPrev'));
+    if (cfg.testType && A.groups.length > 1) parts.push(L(A.groups.length > 2 ? 'c29_mPrevTestK' : 'c29_mPrevTest2') + (A.groups.length > 2 ? ' ' + L('c4_mAdj_' + cfg.padj) : ''));
+  }
+  if (cfg.chartCfg && cfg.chartCfg.posOnly && cfg.chartCfg.type !== 'prev') parts.push(L('c29_mPosOnly'));
   // v1.4.9.9：阈值 / 颗粒自动计数（取第一张使用过的图片的参数；各图的参数记录在项目文件中）
   const acE = orderedEntries().find(e => e.doc.autoCount);
   if (acE) {
@@ -30409,7 +30734,7 @@ function methodsRefs(cfg, A) {
     if (k > 2) R.push('Kruskal WH, Wallis WA (1952). Use of ranks in one-criterion variance analysis. J Am Stat Assoc 47:583–621.', 'Dunn OJ (1964). Multiple comparisons using rank sums. Technometrics 6:241–252.');
     R.push('Kerby DS (2014). The simple difference formula: an approach to teaching nonparametric correlation. Compr Psychol 3:11.IT.3.1.');
   }
-  if (cfg.testType && k > 2 && !(cfg.testType === 'param' && cfg.cmpMode === 'all')) {
+  if (cfg.testType && k > 2 && (cfg.prev || !(cfg.testType === 'param' && cfg.cmpMode === 'all'))) {
     if (cfg.padj === 'holm') R.push('Holm S (1979). A simple sequentially rejective multiple test procedure. Scand J Stat 6:65–70.');
     if (cfg.padj === 'bh') R.push('Benjamini Y, Hochberg Y (1995). Controlling the false discovery rate. J R Stat Soc B 57:289–300.');
   }
@@ -30423,6 +30748,13 @@ function methodsRefs(cfg, A) {
     if (Q.method === 'li') R.push('Li CH, Tam PKS (1998). An iterative algorithm for minimum cross entropy thresholding. Pattern Recognit Lett 19:771–776.');
     if (Q.split) R.push('Vincent L, Soille P (1991). Watersheds in digital spaces: an efficient algorithm based on immersion simulations. IEEE Trans Pattern Anal Mach Intell 13:583–598.');
   }
+  if (cfg.prev) {
+    if (!(cfg.countm && cfg.countCfg.mode === 'prop')) R.push('Wilson EB (1927). Probable inference, the law of succession, and statistical inference. J Am Stat Assoc 22:209–212.');
+    R.push('Brown LD, Cai TT, DasGupta A (2001). Interval estimation for a binomial proportion. Stat Sci 16:101–133.');
+    if (cfg.testType && k > 1) R.push('Fisher RA (1935). The logic of inductive inference. J R Stat Soc 98:39–82.');
+    if (cfg.testType && k > 2) R.push('Freeman GH, Halton JH (1951). Note on an exact treatment of contingency, goodness of fit and other problems of significance. Biometrika 38:141–149.');
+  }
+  if (cfg.chartCfg && cfg.chartCfg.posOnly && cfg.chartCfg.type !== 'prev') R.push('Churcher TS, Blagborough AM, Delves M, et al. (2012). Measuring the blockade of malaria transmission – an analysis of the Standard Membrane Feeding Assay. Int J Parasitol 42:1037–1044.');
   if (cfg.countm) {
     if (cfg.countCfg.mode === 'prop') R.push('Wilson EB (1927). Probable inference, the law of succession, and statistical inference. J Am Stat Assoc 22:209–212.', 'McCullagh P, Nelder JA (1989). Generalized Linear Models, 2nd ed. Chapman & Hall.');
     else R.push('Garwood F (1936). Fiducial limits for the Poisson distribution. Biometrika 28:437–442.', 'Venables WN, Ripley BD (2002). Modern Applied Statistics with S, 4th ed. Springer (negative binomial GLM).', 'Przyborowski J, Wilenski H (1940). Homogeneity of results in testing samples from Poisson series. Biometrika 31:313–323.');
@@ -30660,12 +30992,20 @@ function linTicks(lo, hi, step) {
 }
 const numOr = (v, d) => (v === '' || v == null || !Number.isFinite(+v) ? d : +v);
 
+// v1.4.19：只保留计数 > 0 的样本（感染强度：只在被感染的个体中统计；SMFA 文献把感染率与强度分开报告，如 Churcher et al. 2012 Int J Parasitol 42:1037–1044；Miura et al. 2013 PLoS One 8:e57909）
+function posOnlyData(A, key) {
+  return Object.assign({}, A, { groups: A.groups.map(g => Object.assign({}, g, { samples: g.samples.filter(s => s.val[key] > 0) })) });
+}
+const chartKey = (A, cc) => (cc.cat === 'total' || A.cats.some(c => c.id === cc.cat) ? cc.cat : 'total');
+const centerOf = (cc, d) => (cc.center === 'median' && cc.type !== 'box' ? d.median : d.mean);
 function chartLayout(A, cc) {
-  const key = cc.cat === 'total' || A.cats.some(c => c.id === cc.cat) ? cc.cat : 'total';
+  const key = chartKey(A, cc);
   const cfg = stats4Cfg();
-  const R = A.groups.length > 1 && cfg.testType ? compareAnalysis(A, key) : null;
-  const groups = R ? R.groups : A.groups.map(g => { const v = g.samples.map(s => s.val[key]); return { name: g.name, v, d: describe(v) }; });
-  const errOf = (d) => (cc.err === 'sem' ? [d.mean - d.sem, d.mean + d.sem] : cc.err === 'ci' ? [d.ciLo, d.ciHi] : [d.mean - d.sd, d.mean + d.sd]);
+  const Af = cc.posOnly && cc.type !== 'prev' ? posOnlyData(A, key) : A;
+  const R = Af.groups.length > 1 && cfg.testType ? compareAnalysis(Af, key) : null;
+  const groups = R ? R.groups : Af.groups.map(g => { const v = g.samples.map(s => s.val[key]); return { name: g.name, v, d: describe(v) }; });
+  // 中位数：误差线 = 四分位距（Q1–Q3，Hyndman–Fan 第 7 型）；均值：SD / SEM / 95% CI
+  const errOf = (d) => (cc.center === 'median' ? [d.q1, d.q3] : cc.err === 'sem' ? [d.mean - d.sem, d.mean + d.sem] : cc.err === 'ci' ? [d.ciLo, d.ciHi] : [d.mean - d.sd, d.mean + d.sd]);
   const vals = groups.flatMap(x => x.v).concat(cc.type === 'box' ? [] : groups.flatMap(x => (x.d.n > 1 ? errOf(x.d) : []))).filter(Number.isFinite);
   const log = cc.yscale === 'log';
   const warn = [];
@@ -30702,12 +31042,13 @@ function chartLayout(A, cc) {
 }
 
 function chartSvg(A, cc) {
+  if (cc.type === 'prev') return prevSvg(A, cc);
   const L = chartLayout(A, cc), cfg = stats4Cfg();
   const fs = Math.max(8, Math.min(28, +cc.font || 13));
   const baseColor = keyColor(A, L.key) || '#3d6fd9';
   const groups = L.groups, n = groups.length;
   const brackets = L.R && cc.brackets ? L.R.pairs.filter(p => cc.showNs || p.padj < cfg.alpha).map(p => ({ a: p.i, b: p.j, s: pStars(p.padj) })) : [];
-  const ylab = cc.ylab || (keyName(A, L.key) + ' ' + t(A.pooled ? 'c4_perSample' : 'c4_perImage'));
+  const ylab = cc.ylab || (keyName(A, L.key) + ' ' + t(A.pooled ? 'c4_perSample' : 'c4_perImage') + (cc.posOnly ? ' ' + t('c29_ylabPos') : ''));
   const xlab = cc.xlab || '';
   // 尺寸：绘图区宽 = 组数 × 组宽（可设），高可设
   const gw = Math.max(30, numOr(cc.groupW, 90)), ph = Math.max(80, numOr(cc.plotH, 300));
@@ -30761,7 +31102,8 @@ function chartSvg(A, cc) {
       : `<text x="${c}" y="${ly}" text-anchor="middle">${esc(x.name)}</text>`;
     if (!tilt) s += `<text x="${c}" y="${ly + fs * 1.3}" text-anchor="middle" fill="#666" font-size="${Math.round(fs * 0.85)}">n = ${d.n}</text>`;
     const base = zeroY;
-    if (cc.type === 'bar' && Number.isFinite(d.mean)) s += `<rect x="${c - half}" y="${Math.min(y(d.mean), base)}" width="${2 * half}" height="${Math.abs(base - y(d.mean))}" fill="${color}" fill-opacity="0.35" stroke="${color}"/>`;
+    const ctr = centerOf(cc, d);
+    if (cc.type === 'bar' && Number.isFinite(ctr)) s += `<rect x="${c - half}" y="${Math.min(y(ctr), base)}" width="${2 * half}" height="${Math.abs(base - y(ctr))}" fill="${color}" fill-opacity="0.35" stroke="${color}"/>`;
     if (cc.type === 'box' && d.n) {
       const iqr = d.q3 - d.q1, lo = Math.min(...x.v.filter(v => v >= d.q1 - 1.5 * iqr)), hi = Math.max(...x.v.filter(v => v <= d.q3 + 1.5 * iqr));
       s += `<line x1="${c}" x2="${c}" y1="${y(lo)}" y2="${y(d.q1)}" stroke="#333"/><line x1="${c}" x2="${c}" y1="${y(d.q3)}" y2="${y(hi)}" stroke="#333"/>
@@ -30772,11 +31114,11 @@ function chartSvg(A, cc) {
     const seen = new Map();
     x.v.forEach(v => { if (L.log && !(v > 0)) return; const kk = v.toPrecision(8), q = seen.get(kk) || 0; seen.set(kk, q + 1); const off = (q % 2 ? 1 : -1) * Math.ceil(q / 2) * 6;
       s += `<circle cx="${c + off}" cy="${y(v)}" r="4" fill="${color}" fill-opacity="0.85" stroke="#fff" stroke-width="0.8"/>`; });
-    if (cc.type !== 'box' && d.n > 1 && Number.isFinite(d.mean)) {
+    if (cc.type !== 'box' && d.n > 1 && Number.isFinite(ctr)) {
       const [e0, e1] = L.errOf(d);
       s += `<line x1="${c}" x2="${c}" y1="${y(e0)}" y2="${y(e1)}" stroke="#000" stroke-width="1.5"/><line x1="${c - 8}" x2="${c + 8}" y1="${y(e0)}" y2="${y(e0)}" stroke="#000" stroke-width="1.5"/><line x1="${c - 8}" x2="${c + 8}" y1="${y(e1)}" y2="${y(e1)}" stroke="#000" stroke-width="1.5"/>`;
-      s += `<line x1="${c - half * 0.7}" x2="${c + half * 0.7}" y1="${y(d.mean)}" y2="${y(d.mean)}" stroke="#000" stroke-width="2.5"/>`;
-    }
+      s += `<line x1="${c - half * 0.7}" x2="${c + half * 0.7}" y1="${y(ctr)}" y2="${y(ctr)}" stroke="#000" stroke-width="2.5"/>`;
+    } else if (cc.type !== 'box' && d.n === 1 && Number.isFinite(ctr)) s += `<line x1="${c - half * 0.7}" x2="${c + half * 0.7}" y1="${y(ctr)}" y2="${y(ctr)}" stroke="#000" stroke-width="2.5"/>`;
   });
   if (xlab) s += `<text x="${mL + pw / 2}" y="${H - noteH - fs * 0.5}" text-anchor="middle">${esc(xlab)}</text>`;
   // 显著性括号：由近到远逐层向上（在绘图区上方）
@@ -30784,10 +31126,94 @@ function chartSvg(A, cc) {
     const x1 = cx(Math.min(b.a, b.b)), x2 = cx(Math.max(b.a, b.b)), yb = mT - 6 - q * (fs + 6);
     s += `<path d="M${x1} ${yb + 5} V${yb} H${x2} V${yb + 5}" fill="none" stroke="#000"/><text x="${(x1 + x2) / 2}" y="${yb - 3}" text-anchor="middle">${esc(b.s)}</text>`;
   });
-  const errLbl = cc.type === 'box' ? t('c4_boxNote') : t('c4_errNote_' + cc.err);
+  const errLbl = (cc.type === 'box' ? t('c4_boxNote') : cc.center === 'median' ? t('c29_noteMedian') : t('c4_errNote_' + cc.err)) + (cc.posOnly ? ' · ' + t('c29_notePos') : '');
   if (showNote) s += `<text x="${W - 4}" y="${H - 4}" text-anchor="end" fill="#888" font-size="${Math.round(fs * 0.75)}">${esc(errLbl)}</text>`;
   s += '</svg>';
   return s;
+}
+
+// ---- v1.4.19：感染率（计数 > 0 的样本比例） -------------------------------------------------------
+// 单位 = 样本（同一样本 ID 的图片先合计）；感染 = 所选类别的计数 > 0。
+// 95% CI：Wilson 得分区间（Wilson 1927, J Am Stat Assoc 22:209–212；Brown, Cai & DasGupta 2001, Stat Sci 16:101–133 推荐用于小样本）。
+// 组间：两组 Fisher 精确检验；多组先做 Fisher–Freeman–Halton 总体检验（fisherRx2），再两两 Fisher 精确检验 + 多重校正
+//   （与对照比 / 全部两两，按「组间比较」的设置）。检验类型未选时只给描述统计（与其它比较一致）。
+function prevAnalysis(A, key) {
+  const cfg = stats4Cfg();
+  const ctl = controlGroup(A.groups);
+  const order = cfg.cmpMode === 'control' ? [ctl].concat(A.groups.filter(g => g !== ctl)) : A.groups.slice();
+  const groups = order.map(g => { const N = g.samples.length, x = g.samples.filter(s => s.val[key] > 0).length; return { name: g.name, g, N, x, w: wilsonCI(x, N) }; });
+  const out = { key, groups, pairs: [], omni: null, tested: false };
+  const k = groups.length;
+  if (k < 2 || !cfg.testType) return out;
+  out.tested = true;
+  if (k > 2) out.omni = fisherRx2(groups.map(G => G.x), groups.map(G => G.N));
+  const pairs = [];
+  if (cfg.cmpMode === 'control') for (let j = 1; j < k; j++) pairs.push([j, 0]);
+  else for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) pairs.push([j, i]);
+  out.pairs = pairs.map(([i, j]) => { const a = groups[i], b = groups[j], f = fisherExact(a.x, a.N - a.x, b.x, b.N - b.x); return { i, j, p: f.p, or: f.or }; });
+  const adj = out.pairs.length > 1 ? pAdjust(out.pairs.map(r => r.p), cfg.padj) : out.pairs.map(r => r.p);
+  out.pairs.forEach((r, q) => { r.padj = adj[q]; });
+  return out;
+}
+const pct1 = (v) => (Number.isFinite(v) ? (Math.round(v * 1000) / 10).toFixed(1) : '—');
+// 并排的环形图：每组一个；环 = 感染（组颜色）+ 未感染（灰）；中间写感染率与 x/N，下面写组名与 95% CI
+function prevSvg(A, cc) {
+  const key = chartKey(A, cc), cfg = stats4Cfg(), P = prevAnalysis(A, key);
+  const fs = Math.max(8, Math.min(28, +cc.font || 13));
+  const baseColor = keyColor(A, key) || '#d9534f';
+  const groups = P.groups, k = groups.length, esc = escapeHtml;
+  const D = Math.max(50, Math.min(400, numOr(cc.pieD, 110))), th = Math.max(8, D * 0.2), r = D / 2 - th / 2, C = 2 * Math.PI * r;
+  const sub = Math.round(fs * 0.85);
+  const cw = Math.max(D + 24, ...groups.map(G => textW(G.name, fs) + 12), textW('95% CI 100.0–100.0%', sub) + 10);
+  const brackets = P.tested && cc.brackets ? P.pairs.filter(p => cc.showNs || p.padj < cfg.alpha).map(p => ({ a: p.i, b: p.j, s: pStars(p.padj) })) : [];
+  const mL = 12, mT = 12 + (cc.title ? fs * 1.6 : 0) + brackets.length * (fs + 6) + (brackets.length ? 4 : 0);
+  const showNote = cc.note !== false, noteH = showNote ? Math.round(fs * 0.75) + 6 : 0;
+  const omniH = P.omni ? fs * 1.4 : 0;
+  const W = Math.round(mL * 2 + cw * k), H = Math.round(mT + D + fs * 1.6 + sub * 1.5 + 10 + fs * 1.6 + omniH + noteH + 6);
+  const cx = (i) => mL + cw * (i + 0.5), cy = mT + D / 2;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${CHART_FONT}" font-size="${fs}">
+<rect width="${W}" height="${H}" fill="#fff"/>`;
+  if (cc.title) s += `<text x="${W / 2}" y="${10 + fs}" text-anchor="middle" font-size="${Math.round(fs * 1.15)}" font-weight="bold">${esc(cc.title)}</text>`;
+  groups.forEach((G, i) => {
+    const c = cx(i), color = groupColor(cc, G.name, i, baseColor), p = G.N ? G.x / G.N : NaN;
+    s += `<circle cx="${c}" cy="${cy}" r="${r}" fill="none" stroke="#d9d9d9" stroke-width="${th}"/>`;
+    if (p > 0) s += p >= 1 ? `<circle cx="${c}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${th}"/>`
+      : `<circle cx="${c}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${th}" stroke-dasharray="${(C * p).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 ${c} ${cy})"/>`;
+    s += `<text x="${c}" y="${cy + fs * 0.1}" text-anchor="middle" font-size="${Math.round(fs * 1.3)}" font-weight="bold">${G.N ? pct1(p) + '%' : '—'}</text>`;
+    s += `<text x="${c}" y="${cy + fs * 1.25}" text-anchor="middle" fill="#555" font-size="${sub}">${G.x}/${G.N}</text>`;
+    const ly = mT + D + fs * 1.4;
+    s += `<text x="${c}" y="${ly}" text-anchor="middle">${esc(G.name)}</text>`;
+    if (G.N) s += `<text x="${c}" y="${ly + sub * 1.4}" text-anchor="middle" fill="#666" font-size="${sub}">95% CI ${pct1(G.w.lo)}–${pct1(G.w.hi)}%</text>`;
+  });
+  brackets.sort((p, q) => Math.abs(p.a - p.b) - Math.abs(q.a - q.b)).forEach((b, q) => {
+    const x1 = cx(Math.min(b.a, b.b)), x2 = cx(Math.max(b.a, b.b)), yb = mT - 8 - q * (fs + 6);
+    s += `<path d="M${x1} ${yb + 5} V${yb} H${x2} V${yb + 5}" fill="none" stroke="#000"/><text x="${(x1 + x2) / 2}" y="${yb - 3}" text-anchor="middle">${esc(b.s)}</text>`;
+  });
+  // 图例
+  const lgY = mT + D + fs * 1.6 + sub * 1.5 + 10 + fs * 0.6, sq = Math.round(fs * 0.8);
+  const l1 = t('c29_infected', { cat: keyName(A, key) }), l2 = t('c29_uninfected');
+  const lw = sq + 6 + textW(l1, sub) + 18 + sq + 6 + textW(l2, sub);
+  let lx = Math.max(4, W / 2 - lw / 2);
+  s += `<rect x="${lx}" y="${lgY - sq + 2}" width="${sq}" height="${sq}" fill="${groupColor(cc, groups[0] ? groups[0].name : '', 0, baseColor)}"/><text x="${lx + sq + 6}" y="${lgY}" font-size="${sub}">${esc(l1)}</text>`;
+  lx += sq + 6 + textW(l1, sub) + 18;
+  s += `<rect x="${lx}" y="${lgY - sq + 2}" width="${sq}" height="${sq}" fill="#d9d9d9"/><text x="${lx + sq + 6}" y="${lgY}" font-size="${sub}">${esc(l2)}</text>`;
+  if (P.omni) s += `<text x="${W / 2}" y="${lgY + fs * 1.4}" text-anchor="middle" font-size="${sub}">${esc(t(P.omni.method === 'mc' ? 'c29_ffhMc' : 'c29_ffh'))}: ${esc(fPeq(P.omni.p))}</text>`;
+  if (showNote) s += `<text x="${W - 4}" y="${H - 4}" text-anchor="end" fill="#888" font-size="${Math.round(fs * 0.75)}">${esc(t(P.tested ? 'c29_prevNoteTest' : 'c29_prevNote'))}</text>`;
+  return s + '</svg>';
+}
+function prevTableHtml(A, cc) {
+  const key = chartKey(A, cc), P = prevAnalysis(A, key), cfg = stats4Cfg();
+  let h = `<table class="summary c29-prev"><thead><tr><th>${escapeHtml(t('groupLbl'))}</th><th>${escapeHtml(t('c4_nSamples'))}</th><th>${escapeHtml(t('c29_infShort'))}</th><th>${escapeHtml(t('c29_uninfShort'))}</th><th>${escapeHtml(t('c29_prevalence'))} [Wilson 95% CI]</th></tr></thead><tbody>
+    ${P.groups.map((G, gi) => `<tr${gi === 0 && cfg.cmpMode === 'control' && P.groups.length > 1 ? ' class="ctl"' : ''}><td>${escapeHtml(G.name)}</td><td class="num">${G.N}</td><td class="num">${G.x}</td><td class="num">${G.N - G.x}</td>
+      <td class="num">${pct1(G.w.p)}% [${pct1(G.w.lo)}, ${pct1(G.w.hi)}]</td></tr>`).join('')}</tbody></table>`;
+  if (P.omni) h += `<div class="c4-omni">${escapeHtml(t(P.omni.method === 'mc' ? 'c29_ffhMc' : 'c29_ffh'))}: ${escapeHtml(fPeq(P.omni.p))}${P.omni.method === 'mc' ? ` (B = ${P.omni.B})` : ''}</div>`;
+  if (P.pairs.length) {
+    const adj = P.pairs.length > 1;
+    h += `<table class="summary c4-pairs"><thead><tr><th>${escapeHtml(t('c4_comparison'))}</th><th>${escapeHtml(t('c29_diffPct'))}</th><th>OR</th><th>${escapeHtml(t('c29_fisherP'))}</th>${adj ? `<th>${escapeHtml(t('c4_padjCol', { m: t('c4_padj_' + cfg.padj) }))}</th>` : ''}<th>${escapeHtml(t('sigLbl'))}</th></tr></thead><tbody>
+      ${P.pairs.map(c => { const a = P.groups[c.i], b = P.groups[c.j]; return `<tr><td>${escapeHtml(a.name)} vs ${escapeHtml(b.name)}</td><td class="num">${pct1(a.w.p - b.w.p)}</td><td class="num">${Number.isFinite(c.or) ? f2s(c.or) : '∞'}</td>
+        <td class="num">${fP(c.p)}</td>${adj ? `<td class="num">${fP(c.padj)}</td>` : ''}<td class="num"><b>${pStars(c.padj)}</b></td></tr>`; }).join('')}</tbody></table>`;
+  } else if (P.groups.length > 1) h += `<div class="muted small">${escapeHtml(t('c4_chartNeedTest'))} <button type="button" class="link" data-c4go="compare">${escapeHtml(t('stab_compare'))}</button></div>`;
+  return h;
 }
 
 // 组的颜色：用户设定（按组名记）优先，否则用类别颜色
@@ -30801,20 +31227,23 @@ function renderChart() {
   const num = (id, key, ph, w = '5em', extra = '') => `<input id="${id}" data-chn="${key}" type="number" step="any" value="${escapeHtml(cc[key] === '' || cc[key] == null ? '' : String(cc[key]))}" placeholder="${escapeHtml(ph)}" style="width:${w}"${extra}>`;
   const L = chartLayout(A, cc);
   const log = cc.yscale === 'log';
+  const prev = cc.type === 'prev';   // v1.4.19：感染率圈图
   page.innerHTML = `<div class="c4-bar">
-      <label>${escapeHtml(t('c4_chartType'))} ${seg('type', cc.type, [['dot', t('c4_ch_dot')], ['bar', t('c4_ch_bar')], ['box', t('c4_ch_box')]])}</label>
-      ${cc.type !== 'box' ? `<label>${escapeHtml(t('c4_err'))} ${seg('err', cc.err, [['sd', 'SD'], ['sem', 'SEM'], ['ci', '95% CI']])}</label>` : ''}
+      <label>${escapeHtml(t('c4_chartType'))} ${seg('type', cc.type, [['dot', t('c4_ch_dot')], ['bar', t('c4_ch_bar')], ['box', t('c4_ch_box')], ['prev', t('c29_ch_prev')]])}</label>
+      ${!prev && cc.type !== 'box' ? `<label>${escapeHtml(t('c29_center'))} ${seg('center', cc.center === 'median' ? 'median' : 'mean', [['mean', t('c29_mean')], ['median', t('c29_median')]])}</label>` : ''}
+      ${!prev && cc.type !== 'box' && cc.center !== 'median' ? `<label>${escapeHtml(t('c4_err'))} ${seg('err', cc.err, [['sd', 'SD'], ['sem', 'SEM'], ['ci', '95% CI']])}</label>` : ''}
       <label>${escapeHtml(t('category'))} <select id="chCat">${keyOpts}</select></label>
+      ${prev ? '' : `<label class="check small" title="${escapeHtml(t('c29_posOnlyTip'))}"><input type="checkbox" id="chPos"${cc.posOnly ? ' checked' : ''}> ${escapeHtml(t('c29_posOnly'))}</label>`}
       <label class="check small"><input type="checkbox" id="chBr"${cc.brackets ? ' checked' : ''}${cfg.testType ? '' : ' disabled'}> ${escapeHtml(t('c4_brackets'))}</label>
       <label class="check small"><input type="checkbox" id="chNs"${cc.showNs ? ' checked' : ''}${cfg.testType && cc.brackets ? '' : ' disabled'}> ${escapeHtml(t('c4_showNs'))}</label>
     </div>
     <fieldset class="c4-axes"><legend>${escapeHtml(t('c4_axTitles'))}</legend>
       <label>${escapeHtml(t('c4_chTitle'))} <input id="chTitle" data-chs="title" value="${escapeHtml(cc.title)}" size="16"></label>
-      <label>${escapeHtml(t('c4_chXlab'))} <input id="chXlab" data-chs="xlab" value="${escapeHtml(cc.xlab || '')}" size="14" placeholder="${escapeHtml(t('c4_none'))}"></label>
-      <label>${escapeHtml(t('c4_chYlab'))} <input id="chYlab" data-chs="ylab" value="${escapeHtml(cc.ylab)}" size="16" placeholder="${escapeHtml(keyName(A, L.key) + ' ' + t(A.pooled ? 'c4_perSample' : 'c4_perImage'))}"></label>
+      ${prev ? '' : `<label>${escapeHtml(t('c4_chXlab'))} <input id="chXlab" data-chs="xlab" value="${escapeHtml(cc.xlab || '')}" size="14" placeholder="${escapeHtml(t('c4_none'))}"></label>
+      <label>${escapeHtml(t('c4_chYlab'))} <input id="chYlab" data-chs="ylab" value="${escapeHtml(cc.ylab)}" size="16" placeholder="${escapeHtml(keyName(A, L.key) + ' ' + t(A.pooled ? 'c4_perSample' : 'c4_perImage'))}"></label>`}
       <label>${escapeHtml(t('c4_chFont'))} ${num('chFont', 'font', '13', '4em', ' min="8" max="28"')}</label>
     </fieldset>
-    <fieldset class="c4-axes"><legend>${escapeHtml(t('c4_axY'))} <button type="button" class="c4-info" data-tip="${escapeHtml(t('c4_axYTip'))}" aria-label="?">ⓘ</button></legend>
+    ${prev ? '' : `<fieldset class="c4-axes"><legend>${escapeHtml(t('c4_axY'))} <button type="button" class="c4-info" data-tip="${escapeHtml(t('c4_axYTip'))}" aria-label="?">ⓘ</button></legend>
       <label>${escapeHtml(t('c4_yScale'))} ${seg('yscale', cc.yscale || 'linear', [['linear', t('c4_lin')], ['log', t('c4_log')]])}</label>
       <label>${escapeHtml(t('c4_yMin'))} ${num('chYmin', 'ymin', fmtTick(L.lo))}</label>
       <label>${escapeHtml(t('c4_yMax'))} ${num('chYmax', 'ymax', fmtTick(L.hi))}</label>
@@ -30823,25 +31252,31 @@ function renderChart() {
       <label>${escapeHtml(t('c4_brkFrom'))} ${num('chBrkFrom', 'brkFrom', '', '5em', cc.brk ? '' : ' disabled')}</label>
       <label>${escapeHtml(t('c4_brkTo'))} ${num('chBrkTo', 'brkTo', '', '5em', cc.brk ? '' : ' disabled')}</label>`}
       <button type="button" id="chAxReset" class="small">${escapeHtml(t('c4_axAuto'))}</button>
-    </fieldset>
+    </fieldset>`}
     <fieldset class="c4-axes"><legend>${escapeHtml(t('c4_axSize'))}</legend>
-      <label>${escapeHtml(t('c4_plotH'))} ${num('chPlotH', 'plotH', '300', '5em', ' min="80" max="2000"')} px</label>
-      <label>${escapeHtml(t('c4_groupW'))} ${num('chGroupW', 'groupW', '90', '5em', ' min="30" max="400"')} px</label>
+      ${prev ? `<label>${escapeHtml(t('c29_pieD'))} ${num('chPieD', 'pieD', '110', '5em', ' min="50" max="400"')} px</label>`
+        : `<label>${escapeHtml(t('c4_plotH'))} ${num('chPlotH', 'plotH', '300', '5em', ' min="80" max="2000"')} px</label>
+      <label>${escapeHtml(t('c4_groupW'))} ${num('chGroupW', 'groupW', '90', '5em', ' min="30" max="400"')} px</label>`}
     </fieldset>
     <fieldset class="c4-axes c4-colors"><legend>${escapeHtml(t('c20_colors'))}</legend>
-      ${L.groups.map((x, i) => `<label>${escapeHtml(x.name)} <input type="color" data-gcol="${escapeHtml(x.name)}" value="${groupColor(cc, x.name, i, keyColor(A, L.key) || '#3d6fd9')}"></label>`).join('')}
+      ${L.groups.map((x, i) => `<label>${escapeHtml(x.name)} <input type="color" data-gcol="${escapeHtml(x.name)}" value="${groupColor(cc, x.name, i, keyColor(A, L.key) || (cc.type === 'prev' ? '#d9534f' : '#3d6fd9'))}"></label>`).join('')}
       <button type="button" id="chColReset" class="small">${escapeHtml(t('c20_colorsReset'))}</button>
       <label class="check small"><input type="checkbox" id="chNote"${cc.note !== false ? ' checked' : ''}> ${escapeHtml(t('c20_showNote'))}</label>
     </fieldset>
-    ${L.warn.map(w => `<div class="c4-warnline">⚠ ${escapeHtml(t(w))}</div>`).join('')}
+    ${prev ? '' : L.warn.map(w => `<div class="c4-warnline">⚠ ${escapeHtml(t(w))}</div>`).join('')}
+    ${prev ? '' : cc.posOnly && L.groups.some(x => !x.d.n) ? `<div class="c4-warnline">⚠ ${escapeHtml(t('c29_warnNoPos'))}</div>` : ''}
     ${!cfg.testType && A.groups.length > 1 ? `<div class="muted small">${escapeHtml(t('c4_chartNeedTest'))} <button type="button" class="link" data-c4go="compare">${escapeHtml(t('stab_compare'))}</button></div>` : ''}
     <div class="c4-chart" id="c4Chart">${chartSvg(A, cc)}</div>
+    ${prev ? `<div class="c29-prevbox">${moduleToggle('prev', t('c29_inclPrev'))}${prevTableHtml(A, cc)}</div>` : ''}
     <div class="btn-row"><button id="chPng" class="primary small">⬇ PNG (300 dpi)</button><button id="chSvg" class="small">⬇ SVG</button><button id="chCopy" class="small">📋 ${escapeHtml(t('c4_copyImg'))}</button></div>
     <div class="muted small">${escapeHtml(t('c4_chartNote'))}</div>`;
   bindC4(page);
   const setCh = (patch) => setStatsCfg({ chartCfg: Object.assign({}, cc, patch) });
   $$('[data-ch]', page).forEach(b => b.addEventListener('click', () => setCh({ [b.dataset.ch]: b.dataset.v })));
   $('#chCat').addEventListener('change', (e) => setCh({ cat: e.target.value }));
+  if ($('#chPos')) $('#chPos').addEventListener('change', (e) => setCh({ posOnly: e.target.checked }));
+  // 第一次选感染率圈图：Excel 导出时一并加入「感染率」表（之后可在「导出」页或圈图下方取消）
+  $$('[data-ch="type"][data-v="prev"]', page).forEach(b => b.addEventListener('click', () => { if (stats4Cfg().prevSet !== true) setStatsCfg({ prev: true, prevSet: true }); }));
   $('#chBr').addEventListener('change', (e) => setCh({ brackets: e.target.checked }));
   $('#chNs').addEventListener('change', (e) => setCh({ showNs: e.target.checked, nsSet: true }));
   if ($('#chBrk')) $('#chBrk').addEventListener('change', (e) => {
@@ -30855,7 +31290,7 @@ function renderChart() {
   $$('[data-gcol]', page).forEach(inp => inp.addEventListener('change', () => setCh({ colors: Object.assign({}, cc.colors || {}, { [inp.dataset.gcol]: inp.value }) })));
   $('#chColReset').addEventListener('click', () => setCh({ colors: {} }));
   $('#chNote').addEventListener('change', (e) => setCh({ note: e.target.checked }));
-  $('#chAxReset').addEventListener('click', () => setCh({ ymin: '', ymax: '', ystep: '', brk: false, brkFrom: '', brkTo: '', yscale: 'linear' }));
+  if ($('#chAxReset')) $('#chAxReset').addEventListener('click', () => setCh({ ymin: '', ymax: '', ystep: '', brk: false, brkFrom: '', brkTo: '', yscale: 'linear' }));
   const svgText = () => chartSvg(sampleData(), stats4Cfg().chartCfg);
   const fname = (ext) => `${(cc.title || 'chart').replace(/[\\/:*?"<>|]+/g, '_')}.${ext}`;
   $('#chSvg').addEventListener('click', () => saveBlobAs(new Blob([svgText()], { type: 'image/svg+xml' }), fname('svg'), undefined, { picker: false }));
@@ -31041,8 +31476,38 @@ function stats4Sheets(ctx) {
     out.push({ name: t('c4_xlsxCountm'), rows, header: false });
   }
 
+  // v1.4.19：感染率（计数 > 0 的样本比例）：样本数、感染数用 COUNT / COUNTIF 公式，感染率与 Wilson 区间为公式；
+  //   Fisher / Fisher–Freeman–Halton 的 p 为程序计算值（Excel 没有对应函数）
+  if (cfg.prev) {
+    const rows = [[t('category'), t('groupLbl'), t('c4_nSamples'), t('c29_infShort'), t('c29_uninfShort'), t('c29_prevalence') + ' (%)', '95% CI − (%)', '95% CI + (%)'].map(v => ({ v, s: XS.header }))];
+    const z2 = 'NORMSINV(0.975)^2', z = 'NORMSINV(0.975)';
+    const tests = [];
+    for (const key of S.keys) {
+      const P = prevAnalysis(S, key);
+      P.groups.forEach(G => {
+        const r = rng(G.g, key), ri = rows.length, C = (c) => cellRef(c, ri);
+        const n = C(2), x = C(3);
+        const wil = (sgn) => `IF(${n}=0,"",((${x}/${n})+${z2}/(2*${n})${sgn}${z}*SQRT((${x}/${n})*(1-${x}/${n})/${n}+${z2}/(4*${n}^2)))/(1+${z2}/${n})*100)`;
+        rows.push([keyName(S, key), G.name, { f: `COUNT(${r})`, v: G.N }, { f: `COUNTIF(${r},">0")`, v: G.x }, { f: `${n}-${x}`, v: G.N - G.x },
+          { f: `IF(${n}=0,"",${x}/${n}*100)`, v: G.N ? G.w.p * 100 : '', s: XS.dec }, { f: wil('-'), v: G.N ? G.w.lo * 100 : '', s: XS.dec }, { f: wil('+'), v: G.N ? G.w.hi * 100 : '', s: XS.dec }]);
+      });
+      if (P.tested) tests.push({ key, P });
+    }
+    if (tests.length) {
+      rows.push([]);
+      rows.push([t('category'), t('c4_comparison'), 'OR', t('c29_fisherP'), t('c4_padjCol', { m: t('c4_padj_' + cfg.padj) }), t('sigLbl')].map(v => ({ v, s: XS.header })));
+      for (const { key, P } of tests) {
+        if (P.omni) { const ri = rows.length; rows.push([keyName(S, key), t(P.omni.method === 'mc' ? 'c29_ffhMc' : 'c29_ffh'), '', num(P.omni.p), '', { f: starsF(cellRef(3, ri)), v: pStars(P.omni.p) }]); }
+        P.pairs.forEach(c => { const ri = rows.length; rows.push([keyName(S, key), `${P.groups[c.i].name} vs ${P.groups[c.j].name}`, Number.isFinite(c.or) ? c.or : '∞', num(c.p), num(c.padj), { f: starsF(cellRef(4, ri)), v: pStars(c.padj) }]); });
+      }
+    }
+    rows.push([]);
+    rows.push([{ v: t('c29_xlNote'), s: XS.note }]);
+    out.push({ name: cleanSheetName(t('c29_xlsxPrev')), rows, freeze: { rows: 1, cols: 2 } });
+  }
+
   // 方法学描述
-  if (cfg.methods && (base.compare || cfg.countm)) {
+  if (cfg.methods && (base.compare || cfg.countm || cfg.prev)) {
     const lang = /^zh/.test(LANG) ? 'zh' : 'en';
     const [para, refs] = methodsText(lang).split('\n\n');
     const rows = [[{ v: t('c4_xlsxMethods'), s: XS.header }], [para], []].concat(refs.split('\n').map(l => [l]));
