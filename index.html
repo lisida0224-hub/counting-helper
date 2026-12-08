@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Counting Helper v2.0.2
+  Counting Helper v2.0.2.1
   Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
   Free for non-commercial research and teaching; may be shared unmodified.
   Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -2747,7 +2747,7 @@ body.mobile #taskCard, body.mobile #saveNudge { bottom: calc(var(--mob-dock-b, 7
 
 <script>
 /*!
- * Counting Helper v2.0.2
+ * Counting Helper v2.0.2.1
  * Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
  * Free for non-commercial research and teaching; may be shared unmodified.
  * Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -19952,6 +19952,45 @@ I18N.ko = {
   for (const [lang, m] of Object.entries(add)) Object.assign(I18N[lang] || (I18N[lang] = {}), m);
 })();
 
+// ===== i18n-v2021.js =====
+// ---------------------------------------------------------------------------
+// i18n-v2021.js — v2.0.2.1：阈值计数的预处理只在点「自动数」时用到图片上；打开项目时去掉以前自动加上、没计数过的预处理
+// （由脚本生成；繁體中文由简体经 OpenCC s2twp 转换）
+// ---------------------------------------------------------------------------
+(function () {
+  const add = {
+ "zh": {
+  "p2021_procLater": "这里的预处理只用于计数，图片仍显示原图；点「自动数这张图」后才用到图片上（可撤回）",
+  "p2021_restored": "已恢复 {n} 张图片的原图显示：之前打开阈值计数时自动加上、还没有计数过的预处理已去掉（标记和数据不变）"
+ },
+ "zh-Hant": {
+  "p2021_procLater": "這裡的預處理只用於計數，圖片仍顯示原圖；點「自動數這張圖」後才用到圖片上（可撤回）",
+  "p2021_restored": "已恢復 {n} 張圖片的原圖顯示：之前開啟閾值計數時自動加上、還沒有計數過的預處理已去掉（標記和資料不變）"
+ },
+ "en": {
+  "p2021_procLater": "This pre-processing is used for counting only; the image stays unprocessed until you use “Count this image” (undoable)",
+  "p2021_restored": "Original view restored for {n} image(s): pre-processing that threshold counting had added automatically, without counting, was removed (marks and data unchanged)"
+ },
+ "es": {
+  "p2021_procLater": "Este preprocesado solo se usa para contar; la imagen no cambia hasta que use «Contar esta imagen» (se puede deshacer)",
+  "p2021_restored": "Vista original restaurada en {n} imagen(es): se quitó el preprocesado que el conteo por umbral había añadido automáticamente sin contar (marcas y datos sin cambios)"
+ },
+ "pt": {
+  "p2021_procLater": "Este pré-processamento só é usado para contar; a imagem não muda até usar «Contar esta imagem» (pode desfazer)",
+  "p2021_restored": "Vista original restaurada em {n} imagem(ns): foi removido o pré-processamento que a contagem por limiar tinha adicionado automaticamente sem contar (marcas e dados inalterados)"
+ },
+ "ja": {
+  "p2021_procLater": "この前処理はカウントにだけ使われ、画像は元のまま表示されます。「この画像を自動で数える」を押したときに画像に適用されます（元に戻せます）",
+  "p2021_restored": "{n} 枚の画像を元の表示に戻しました：しきい値カウントを開いたときに自動で付き、まだカウントしていなかった前処理を外しました（マークとデータは変わりません）"
+ },
+ "ko": {
+  "p2021_procLater": "이 전처리는 계수에만 쓰이고 이미지는 원본 그대로 보입니다. ‘이 이미지 자동 계수’를 누를 때 이미지에 적용됩니다(되돌리기 가능)",
+  "p2021_restored": "이미지 {n}장을 원본 표시로 되돌렸습니다: 임계값 계수를 열 때 자동으로 붙었고 아직 계수하지 않은 전처리를 없앴습니다(표시와 데이터는 그대로)"
+ }
+};
+  for (const [lang, m] of Object.entries(add)) Object.assign(I18N[lang] || (I18N[lang] = {}), m);
+})();
+
 // ===== util.js =====
 // ---------------------------------------------------------------------------
 // util.js — 通用工具函数
@@ -20320,7 +20359,7 @@ const WHATSNEW_STEPS = [
   { key: 'more20' }
 ];
 // v2.0.2（用户：手机版只换了风格，没有用上 2.0 的精简设计）：手机界面重新精简后，手机上另有一套导览（版本 2.0.2）；
-// 电脑仍是 2.0 那套。看过的版本记在 seenVersion，按版本号比较（看过 2.0.2 的不再看 2.0，看过 2.0 的手机用户再看一次 2.0.2）
+// 电脑仍是 2.0 那套。看过的版本记在 seenVersion，按版本号比较（v2.0.2.1 起只有 < 2.0 的才自动显示，见 WHATSNEW_AUTO）
 const WHATSNEW_VER_M = '2.0.2';
 const WHATSNEW_STEPS_M = [
   { key: 'm202', hero: true },
@@ -20336,6 +20375,10 @@ const WHATSNEW_STEPS_M = [
   { key: 'data20', target: ['#mobMenuBtn'] }
 ];
 const wnVer = () => (isMobile() ? WHATSNEW_VER_M : WHATSNEW_VER);
+// v2.0.2.1（用户：转到 2.0 新界面的用户保留 2.0 的更新指引，之后的更新就不用）：
+// 新功能导览只自动给从旧界面（看过的版本 < 2.0，或从没记过）升级来的用户显示一次——电脑是 2.0 那套，手机是 2.0.2 那套；
+// 已经用上 2.0 界面的（看过 2.0 / 2.0.x）以后更新都不再自动显示（低调更新）。「?」里仍可重看。
+const WHATSNEW_AUTO = '2.0';
 // 版本号逐段比较：'2.0' < '2.0.2' < '2.1'
 function verLess(a, b) {
   const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number);
@@ -20496,7 +20539,7 @@ function initTour() {
   // 新用户：普通教程（看完即算看过本版新功能）；老用户（看过 / 关掉过教程）升级后：新功能导览
   const seen = prefs.get('seenVersion', null), old = prefs.get('tourNever', false);
   if (!old) { prefs.set('seenVersion', wnVer()); setTimeout(() => { if (!tour.el && !document.querySelector('dialog[open]')) startTour(); }, 500); }
-  else if ((seen == null || verLess(seen, wnVer())) && !prefs.get('wnNever', false)) setTimeout(() => { if (!tour.el && !document.querySelector('dialog[open]')) startWhatsNew(); }, 700);
+  else if ((seen == null || verLess(seen, WHATSNEW_AUTO)) && !prefs.get('wnNever', false)) setTimeout(() => { if (!tour.el && !document.querySelector('dialog[open]')) startWhatsNew(); }, 700);
 }
 
 // ===== importer.js =====
@@ -22687,7 +22730,7 @@ function initStackBar() {
 // 命令是纯数据（可序列化为 JSON），随项目文件一起保存，重新打开项目后仍可撤回。
 // 坐标单位：图片原始像素。尺寸单位："u" = max(图宽, 图高)/1000 像素。
 // ---------------------------------------------------------------------------
-const APP_VERSION = '2.0.2';
+const APP_VERSION = '2.0.2.1';
 const FORMAT_ID = 'counting-tool-project';          // v1.0：单张图片的 .mark.json
 const WS_FORMAT_ID = 'counting-tool-workspace';     // v1.1 起：多图项目 .mark.zip
 const WS_FORMAT_VERSION = 5;   // v1.3：图形对象 shape、标记单独大小 mw/mh、图层顺序、锁定
@@ -28068,6 +28111,8 @@ function PROC_LIB() {
 //   颗粒计数：通道 → 预处理（与 doc.proc 相同）→ 阈值 → 填补孔洞 / 开运算 → 分水岭（可选）→ 按面积、圆度、碰边筛选
 //         → 每个颗粒一个标记（src: 'auto'），可人工增删。参数与结果记录在 doc.autoCount（可撤回）。
 //   两个入口：“调整与辅助”面板的「自动计数」页，以及 AI 面板中的「阈值计数」；界面与参数共用。
+//   v2.0.2.1（用户要求）：阈值计数的预处理放在计数参数里（P.proc），只用于分析，不再在打开面板 / 换图 / 选场景时
+//         自动写到图片上；点「自动数这张图」或「选图片一起数」时才写进 doc.proc（显示 = 计数所用的图），与标记同一步撤回。
 //   计算在 Web Worker 中进行（PROC_LIB 的源码），浏览器不支持时在主线程运行。
 // ---------------------------------------------------------------------------
 const AC_MAX_PIXELS = 16e6;   // 分析分辨率上限（更大的图按比例缩小分析，坐标映射回原图）
@@ -28078,6 +28123,14 @@ const PROC0 = { smooth: 'none', smoothR: 1, bg: { on: false, radius: 50, light: 
 const procOf = (doc) => { const p = (doc && doc.proc) || {}; return { smooth: p.smooth || 'none', smoothR: p.smoothR || 1, bg: Object.assign({}, PROC0.bg, p.bg || {}), sharpen: Object.assign({}, PROC0.sharpen, p.sharpen || {}) }; };
 const procActive = (doc) => { const p = doc && doc.proc; return !!p && ((p.smooth && p.smooth !== 'none' && p.smoothR > 0) || (p.bg && p.bg.on) || (p.sharpen && p.sharpen.on)); };
 const procSig = (p) => JSON.stringify(p);
+const procNorm = (p) => procOf({ proc: p || null });
+// 旧版本打开阈值计数时自动套上、之后没有计数过的场景预处理（不看亮 / 暗背景）：打开项目时去掉（v2.0.2.1）
+const procPresetSig = (p) => { const q = procNorm(p); return JSON.stringify([q.smooth, q.smooth === 'none' ? 0 : q.smoothR, q.bg.on, q.bg.on ? q.bg.radius : 0, q.bg.on ? q.bg.method : '', !!q.sharpen.on]); };
+function procAutoApplied(doc) {
+  if (!doc || !doc.proc || doc.autoCount || !procActive(doc)) return false;
+  const s = procPresetSig(doc.proc);
+  return Object.values(AC_PRESETS).some(P => procActive({ proc: P.proc }) && procPresetSig(P.proc) === s);
+}
 
 // 场景预设（起始值，需按自己的图片调整）
 const AC_PRESETS = {
@@ -28271,12 +28324,17 @@ let procCompare = false;   // 按住“对比原图”
 const ac = { params: null, res: null, resKey: '', busy: false, token: 0, timer: null, preview: true };
 function acDefaults(preset) {
   const P = AC_PRESETS[preset] || AC_PRESETS.colony;
-  return { preset, channel: P.channel, q: Object.assign({ tol: 0.5, manual: 128 }, clone(P.q)), procPreset: clone(P.proc), useMask: true, cat: null, replace: true };
+  return { preset, channel: P.channel, q: Object.assign({ tol: 0.5, manual: 128 }, clone(P.q)), proc: procNorm(P.proc), useMask: true, cat: null, replace: true };
 }
 function acParams() {
   if (!ac.params) {
-    const saved = (state.doc && state.doc.autoCount && state.doc.autoCount.params) || prefs.get('acParams', null);
+    const fromDoc = state.doc && state.doc.autoCount && state.doc.autoCount.params;
+    const saved = fromDoc || prefs.get('acParams', null);
     ac.params = saved ? Object.assign(acDefaults(saved.preset || 'colony'), clone(saved)) : acDefaults('colony');
+    delete ac.params.procPreset;
+    // v2.0.2.1 之前的记录没有 proc：当时计数用的就是这张图上的处理
+    if (fromDoc && !fromDoc.proc && state.doc.proc) ac.params.proc = procOf(state.doc);
+    ac.params.proc = procNorm(ac.params.proc);
   }
   if (!ac.params.cat || !findCat(ac.params.cat)) ac.params.cat = state.currentCat;
   return ac.params;
@@ -28325,10 +28383,8 @@ async function runAutoCount(opts) {
   const s = analysisScale(img);
   const W = Math.max(1, Math.round(img.width * s)), H = Math.max(1, Math.round(img.height * s));
   const pol = resolvePolarity(P.q.polarity);
-  const proc = procOf(doc);
+  const proc = procNorm(P.proc);     // v2.0.2.1：计数参数里的预处理（图片上的处理只在点「自动数」时写入）
   proc.bg.light = pol === 'dark';     // 暗目标 = 亮背景
-  // 显示用的处理参数随之一致（由目标亮暗推出，不单独记撤回）
-  if (doc.proc && doc.proc.bg && doc.proc.bg.on && !!doc.proc.bg.light !== proc.bg.light) { doc.proc.bg.light = proc.bg.light; invalidateAdjust(); view.baseKey = ''; requestRender(); }
   const fa = acAreaFactor(doc), s2 = s * s;
   const q = Object.assign({}, P.q, { polarity: pol, minA: P.q.minA > 0 ? P.q.minA / fa * s2 : 0, maxA: P.q.maxA > 0 ? P.q.maxA / fa * s2 : 0 });
   const mask = P.useMask ? acMask(doc, W, H, s) : null;
@@ -28347,10 +28403,12 @@ function scheduleAutoCount() {
   if (ac.batch) return;
   ac.timer = setTimeout(() => { if (acVisible()) runAutoCount().then(() => updateAcResult()); }, 180);
 }
-// 处理参数也写回 doc.proc（显示 = 分析所用的图）
+// 阈值计数的预处理控件：只改计数参数（v2.0.2.1），点「自动数」时才写到图片上
 function acSetProc(patch) {
-  const p = Object.assign(procOf(state.doc), patch);
-  setProc(p);
+  const P = acParams();
+  P.proc = procNorm(Object.assign(procNorm(P.proc), patch));
+  prefs.set('acParams', P);
+  updateAutoCountUI();
   scheduleAutoCount();
 }
 
@@ -28393,6 +28451,9 @@ function acMarkerCmds(r, P) {
     items.push({ obj, index: index++ });
   }
   if (items.length) cmds.push({ k: 'add', items });
+  // v2.0.2.1：这时才把计数用的预处理写到图片上（显示 = 计数所用的图），与标记同一步撤回
+  const procAfter = procActive({ proc: r.proc }) ? clone(r.proc) : null;
+  if (JSON.stringify(doc.proc || null) !== JSON.stringify(procAfter)) cmds.push({ k: 'docset', key: 'proc', before: doc.proc ? clone(doc.proc) : null, after: procAfter });
   const rec = { params: clone(P), polarity: r.pol, threshold: +(+r.t).toFixed(3), method: P.q.method, n: items.length, rejected: r.why, at: new Date().toISOString(), version: APP_VERSION, scale: r.s, masked: r.masked };
   cmds.push({ k: 'docset', key: 'autoCount', before: doc.autoCount ? clone(doc.autoCount) : null, after: rec });
   return { cmds, n: items.length };
@@ -28410,9 +28471,8 @@ async function applyAutoCount() {
   updateAcResult();
 }
 // 对当前文件夹的全部图片运行（每张图各记一步撤回；处理参数一并同步）
-// 用给定参数 / 图像处理数当前图（批量计数用，v1.4.16）；返回加的个数
-async function acCountActive(P, proc) {
-  if (JSON.stringify(state.doc.proc || null) !== JSON.stringify(proc)) setDocProp('proc', proc);
+// 用给定参数数当前图（批量计数用，v1.4.16）；返回加的个数。预处理随标记一起写入（v2.0.2.1）
+async function acCountActive(P) {
   ac.params = clone(P);
   const r = await runAutoCount();
   if (!r) return 0;
@@ -28476,7 +28536,7 @@ function acHtml() {
     <div class="ai-row"><span class="ai-label" data-i18n="c9_toCat">${escapeHtml(t('c9_toCat'))}</span><select data-ac="cat"></select></div>
     <label class="check small"><input type="checkbox" data-ac="replace"> <span data-i18n="c9_replace">${escapeHtml(t('c9_replace'))}</span></label>
     <div class="ai-actions">
-      <button type="button" class="primary" data-ac-act="apply" data-i18n="c9_apply">${escapeHtml(t('c9_apply'))}</button>
+      <button type="button" class="primary" data-ac-act="apply" data-i18n="c17_countThis">${escapeHtml(t('c17_countThis'))}</button>
       <button type="button" data-ac-act="folder" data-i18n="c26_batch">${escapeHtml(t('c26_batch'))}</button>
     </div>
     <div class="btn-row"><button type="button" class="small" data-ac-act="csv" data-i18n="c9_csv">${escapeHtml(t('c9_csv'))}</button></div>
@@ -28496,11 +28556,11 @@ function procControlsHtml(prefix) {
     <label class="check small"><input type="checkbox" data-pr="sharpen"> <span data-i18n="c9_sharpen">${escapeHtml(t('c9_sharpen'))}</span></label>
     <div class="muted small" data-pr-note="status"></div>`;
 }
-function bindProcControls(root, onChange) {
+function bindProcControls(root, onChange, get) {
   root.addEventListener('change', (e) => {
     const el = e.target.closest('[data-pr]');
     if (!el || !state.doc) return;
-    const p = procOf(state.doc);
+    const p = get ? get() : procOf(state.doc);
     const k = el.dataset.pr;
     if (k === 'smooth') p.smooth = el.value;
     else if (k === 'smoothR') p.smoothR = clamp(+el.value || 1, 0.5, 20);
@@ -28513,9 +28573,9 @@ function bindProcControls(root, onChange) {
     onChange(p);
   });
 }
-function updateProcControls(root) {
+function updateProcControls(root, pIn) {
   if (!root || !state.doc) return;
-  const p = procOf(state.doc);
+  const p = pIn || procOf(state.doc);
   const set = (k, v, chk) => { const el = $(`[data-pr="${k}"]`, root); if (!el || document.activeElement === el) return; if (chk) el.checked = v; else el.value = v; };
   set('smooth', p.smooth); set('smoothR', p.smoothR); set('bgOn', p.bg.on, true); set('bgR', p.bg.radius); set('bgMethod', p.bg.method || 'ball'); set('bgLight', !!p.bg.light, true); set('sharpen', !!p.sharpen.on, true);
   $$('[data-pr-row="bg"]', root).forEach(r => { r.hidden = !p.bg.on; });
@@ -28524,7 +28584,12 @@ function updateProcControls(root) {
 }
 function updateProcStatus() {
   const txt = procView.busy ? t('c9_procBusy') : procActive(state.doc) ? t('c9_procOn') : '';
-  $$('[data-pr-note="status"]').forEach(el => { el.textContent = txt; });
+  $$('#procHost [data-pr-note="status"]').forEach(el => { el.textContent = txt; });
+  // 阈值计数里的预处理：没点「自动数」之前只用于计数，图片显示原图（v2.0.2.1）
+  const P = state.doc && ac.params;
+  const same = P && procActive(state.doc) && procPresetSig(state.doc.proc) === procPresetSig(P.proc);
+  const txt2 = !P || !procActive({ proc: P.proc }) ? '' : procView.busy && same ? t('c9_procBusy') : same ? t('c9_procOn') : t('p2021_procLater');
+  acHosts().forEach(h => $$('[data-pr-note="status"]', h).forEach(el => { el.textContent = txt2; }));
 }
 function updateAcStatus() {
   $$('[data-ac-act="apply"]').forEach(b => { b.disabled = ac.busy || !state.doc; });
@@ -28532,7 +28597,7 @@ function updateAcStatus() {
 }
 function acHostInit(host) {
   host.innerHTML = acHtml();
-  bindProcControls(host, (p) => { setProc(p); scheduleAutoCount(); });
+  bindProcControls(host, acSetProc, () => procNorm(acParams().proc));
   host.addEventListener('change', (e) => {
     const el = e.target.closest('[data-ac]');
     if (!el || !state.doc) return;
@@ -28540,7 +28605,7 @@ function acHostInit(host) {
     if (k === 'preset') {
       const d = acDefaults(el.value);
       Object.assign(P, { preset: el.value, channel: d.channel, q: d.q });
-      setProc(Object.assign(procOf(state.doc), clone(d.procPreset), { sharpen: procOf(state.doc).sharpen }));
+      P.proc = Object.assign(d.proc, { sharpen: procNorm(P.proc).sharpen });   // v2.0.2.1：只改计数参数，不动图片
     } else if (k === 'channel') P.channel = el.value;
     else if (k === 'polarity' || k === 'method') P.q[k] = el.value;
     else if (k === 'manual') P.q.manual = +el.value;
@@ -28570,19 +28635,8 @@ function acHostInit(host) {
   });
   $$('input[type=number]', host).forEach(el => el.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) e.stopPropagation(); }));
 }
-// 第一次在某张图上打开自动计数时，套用场景预设的预处理（不另记撤回；之后生成标记时一并记录）
-const acPresetDone = new Set();
-function acEnsurePresetProc() {
-  if (!state.doc || state.doc.proc || state.doc.autoCount || acPresetDone.has(state.activeId) || !acVisible()) return;
-  acPresetDone.add(state.activeId);
-  const P = acParams();
-  if (P.procPreset && procActive({ proc: P.procPreset })) {
-    state.doc.proc = Object.assign(procOf(state.doc), clone(P.procPreset));
-    invalidateAdjust(); histCache.version = -1; view.baseKey = ''; requestRender();
-  }
-}
+// v2.0.2.1（用户要求）：去掉「第一次打开自动计数时自动套用场景预设的预处理」——打开面板 / 换图不再改图片
 function updateAutoCountUI() {
-  acEnsurePresetProc();
   for (const host of acHosts()) {
     if (!host.firstChild) acHostInit(host);
     if (!state.doc) continue;
@@ -28601,7 +28655,7 @@ function updateAutoCountUI() {
     $('[data-ac-note="areaUnit"]', host).textContent = sc ? '(' + sc.unit + '²)' : '(px²)';
     const maskEl = $('[data-ac="useMask"]', host);
     maskEl.closest('label').hidden = !(roisOf(state.doc).length || plateOn(state.doc));
-    updateProcControls(host);
+    updateProcControls(host, procNorm(P.proc));
   }
   updateAcResult();
 }
@@ -28662,7 +28716,7 @@ function procTabHtml() {
 function initProcTab() {
   const root = $('#procHost');
   if (!root) return;
-  bindProcControls(root, (p) => { setProc(p); if (acVisible()) scheduleAutoCount(); });
+  bindProcControls(root, (p) => setProc(p));   // 只改显示；阈值计数用自己的参数（v2.0.2.1）
   const cmp = $('#prCompare');
   const setBypass = (on) => { procCompare = on; cmp.classList.toggle('active', on); invalidateAdjust(); histCache.version = -1; view.baseKey = ''; requestRender(); };
   cmp.addEventListener('pointerdown', () => setBypass(true));
@@ -30485,12 +30539,15 @@ function normalizeEntryData(doc, history) {
     : { undo: [], redo: [], nextId: 1 };
   const maxCmd = Math.max(0, ...h.undo.map(c => c.id || 0), ...h.redo.map(c => c.id || 0));
   h.nextId = Math.max(h.nextId, maxCmd + 1);
+  // v2.0.2.1：旧版本打开阈值计数时自动套上、之后没有计数过的预处理（图片发白）→ 恢复原图显示（只影响显示）
+  if (typeof procAutoApplied === 'function' && procAutoApplied(doc)) { delete doc.proc; normalizeEntryData.restored = (normalizeEntryData.restored || 0) + 1; }
   return h;
 }
 
 // 由 project.json 数据与图片 Blob 重建工作区；getAssetBlob(assetMeta) 返回插入图片的数据
-function buildWorkspace(meta, getBlob, getAssetBlob, getPlanes) {
+function buildWorkspace(meta, getBlob, getAssetBlob, getPlanes, quiet) {
   if (!meta || meta.format !== WS_FORMAT_ID) throw new Error(t('notProject'));
+  normalizeEntryData.restored = 0;
   if (meta.formatVersion > WS_FORMAT_VERSION) toast(t('newerVersion', { v: meta.formatVersion }), 6000);
   const ws = {
     categories: meta.categories || [], nextCatId: meta.nextCatId || 1,
@@ -30538,6 +30595,8 @@ function buildWorkspace(meta, getBlob, getAssetBlob, getPlanes) {
   ws.folders.forEach(f => { f.imageIds = (f.imageIds || []).filter(id => ws.images[id]); });
   const maxImg = Math.max(0, ...Object.keys(ws.images).map(id => parseInt(id.slice(1), 10) || 0));
   ws.nextImageId = Math.max(ws.nextImageId, maxImg + 1);
+  const nRestored = normalizeEntryData.restored;
+  if (nRestored && !quiet) setTimeout(() => toast(t('p2021_restored', { n: nRestored }), 7000), 900);
   return ws;
 }
 
@@ -33220,7 +33279,7 @@ function methodsText(lang) {
   // v1.4.9.9：阈值 / 颗粒自动计数（取第一张使用过的图片的参数；各图的参数记录在项目文件中）
   const acE = orderedEntries().find(e => e.doc.autoCount);
   if (acE) {
-    const R = acE.doc.autoCount, Q = R.params.q, Pp = (acE.doc.proc || {});
+    const R = acE.doc.autoCount, Q = R.params.q, Pp = R.params.proc || acE.doc.proc || {};   // v2.0.2.1：计数所用的预处理记在参数里
     const steps = [];
     if (Pp.smooth === 'gauss') steps.push(L('c9_mGauss', { r: Pp.smoothR }));
     if (Pp.smooth === 'median') steps.push(L('c9_mMedian', { r: Pp.smoothR }));
@@ -33254,7 +33313,7 @@ function methodsRefs(cfg, A) {
   if (cfg.testType) R.push('Royston P (1995). Remark AS R94: a remark on algorithm AS 181: the W-test for normality. Appl Stat 44:547–551.');
   const acE = orderedEntries().find(e => e.doc.autoCount);
   if (acE) {
-    const Q = acE.doc.autoCount.params.q, Pp = acE.doc.proc || {};
+    const Q = acE.doc.autoCount.params.q, Pp = acE.doc.autoCount.params.proc || acE.doc.proc || {};
     if (Pp.bg && Pp.bg.on) R.push('Sternberg SR (1983). Biomedical image processing. Computer 16(1):22–34.');
     if (Q.method === 'otsu') R.push('Otsu N (1979). A threshold selection method from gray-level histograms. IEEE Trans Syst Man Cybern 9:62–66.');
     if (Q.method === 'triangle') R.push('Zack GW, Rogers WE, Latt SA (1977). Automatic measurement of sister chromatid exchange frequency. J Histochem Cytochem 25:741–753.');
@@ -39831,7 +39890,7 @@ async function importLearnPacks(files) {
 // 项目文件：不打开项目，直接把其中可用于学习的图（✓ 或只有人工标记）逐张缩小后加入学习集
 async function learnFromProjectFiles(zf) {
   const meta = JSON.parse(new TextDecoder().decode(zf.get('project.json')));
-  const ws = buildWorkspace(meta, se => { const b = zf.get(se.file); return b ? new Blob([b], { type: se.doc.image.mime }) : null; }, () => null, () => []);
+  const ws = buildWorkspace(meta, se => { const b = zf.get(se.file); return b ? new Blob([b], { type: se.doc.image.mime }) : null; }, () => null, () => [], true);
   const cats = new Set();
   let n = 0;
   for (const e of trainableEntries(ws, false).use) {
@@ -42753,7 +42812,7 @@ async function runBatchCount() {
     const pick = Object.assign({}, prefs.get('lcPick', {}) || {}); pick[cat.name] = m.id; prefs.set('lcPick', pick);
     only = { cat: cat.name, m };
   }
-  const P = mode.kind === 'thr' ? clone(acParams()) : null, proc = mode.kind === 'thr' && state.doc.proc ? clone(state.doc.proc) : null;
+  const P = mode.kind === 'thr' ? clone(acParams()) : null;   // v2.0.2.1：预处理在参数里，数的时候才写到每张图上
   bc.busy = true; pk.cancel = false;
   if (mode.kind === 'thr') { ac.batch = true; clearTimeout(ac.timer); }
   let total = 0, done = 0;
@@ -42787,7 +42846,7 @@ async function runBatchCount() {
       if (fut[i]) { try { res = await fut[i]; } catch (err) { if (pk.cancel) break; console.warn('batch → single', err); res = null; } fut[i] = true; }
       if (pk.cancel) break;
       await activateImage(ids[i]);
-      if (mode.kind === 'thr') total += await acCountActive(P, proc);
+      if (mode.kind === 'thr') total += await acCountActive(P);
       else if (res) total += countApply(res, true);
       else total += await countCurrent(true, only);
       done++;
