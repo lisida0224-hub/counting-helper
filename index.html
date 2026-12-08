@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Counting Helper v1.4.23
+  Counting Helper v2.0
   Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
   Free for non-commercial research and teaching; may be shared unmodified.
   Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -957,7 +957,6 @@ body.mobile .preview-dialog[open] { display: flex; flex-direction: column; heigh
 .ac .ac-result { margin: 8px 0 6px; padding: 6px 8px; background: var(--panel-2); border-radius: 6px; font-size: 12px; line-height: 1.5; }
 .ac .ac-result:empty { display: none; }
 .ac-hidden { display: none !important; }
-.ai-mode { margin-bottom: 8px; }
 
 /* ---- v1.4.10 目镜计数、快捷键、批量命名、实时小结 ---- */
 #dropHint .tally-new { pointer-events: auto; font-size: 14px; padding: 8px 16px; }
@@ -1107,7 +1106,15 @@ body.mobile .quick-table input[type=number] { min-height: 34px; width: 56px; }
 /* v1.4.10.4：操作提示 */
 .op-help-btn { font-weight: 700; min-width: 22px; border-radius: 50%; color: var(--muted); }
 .op-help-btn.active { color: var(--strong); background: var(--accent-soft); border-color: var(--accent); }
-.op-help-btn.dlg { position: absolute; top: 12px; right: 14px; padding: 1px 7px; }
+/* v1.4.24：对话框「?」在标题旁边，右上角是 × 关闭 */
+.op-help-btn.dlg { position: static; flex: none; padding: 1px 7px; min-height: 0; height: 24px; }
+.dlg-head { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding-right: 34px; }
+.dlg-head > h2 { margin: 0; }
+.stats-head > .dlg-head { margin: 0; }
+dialog > h2 { padding-right: 34px; }
+dialog > .dlg-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; min-width: 0; padding: 0; justify-content: center; border-radius: 50%; font-size: 20px; line-height: 1; color: var(--muted); background: transparent; border-color: transparent; z-index: 2; }
+dialog > .dlg-x:hover { color: var(--text); background: var(--hover, rgba(0,0,0,.06)); }
+.dlg-actions .dlg-dup-close, .dlg-actions-empty { display: none !important; }
 dialog { position: fixed; }
 .op-help { margin: 0 0 6px; padding: 6px 10px 6px 8px; background: rgba(61, 139, 253, 0.10); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 12px; line-height: 1.5; color: var(--text); }
 .op-help ul { margin: 0; padding-left: 16px; }
@@ -1173,9 +1180,11 @@ body.immersive .mob-full { background: var(--accent); color: var(--on-accent); }
 .del-img-dialog .di-renum { display: flex; align-items: center; gap: 6px; margin: 8px 0 4px; }
 body.mobile .org-row button, body.mobile .org-row select { min-height: 36px; min-width: 40px; }
 /* 项目菜单与本机项目库 */
-.proj-menu { width: 330px; max-width: calc(100vw - 16px); }
-.proj-menu button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; }
-.proj-menu button small { font-size: 11px; white-space: normal; line-height: 1.3; }
+.proj-menu { width: auto; min-width: 210px; max-width: calc(100vw - 16px); }
+.proj-menu button.mi { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; text-align: left; white-space: nowrap; padding: 6px 12px 6px 10px; }
+.proj-menu button.mi svg { flex: none; width: 17px; height: 17px; color: var(--muted, #777); }
+.proj-menu button.mi:hover:not(:disabled) svg { color: var(--text, #222); }
+.proj-menu .mi-l { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .proj-menu hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
 /* 手机工具栏：文件类按钮合并到「项目 ▾」；保存、项目、目镜计数、快速录入显示文字 */
 body.mobile #toolbar [data-cmd="open"], body.mobile #btnSaveAs, body.mobile #btnExportPng, body.mobile #btnExportCsv { display: none; }
@@ -1205,6 +1214,7 @@ body:not(.mobile) #btnExportPng span, body:not(.mobile) #btnExportCsv span { dis
 .lc-set label { flex: 1; min-width: 0; }
 .lc-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
 .lc-row select { max-width: 100%; }
+.lc-row button { max-width: 100%; white-space: normal; text-align: center; }   /* v1.4.24：长译文（如西班牙语）换行，不超出面板 */
 #lcModel { width: 100%; }
 .lc-prog { display: flex; flex-direction: column; gap: 3px; font-size: 12px; margin-top: 6px; }
 .lc-bar { height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
@@ -1352,6 +1362,11 @@ body.mobile .hv-head .hv-logo { font-size: 13px; }
 .miss-chip { color: #e3b341; border: 1px solid #7a5a1c; border-radius: 4px; padding: 1px 6px; font-size: 12px; background: transparent; }
 
 
+/* v1.4.24：导出语言 */
+.exp-lang-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 0 10px; }
+.exp-lang { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn-row .exp-lang { margin-left: auto; font-size: 12px; }
+
 /* ===========================================================================
    theme.css — v1.4.22 外观：深色「金属深灰」（默认）与浅色「银铝」
    build.js 把它接在 style.css 后面，并把字体占位符换成 src/fonts/chdot.woff2 的 base64。
@@ -1362,8 +1377,9 @@ body.mobile .hv-head .hv-logo { font-size: 13px; }
 
 /* ---- 颜色（两套） ---- */
 body.th-dark {
+  --brand: #D9D9DD;
   --bg: #151517; --panel: #232326; --panel-2: #2C2C30; --border: #3A3A3F; --border-h: #5A5A60; --hover: #333337;
-  --text: #E6E6E7; --muted: #96969B; --strong: #fff; --input: #121214; --stage: #2A2A2D;
+  --text: #E6E6E7; --muted: #A6A6AB;   /* v1.4.24：#96969B → #A6A6AB，小字在卡片最亮处也 ≥ 4.5:1（WCAG 2.x 1.4.3） */ --strong: #fff; --input: #121214; --stage: #2A2A2D;
   --accent: #D9D9DC; --accent-soft: rgba(255,255,255,.09); --on-accent: #111;
   --hair: rgba(255,255,255,.085); --hair2: rgba(255,255,255,.16);
   --card: linear-gradient(158deg, rgba(60,61,65,.94) 0%, rgba(38,39,42,.94) 36%, rgba(49,50,54,.94) 64%, rgba(34,35,38,.96) 100%);
@@ -1374,6 +1390,7 @@ body.th-dark {
   --red: #E5322D; --yel: #F2C230;
 }
 body.th-light {
+  --brand: #48484D;
   --bg: #E6E6E8; --panel: #F1F1F3; --panel-2: #E4E4E7; --border: #C9C9CE; --border-h: #9C9CA2; --hover: rgba(0,0,0,.06);
   --text: #151517; --muted: #5C5C61; --strong: #000; --input: #FFFFFF; --stage: #D4D4D7;
   --accent: #151517; --accent-soft: rgba(0,0,0,.07); --on-accent: #fff;
@@ -1387,7 +1404,7 @@ body.th-light {
 }
 body.th-light { background-color: var(--bg); }
 body.th-light:not(.mobile) { background-image: radial-gradient(circle, rgba(0,0,0,.17) .9px, transparent 1.25px); background-size: 14px 14px; }
-body.th-dark:not(.mobile) { background-image: radial-gradient(circle, rgba(255,255,255,.06) .9px, transparent 1.2px); background-size: 14px 14px; }
+body.th-dark:not(.mobile) { background-image: radial-gradient(circle, rgba(255,255,255,.15) .9px, transparent 1.25px); background-size: 14px 14px; }   /* v1.4.24：与浅色一样看得见的浅色小点（用户） */
 
 /* ---- 点阵数字（自制 5×7 字体，只含数字 / 大写字母 / 少数符号，其他字回落到系统字体） ---- */
 .dotnum, .cat-count, .img-count, #stTotal b, .chip b, .zoom-label, .brand, #stImage .scale-badge {
@@ -1413,16 +1430,35 @@ body:not(.mobile) { padding: 8px; gap: 8px; }
 body:not(.mobile) #toolbar, body:not(.mobile) #tools, body:not(.mobile) #dockL, body:not(.mobile) #panel, body:not(.mobile) #status {
   background: var(--card); border: 1px solid var(--hair); box-shadow: var(--card-sh); border-radius: 14px;
 }
-body:not(.mobile) main { gap: 8px; grid-template-columns: 72px minmax(0, 1fr) 10px 280px; grid-template-areas: "tools stage tog side"; }
-body:not(.mobile) main.dock-on { grid-template-columns: 72px 276px minmax(0, 1fr) 10px 280px; grid-template-areas: "tools dock stage tog side"; }
+/* v1.4.24：左栏 / 右侧栏宽度可拖动调整（--dock-w / --side-w，theme.js colResizer） */
+body:not(.mobile) main { gap: 8px; grid-template-columns: 72px minmax(0, 1fr) 10px var(--side-w, 280px); grid-template-areas: "tools stage tog side"; }
+body:not(.mobile) main.dock-on { grid-template-columns: 72px var(--dock-w, 276px) minmax(0, 1fr) 10px var(--side-w, 280px); grid-template-areas: "tools dock stage tog side"; }
 body:not(.mobile) main.side-hidden { grid-template-columns: 72px minmax(0, 1fr) 10px 0; }
-body:not(.mobile) main.dock-on.side-hidden { grid-template-columns: 72px 276px minmax(0, 1fr) 10px 0; }
+body:not(.mobile) main.dock-on.side-hidden { grid-template-columns: 72px var(--dock-w, 276px) minmax(0, 1fr) 10px 0; }
 @media (max-width: 1100px) {
-  body:not(.mobile) main { grid-template-columns: 64px minmax(0, 1fr) 10px 232px; }
-  body:not(.mobile) main.dock-on { grid-template-columns: 64px 220px minmax(0, 1fr) 10px 232px; }
+  body:not(.mobile) main { grid-template-columns: 64px minmax(0, 1fr) 10px var(--side-w, 232px); }
+  body:not(.mobile) main.dock-on { grid-template-columns: 64px var(--dock-w, 220px) minmax(0, 1fr) 10px var(--side-w, 232px); }
   body:not(.mobile) main.side-hidden { grid-template-columns: 64px minmax(0, 1fr) 10px 0; }
-  body:not(.mobile) main.dock-on.side-hidden { grid-template-columns: 64px 220px minmax(0, 1fr) 10px 0; }
+  body:not(.mobile) main.dock-on.side-hidden { grid-template-columns: 64px var(--dock-w, 220px) minmax(0, 1fr) 10px 0; }
 }
+body:not(.mobile) #panelToggle { cursor: col-resize; }
+body:not(.mobile) #dockL { position: relative; }
+.col-edge { position: absolute; top: 12px; bottom: 12px; width: 8px; z-index: 5; cursor: col-resize; touch-action: none; }
+.col-edge-r { right: -1px; }
+.col-edge::after { content: ''; position: absolute; top: 50%; left: 3px; width: 2px; height: 36px; margin-top: -18px; border-radius: 2px; background: var(--hair2); opacity: 0; transition: opacity .15s; }
+.col-edge:hover::after, body.col-resizing .col-edge::after { opacity: 1; }
+body.col-resizing, body.col-resizing * { cursor: col-resize !important; user-select: none; }
+/* 停靠的面板：▾ 折叠只留标题栏（以前停靠时折叠不起作用）；标题栏可拖出来变成浮动面板 */
+#dockL > .float-panel.docked.collapsed { flex: 0 0 auto; }
+#dockL > .float-panel.docked.collapsed .fp-body, #panel > .float-panel.docked.collapsed .fp-body { display: none; }
+body:not(.mobile) .float-panel.docked .fp-head { cursor: grab; }
+#dockHint { position: fixed; z-index: 60; pointer-events: none; border: 2px dashed var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); transition: left .12s, top .12s, width .12s, height .12s; }
+/* 浮动条的拖动把手 */
+.hud-grip { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 28px; color: var(--muted); font-size: 13px; line-height: 1; cursor: grab; opacity: .6; touch-action: none; user-select: none; }
+.hud-grip:hover { opacity: 1; }
+body.mobile .hud-grip { display: none; }
+body:not(.mobile) #stage > .hud.dragging { cursor: grabbing; transition: none; }
+body:not(.mobile) #stage > .hud.dragging .hud-grip { cursor: grabbing; }
 body:not(.mobile) #tools { grid-area: tools; }
 body:not(.mobile) #dockL { grid-area: dock; }
 body:not(.mobile) #stage { grid-area: stage; border-radius: 14px; border: 1px solid var(--hair); }
@@ -1458,8 +1494,31 @@ body:not(.mobile) #toolbar .tb-seg button { height: 28px; padding: 0 11px; color
 body:not(.mobile) #toolbar .tb-seg button.active { color: var(--metal-tx); background: var(--metal); border-color: var(--metal-bd); }
 body.mobile .tb-seg { display: contents; }
 body:not(.mobile) .lang-select { height: 34px; border-radius: 999px; padding: 0 10px; border-color: var(--hair2); background: transparent; }
-.brand { display: none; font-size: 12px; letter-spacing: .1em; color: var(--strong); margin-right: 8px; white-space: nowrap; }
-@media (min-width: 1560px) { body:not(.mobile) .brand { display: inline-block; } }
+.brand { display: none; }
+/* v1.4.23.1（用户）：像素字「COUNTING HELPER」在工具栏中间的空白处居中；浅色主题深灰、深色主题浅色。
+   按空白的宽度（容器查询）：够宽一行，较窄分两行，太窄不显示 */
+/* v1.4.24：页面列宽 = 窗口宽（工具栏不能再把页面撑宽）；放不下时由 fitToolbar 逐级收起文字 */
+body { grid-template-columns: minmax(0, 1fr); }
+body:not(.mobile) #toolbar { min-width: 0; overflow: hidden; }
+body:not(.mobile) #toolbar.tb-fit1 .tb-seg button > span { display: none; }
+body:not(.mobile) #toolbar.tb-fit1 .tb-seg button { padding: 0 9px; }
+body:not(.mobile) #toolbar.tb-fit2 .tb-menu > span { display: none; }
+body:not(.mobile) #toolbar.tb-fit2 .tb-menu { padding: 0 9px; }
+body:not(.mobile) #toolbar.tb-fit3 #btnHome > span { display: none; }
+body:not(.mobile) #toolbar.tb-fit3 #btnHome { padding: 0 10px; }
+body:not(.mobile) #toolbar.tb-fit6 #btnAddImages > span { display: none; }
+body:not(.mobile) #toolbar.tb-fit6 #btnAddImages::before { content: '＋'; }
+body:not(.mobile) #toolbar.tb-fit4 { gap: 2px; padding-left: 8px; padding-right: 6px; }
+body:not(.mobile) #toolbar.tb-fit4 .tb-vsep { display: none; }
+body:not(.mobile) #toolbar.tb-fit4 button:not(.icon-only):not(.tb-ico) { padding: 0 8px; }
+/* v1.4.24：再窄（平板竖屏 768 px）：语言只显示地球图标（整个圆钮都能点开选择，仍然一直可见），收起「快捷键提示」开关；「添加图片」的文字最后才去掉 */
+body:not(.mobile) #toolbar.tb-fit5 .lang-select { position: relative; width: 34px; min-width: 34px; padding: 0; justify-content: center; }
+body:not(.mobile) #toolbar.tb-fit5 .lang-select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+body:not(.mobile) #toolbar.tb-fit5 [data-cmd="toggleHints"] { display: none; }
+body:not(.mobile) #toolbar > .tb-brand { container-type: inline-size; display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; align-self: stretch; }
+body:not(.mobile) #toolbar .tb-brand .brand { display: inline-flex; align-items: center; gap: .6em; font-size: 16px; line-height: 1; letter-spacing: .12em; white-space: nowrap; color: var(--brand); pointer-events: none; user-select: none; }
+@container (max-width: 236px) { body:not(.mobile) #toolbar .tb-brand .brand { flex-direction: column; gap: 5px; font-size: 12px; letter-spacing: .1em; } }
+@container (max-width: 84px) { body:not(.mobile) #toolbar .tb-brand .brand { display: none; } }
 
 /* ---- 点状图标（工具栏、工具列、HUD、菜单）：线条画成一串小圆点 ---- */
 #toolbar svg path, #tools svg path, .hud svg path, #imageMenu svg path {
@@ -1509,10 +1568,28 @@ body:not(.mobile) #dockL { display: flex; flex-direction: column; min-height: 0;
 .float-panel.docked .dock-only { display: block; }
 .img-info-mini { position: sticky; bottom: -8px; margin: 8px -8px -8px; padding: 8px 12px 10px; background: var(--panel); border-top: 1px dotted var(--hair2); font-size: 12px; }
 body:not(.mobile) .img-info-mini { background: transparent; backdrop-filter: blur(10px); }
+/* v1.4.24（用户：太乱，保留虚化）：电脑上底部虚化区 = 文件夹操作（选择、批量命名）一行 + 本图信息；
+   与工具栏重复的按钮（.fp-dup）电脑上隐藏 */
+body:not(.mobile) .fp-actions .fp-dup { display: none; }
+body:not(.mobile) .fp-actions { flex-wrap: nowrap; }
+body:not(.mobile) .fp-actions button { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: transparent; border: 1px dotted var(--hair2); color: var(--muted); }
+body:not(.mobile) .fp-actions button:hover { color: var(--text); background: var(--hover); }
+body:not(.mobile) .fp-actions button.active { color: var(--text); border-style: solid; }
+.float-panel.docked .fp-foot { position: sticky; bottom: -8px; z-index: 2; margin: 8px -8px -8px; padding: 8px 12px 10px; border-top: 1px dotted var(--hair2); }
+body:not(.mobile) .float-panel.docked .fp-foot { backdrop-filter: blur(10px); }
+body.mobile .float-panel.docked .fp-foot { background: var(--panel); }
+.float-panel.docked .fp-foot .fp-actions { margin: 0; padding: 0; border-top: none; }
+.float-panel.docked .fp-foot .img-info-mini { position: static; margin: 8px 0 0; padding: 6px 0 0; background: transparent; backdrop-filter: none; }
 .iim-h { font-size: 10px; letter-spacing: .12em; color: var(--muted); margin-bottom: 2px; }
 .iim-row { display: flex; align-items: center; gap: 10px; height: 24px; border-top: 1px dotted var(--hair); }
 .iim-k { color: var(--muted); font-size: 11px; }
 .iim-v { margin-left: auto; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%; }
+.iim-k { white-space: nowrap; }
+/* v1.4.24：组 / 样本可点（打开图片信息）；没填时显示实际用的值（文件夹 / 每张图），淡色 + 小标签 */
+.iim-edit { cursor: pointer; border-radius: 4px; }
+.iim-edit:hover { background: var(--hover); }
+.iim-auto { color: var(--muted); }
+.iim-tag { margin-left: 6px; padding: 0 4px; border: 1px solid var(--hair); border-radius: 3px; font-size: 9.5px; color: var(--muted); letter-spacing: .02em; }
 
 /* 浮动面板（未停靠时）与对话框：同样的卡片材质 */
 .float-panel { background: var(--card); border-color: var(--hair2); border-radius: 14px; box-shadow: var(--card-sh); }
@@ -1533,9 +1610,20 @@ body:not(.mobile) #panel { padding: 0 10px 16px; }
 .readout { padding: 16px 6px 14px; }
 .ro-head { display: flex; align-items: center; gap: 8px; min-height: 18px; }
 .ro-head .sp, .ro-line .sp { flex: 1; }
-.ro-lbl { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-.tag-y { display: inline-flex; align-items: center; height: 17px; max-width: 60%; padding: 0 7px; border-radius: 3px; background: var(--yel); color: #141414;
+.ro-lbl { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tag-y { display: inline-block; line-height: 17px; height: 17px; max-width: 62%; min-width: 0; flex: 0 1 auto; padding: 0 7px; border-radius: 3px; background: var(--yel); color: #141414;
   font: 600 9.5px ui-monospace, "JetBrains Mono", Consolas, monospace; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* v1.4.24.1（用户：「没居中」）：标签按文字收缩、文字居中（左右留白都是 padding），放不下时由 fitRoHead 逐级收起：
+   ro-s1 去掉「COUNT ·」→ ro-s2 字距 / 间距收紧 → 截短类别名 → ro-s4 左边标题省略号；「当前 ·」一直显示（v1.4.24.2）。
+   不再用省略号截断整个标签（截断后右边多出不到一个字宽的空白）；右侧 padding 减去最后一个字后面的字距，左右看起来一样宽 */
+.ro-head > .ro-lbl { flex: 0 0 auto; }
+.ro-head > #roCat { --tg-ls: .08em; flex: 0 0 auto; max-width: none; text-align: center; text-overflow: clip; letter-spacing: var(--tg-ls); padding-right: calc(7px - var(--tg-ls)); }
+.tag-y > span { white-space: pre; }
+.ro-head.ro-s1 .ro-pre { display: none; }
+.ro-head.ro-s2 { column-gap: 4px; }
+.ro-head.ro-s2 > .ro-lbl { letter-spacing: .08em; }
+.ro-head.ro-s2 > #roCat { --tg-ls: .02em; }
+.ro-head.ro-s4 > .ro-lbl { flex: 0 1 auto; min-width: 0; }
 .ro-row { display: flex; align-items: flex-end; gap: 16px; margin-top: 12px; }
 .ro-big { font-size: 38px; line-height: .9; color: var(--strong); font-weight: 400; letter-spacing: .05em; }
 .ro-side { flex: 1; min-width: 0; padding-bottom: 1px; }
@@ -1683,6 +1771,9 @@ body:not(.mobile) .cat-edit .swatch { width: 18px; height: 18px; min-width: 18px
 body:not(.mobile) .cat-edit .shapes { gap: 1px; flex-wrap: nowrap; }
 body:not(.mobile) .cat-edit .shape-btn { width: 25px; height: 25px; min-width: 25px; padding: 0; border-radius: 8px; background: transparent; border-color: transparent; }
 body:not(.mobile) .cat-edit .shape-btn svg.pix { width: 19px; height: 19px; }
+/* v1.4.24：侧栏窄（≤ 1100 px 宽的窗口）时 8 个形状按钮一起缩小，不超出侧栏 */
+body:not(.mobile) .cat-edit .shape-btn { flex: 0 1 25px; min-width: 18px; }
+body:not(.mobile) .cat-edit .shape-btn svg.pix { max-width: 100%; }
 body:not(.mobile) .cat-edit .shape-btn.active { background: var(--metal); border-color: var(--metal-bd); }
 body:not(.mobile) .cat-edit .shape-btn:hover:not(.active) { background: var(--hover); }
 /* 大小：SIZE —— 滑块 —— 10 一行 */
@@ -1694,14 +1785,51 @@ body:not(.mobile) .cat-edit #catSizeVal { order: 2; text-align: right; font-fami
 body:not(.mobile) .cat-edit #delCat { display: block; width: auto; margin: 0 0 0 auto; padding: 1px 4px; min-height: 0; height: auto; background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); font-size: 10.5px; opacity: .75; }
 body:not(.mobile) .cat-edit #delCat:hover { color: var(--red); opacity: 1; background: transparent; }
 body:not(.mobile) .cat-edit #delCat[hidden] { display: none; }
-/* AI 面板（停靠在右侧栏）：标题像其他分区一样是小号等宽字；AI 计数 / 学习计数 是一个小的分段开关 */
+/* ---- v1.4.24 磨砂（用户：颜色不变，把「当前类别 + 颜色 / 形状 / 大小」做成一整块磨砂）。
+   颗粒 = SVG feTurbulence 分形噪声（随机、非周期，不形成条纹；规则条纹约 3 周/度时最易引起视觉不适：Wilkins et al. 1984, Brain 107:989），灰度、透明度约 0.1；fixed 使上下两段的颗粒对齐。
+   浮在图片上的读数条、提示也加同样的颗粒（本来就有 backdrop-filter 模糊）。 ---- */
+body.th-dark {
+  --frost: rgba(255,255,255,.058); --frost-bd: rgba(255,255,255,.13); --frost-hi: inset 0 1px 0 rgba(255,255,255,.085);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+body.th-light {
+  --frost: rgba(255,255,255,.5); --frost-bd: rgba(0,0,0,.09); --frost-hi: inset 0 1px 0 rgba(255,255,255,.95);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.cat-item.active { background: var(--grain) 0 0 / 140px 140px fixed, var(--frost); border-color: var(--frost-bd); box-shadow: var(--frost-hi), 0 2px 8px rgba(0,0,0,.14); }
+body:not(.mobile) #catList > .cat-item.active:has(+ .cat-edit) { border-radius: 12px 12px 0 0; border-bottom-color: transparent; box-shadow: var(--frost-hi); }
+body:not(.mobile) #catList > .cat-item.active + .cat-edit { margin-top: -4px; padding: 8px 8px 6px 20px; background: var(--grain) 0 0 / 140px 140px fixed, var(--frost);
+  border: 1px solid var(--frost-bd); border-top: 0; border-radius: 0 0 12px 12px; box-shadow: 0 10px 14px -8px rgba(0,0,0,.16); }
+body:not(.mobile) .cat-item.active + .cat-edit #delCat { opacity: .9; }
+body:not(.mobile) #stage > .hud, #toast { background-image: var(--grain); background-size: 140px 140px; }
+/* AI 面板（停靠在右侧栏）：标题像其他分区一样是小号等宽字 */
 body:not([data-lang="en"]) #panel > #aiPanel.docked .fp-title::before { content: 'AI COUNT · '; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; letter-spacing: .16em; }
 #panel > #aiPanel.docked .fp-title { font-size: 10px; letter-spacing: .12em; color: var(--muted); font-weight: 400; }
 #panel > #aiPanel.docked .fp-head .icon-btn { color: var(--muted); opacity: .55; }
 #panel > #aiPanel.docked .fp-head:hover .icon-btn { opacity: 1; }
-body:not(.mobile) #aiPanel .tabs.ai-mode { display: inline-flex; border: 1px solid var(--hair2); border-radius: 999px; padding: 2px; gap: 2px; margin: 0 0 10px; }
-body:not(.mobile) #aiPanel .tabs.ai-mode button { border-radius: 999px; padding: 3px 12px; font-size: 11.5px; box-shadow: none; min-height: 0; }
-body:not(.mobile) #aiPanel .tabs.ai-mode button.active { background: var(--metal); color: var(--metal-tx); box-shadow: none; }
+/* v1.4.24：计数对象（学习计数并入 AI 计数，代替原来的分段开关）：两行三列的大按钮，选中的是金属钮 */
+.ai-targets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+.ai-tg { display: flex; align-items: center; justify-content: flex-start; gap: 9px; min-height: 44px; min-width: 0; height: auto; padding: 6px 10px; border-radius: 12px; border: 1px solid var(--hair2); background: var(--panel-2); color: var(--muted); font-size: 12.5px; font-weight: 500; line-height: 1.15; text-align: left; white-space: normal; box-shadow: none; transition: background-color .18s, color .18s, border-color .18s; }
+.ai-tg > .ai-tg-l { min-width: 0; white-space: normal; overflow-wrap: break-word; }   /* v1.4.24：只在一个词本身放不下时才断词 */
+/* v1.4.24：侧栏窄（西班牙语等较长的名称）时图标放在文字上面，文字居中，词不被拆开 */
+.ai-targets { container-type: inline-size; }
+@container (max-width: 250px) {
+  .ai-tg { flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; padding: 6px 4px; }
+}
+/* v1.4.24：分区标题（CATEGORIES · 类别、AI COUNT · …）始终一行，放不下时省略号，悬停看全称 */
+#panel .panel-head h2 { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#panel .panel-head #addCat { flex: none; white-space: nowrap; }
+.float-panel.docked .fp-title { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ai-tg svg.pix { width: 18px; height: 18px; flex: none; }
+.ai-tg:hover:not(.active) { color: var(--text); background: var(--hover); }
+.ai-tg.active { background: var(--metal); color: var(--metal-tx); border-color: var(--metal-bd); }
+body.mobile .ai-tg { min-height: 48px; font-size: 13px; }
+#lcHost:not(.lc-is-learn) .lc-learnonly { display: none; }
+.lc-status.lc-card .lc-to { color: var(--muted); font-size: 12px; margin: 0 -3px 0 -2px; }
+.lc-status.lc-card b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 阈值法（菌落 / 噬斑）的按钮与模型的一样：整行、圆角 */
+#acHostAi .ai-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+#acHostAi .ai-actions button { width: 100%; justify-content: center; border-radius: 999px; min-height: 38px; font-size: 13.5px; }
+#acHostAi .ai-actions [data-ac-act="apply"] { min-height: 44px; font-size: 14px; background: var(--metal); color: var(--metal-tx); border-color: var(--metal-bd); }
+#acHostAi .ai-actions [data-ac-act="folder"] { background: transparent; border-color: var(--border-h); }
 /* 学习计数（内置模型）：模型卡片 → 只数主中肠（开关）→ 少漏 / 少报 → 整行按钮 → 更多 */
 .lc { gap: 10px; }
 .lc-status.lc-card { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 12px; border: 1px solid var(--hair2); border-radius: 12px; background: var(--panel-2); }
@@ -1744,11 +1872,11 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Counting Helper">
-<meta name="theme-color" content="#1d1f23">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E6E6E8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151517">
 </head>
 <body>
 <header id="toolbar">
-  <span class="brand" aria-hidden="true">COUNTING HELPER</span>
   <div class="group">
     <button id="btnHome" class="home-btn" data-cmd="home" data-i18n-title="c28_homeTip">📁 <span data-i18n="c28_myProj"></span></button><button id="btnProj" class="proj-caret" data-i18n-title="c28_projMoreTip">▾</button>
     <button id="btnAddImages" class="primary add-img" data-act="importImages" data-i18n-title="addImagesTip"><span data-i18n="addImagesBtn"></span></button><button id="btnAddMenu" class="primary add-caret" data-act="addMenu" data-i18n-title="c12_addMenuTip">▾</button>
@@ -1787,7 +1915,8 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
     <button class="icon-only" data-cmd="fit" data-icon="fit" data-i18n-title="fitTip"></button>
     <button data-cmd="actual" data-i18n="actual"></button>
   </div>
-  <div class="spacer"></div>
+  <!-- v1.4.23.1：像素字的名称放在工具栏中间的空白处（用户要求）；空间不够时分两行，再不够就不显示 -->
+  <div class="spacer tb-brand"><span class="brand" aria-hidden="true"><span>COUNTING</span><span>HELPER</span></span></div>
   <div class="group">
     <span class="tb-seg">
     <button class="toggle" data-cmd="toggleFolders" data-icon="folder" data-i18n-title="toggleFoldersTip"><span data-i18n="folders"></span></button>
@@ -1883,29 +2012,33 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
             <button class="small" data-org="renumberNow" data-i18n-title="c15_renumNowTip" data-i18n="c15_renumNow"></button></div>
         </div>
         <div id="folderTree"></div>
-        <div class="fp-actions">
-          <button id="fpAddImages" class="small" data-i18n="addImages"></button><button class="small add-caret" data-act="addMenu" data-i18n-title="c12_addMenuTip">▾</button>
-          <button id="fpSummary" class="small" data-i18n="summary"></button>
-          <button id="fpExportAll" class="small" data-i18n="exportAll"></button>
-          <button class="small" data-act="newTally" data-i18n-title="c10_newTallyTip">🔢 <span data-i18n="c10_newTally"></span></button>
-          <button id="fpRename" class="small" data-i18n-title="c10_renameTip">✎ <span data-i18n="c10_rename"></span></button>
-          <button id="fpSelect" class="small toggle" data-i18n-title="c15_selectTip">☑ <span data-i18n="c15_select"></span></button>
-          <button id="orgUndoBtn" class="small" data-i18n-title="c15_undoTip" hidden>↶ <span data-i18n="c15_undo"></span></button>
+        <!-- v1.4.24（用户：太乱）：电脑上只留文件夹自己的操作（选择、批量命名），与「本图」一起放在底部的虚化区；
+             添加图片 ▾、数据统计、全部导出、目镜计数与顶部工具栏重复，电脑上隐藏（.fp-dup，保留 ID），手机上照旧 -->
+        <div class="fp-foot">
+          <div class="fp-actions">
+            <button id="fpAddImages" class="small fp-dup" data-i18n="addImages"></button><button class="small add-caret fp-dup" data-act="addMenu" data-i18n-title="c12_addMenuTip">▾</button>
+            <button id="fpSummary" class="small fp-dup" data-i18n="summary"></button>
+            <button id="fpExportAll" class="small fp-dup" data-i18n="exportAll"></button>
+            <button class="small fp-dup" data-act="newTally" data-i18n-title="c10_newTallyTip">🔢 <span data-i18n="c10_newTally"></span></button>
+            <button id="fpSelect" class="small toggle" data-i18n-title="c15_selectTip">☑ <span data-i18n="c15_select"></span></button>
+            <button id="fpRename" class="small" data-i18n-title="c10_renameTip">✎ <span data-i18n="c10_rename"></span></button>
+            <button id="orgUndoBtn" class="small" data-i18n-title="c15_undoTip" hidden>↶ <span data-i18n="c15_undo"></span></button>
+          </div>
+          <div id="imgInfoMini" class="img-info-mini dock-only"></div>
         </div>
-        <div id="imgInfoMini" class="img-info-mini dock-only"></div>
       </div>
     </div>
 
     <div id="aiPanel" class="float-panel">
       <div class="fp-head">
-        <span class="fp-title" data-i18n="aiTitle"></span>
+        <span class="fp-title" data-i18n="aiTitle" data-i18n-title="aiTitle"></span>
         <span class="spacer"></span>
         <button class="icon-btn fp-dock" data-i18n-title="c32_dockTip">⇱</button>
         <button class="icon-btn fp-collapse" data-i18n-title="collapse">▾</button>
         <button class="icon-btn fp-close" data-i18n-title="hidePanel">×</button>
       </div>
       <div class="fp-body ai-body">
-        <div class="ai-row"><span class="ai-label" data-i18n="aiTarget"></span>
+        <div class="ai-row"><span class="ai-label" data-i18n="c34_profile"></span>
           <select id="aiProfile"></select>
           <button id="aiProfNew" class="icon-btn" data-i18n-title="aiNewProfile">＋</button>
           <button id="aiProfDel" class="icon-btn" data-i18n-title="aiDelProfile">🗑</button>
@@ -2037,7 +2170,7 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   <button id="panelToggle" class="panel-toggle" data-cmd="toggleSidePanel" data-i18n-title="sidePanelTip">›</button>
   <aside id="panel">
     <section id="readout" class="readout">
-      <div class="ro-head"><span class="ro-lbl">COUNT · <span data-i18n="c32_thisImage"></span></span><span class="sp"></span><span id="roCat" class="tag-y" data-i18n-title="c32_nowTip"></span></div>
+      <div class="ro-head"><span class="ro-lbl"><span class="ro-pre">COUNT · </span><span data-i18n="c32_thisImage"></span></span><span class="sp"></span><span id="roCat" class="tag-y" data-i18n-title="c32_nowTip"></span></div>
       <div class="ro-row"><b id="roCount" class="ro-big dotnum">000</b>
         <div class="ro-side">
           <div class="ro-line"><span class="ro-lbl">IMAGE</span><span class="sp"></span><b id="roPos" class="dotnum">00/00</b></div>
@@ -2047,7 +2180,7 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
     </section>
     <section id="catSection">
       <div class="panel-head">
-        <h2 data-i18n="categories"></h2>
+        <h2 data-i18n="categories" data-i18n-title="categories"></h2>
         <button id="addCat" class="small" data-i18n="addCategory" data-i18n-title="addCategoryTip"></button>
         <button id="panelClose" class="icon-btn" data-cmd="toggleSidePanel" data-i18n-title="hidePanel">×</button>
       </div>
@@ -2168,6 +2301,7 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   <p class="muted small" data-i18n="c6_repIntro"></p>
   <label class="check"><input type="checkbox" id="repPerImage" checked> <span data-i18n="c6_repPerImage"></span></label>
   <label class="check"><input type="checkbox" id="repImages" checked> <span data-i18n="c6_repThumbs"></span></label>
+  <div id="repLangRow" class="exp-lang-row"></div>
   <div class="dlg-actions"><button type="button" id="repCancel" data-i18n="cancel"></button><button type="button" id="repHtml" data-i18n="c6_repHtml"></button><button type="button" id="repPrint" class="primary" data-i18n="c6_repPrintBtn"></button></div>
 </dialog>
 
@@ -2307,7 +2441,7 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 
 <script>
 /*!
- * Counting Helper v1.4.23
+ * Counting Helper v2.0
  * Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
  * Free for non-commercial research and teaching; may be shared unmodified.
  * Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -18400,6 +18534,505 @@ I18N.ko = {
   for (const [lang, m] of Object.entries(add)) Object.assign(I18N[lang] || (I18N[lang] = {}), m);
 })();
 
+// ===== i18n-v1424.js =====
+// ---------------------------------------------------------------------------
+// i18n-v1424.js — v1.4.24：学习计数并入 AI 计数（计数对象）、深色点阵背景、对话框标题栏、按子文件夹分组、
+// 数据表语言、图表数据点、界面大小变化平滑
+// （由脚本生成；繁體中文由简体经 OpenCC s2twp 转换）
+// ---------------------------------------------------------------------------
+(function () {
+  const add = {
+ "zh": {
+  "c34_profile": "识别方案",
+  "c34_tOocyst": "卵囊",
+  "c34_tEgg": "蚊卵",
+  "c34_tColony": "菌落",
+  "c34_tPlaque": "噬斑",
+  "c34_tLearn": "自学",
+  "c34_tLearnTip": "自学：用本项目里点过 ✓ 的图在本机学到的模型（先在下面勾选允许）",
+  "c34_tCustom": "自定义",
+  "c34_tCustomTip": "自定义：简单斑点检测（按大小、明暗），也可用云端 AI 识别",
+  "c34_cardTip": "内置 AI 模型「{model}」：点放进当前类别「{cat}」（在类别列表里换）",
+  "c13_h_aimodel": [
+   "最上面选要数的东西：卵囊、蚊卵用内置 AI 模型；菌落、噬斑用阈值法；「自学」用本项目 ✓ 过的图学到的模型；「自定义」是简单斑点检测。",
+   "「自动数这张图」把点放进当前类别（在类别列表里换）；再数一次会替换上次机器加的点，Ctrl+Z 整批撤回。",
+   "「选图片一起数」：勾选几张图或几个文件夹，几张同时算，按顺序写回。",
+   "卵囊：「只数主中肠」默认开；图上有你画的计数区域时以区域为准。没把握的点不标（精确率优先）。",
+   "「更多」：目标大小（不填时自动量）；导出学习数据包，发给开发者改进模型。"
+  ],
+  "c13_h_ai": [
+   "「自定义」是简单斑点检测：在「识别方案」里写大小、明暗；也可以改用云端 AI（需要自己的 API key）。",
+   "范围可以是整张图或选区（先用套索 L 圈出）。「开始计数」后结果直接加为标记，Ctrl+Z 整批撤回。",
+   "「核查」把漏掉 / 可能多数的点标出来供你确认。",
+   "要数卵囊、蚊卵、菌落、噬斑时，在最上面选对应的对象，结果更准。"
+  ],
+  "c13_h_learn": [
+   "勾选“允许用本项目学习”。之后每数完一张图点 ✓（完成），软件就在后台学这一张，越数越准。",
+   "「自动数这张图」用当前类别学到的模型数，自动加的点带虚线圈；核对后点 ✓（核对过的也会被学习）。",
+   "「少漏 ↔ 少报」：往左多找一些，往右只留把握大的。",
+   "全部在本机完成，不上传。「更多」里可以导出学习数据包，发给开发者做成内置模型。"
+  ],
+  "c34_impBySub": "按子文件夹分组（{n} 组）",
+  "c34_impBySubTip": "每个子文件夹建一个文件夹（保持层级），里面的图片组 = 子文件夹名；数据统计和导出直接按组",
+  "c34_impGrouped": "已按子文件夹分成 {n} 组：{g}",
+  "c34_group": "统计分组",
+  "c34_groupTip": "数据统计和导出按组比较。没填时按所在文件夹分组；导入带子文件夹的文件夹时自动按子文件夹名分组。点一下修改",
+  "c34_byFolder": "文件夹",
+  "c34_sampleTip": "样本 ID：同一样本的几张图先平均再比较。没填 = 每张图算一个样本。点一下修改",
+  "c34_sampleEach": "每张图",
+  "c34_expLang": "导出语言",
+  "c34_expLangUi": "跟界面（{l}）",
+  "c34_expLangTip": "Excel、CSV、图表、报告里程序写的表头和说明用这个语言；组名、类别名等你输入的文字不变",
+  "c34_pts": "数据点",
+  "c34_ptSize": "大小（半径）",
+  "c34_ptColor": "颜色",
+  "c34_pt_group": "跟组颜色",
+  "c34_pt_black": "黑色",
+  "c34_pt_gray": "灰色",
+  "c34_pt_hollow": "空心",
+  "c34_pt_custom": "自定义…",
+  "c34_colTip": "拖动改宽度；双击恢复默认",
+  "c34_sideTip": "点一下：隐藏 / 打开右侧栏（\\）；拖动：改宽度；双击：恢复默认宽度",
+  "c34_hudGrip": "拖动移到别处；双击回到默认位置",
+  "wn_ai24_t": "AI 计数：先选要数什么",
+  "wn_ai24": "学习计数并进了 AI 计数。上面选计数对象（卵囊、蚊卵、菌落、噬斑），下面就是它的设置和「自动数这张图」。",
+  "wn_group24_t": "按子文件夹自动分组",
+  "wn_group24": "导入一个带子文件夹的文件夹（也可以直接拖进窗口），每个子文件夹的图片自动成一组，数据统计、Excel、CSV 直接按组。这里的「统计分组」显示本图属于哪组，点一下可改。",
+  "wn_ui24_t": "拖动、调宽、选导出语言",
+  "wn_ui24": "面板可以拖动、拖边调宽，图片下方的浮动条也能拖；对话框右上角 × 关闭、标题旁 ? 看说明；「数据统计 → 导出」可以选导出语言，图表的点大小、颜色可调。"
+ },
+ "zh-Hant": {
+  "c34_profile": "識別方案",
+  "c34_tOocyst": "卵囊",
+  "c34_tEgg": "蚊卵",
+  "c34_tColony": "菌落",
+  "c34_tPlaque": "噬斑",
+  "c34_tLearn": "自學",
+  "c34_tLearnTip": "自學：用本專案裡點過 ✓ 的圖在本機學到的模型（先在下面勾選允許）",
+  "c34_tCustom": "自定義",
+  "c34_tCustomTip": "自定義：簡單斑點檢測（按大小、明暗），也可用雲端 AI 識別",
+  "c34_cardTip": "內建 AI 模型「{model}」：點放進當前類別「{cat}」（在類別列表裡換）",
+  "c13_h_aimodel": [
+   "最上面選要數的東西：卵囊、蚊卵用內建 AI 模型；菌落、噬斑用閾值法；「自學」用本專案 ✓ 過的圖學到的模型；「自定義」是簡單斑點檢測。",
+   "「自動數這張圖」把點放進當前類別（在類別列表裡換）；再數一次會替換上次機器加的點，Ctrl+Z 整批撤回。",
+   "「選圖片一起數」：勾選幾張圖或幾個資料夾，幾張同時算，按順序寫回。",
+   "卵囊：「只數主中腸」預設開；圖上有你畫的計數區域時以區域為準。沒把握的點不標（精確率優先）。",
+   "「更多」：目標大小（不填時自動量）；匯出學習資料包，發給開發者改進模型。"
+  ],
+  "c13_h_ai": [
+   "「自定義」是簡單斑點檢測：在「識別方案」裡寫大小、明暗；也可以改用雲端 AI（需要自己的 API key）。",
+   "範圍可以是整張圖或選區（先用套索 L 圈出）。「開始計數」後結果直接加為標記，Ctrl+Z 整批撤回。",
+   "「核查」把漏掉 / 可能多數的點標出來供你確認。",
+   "要數卵囊、蚊卵、菌落、噬斑時，在最上面選對應的物件，結果更準。"
+  ],
+  "c13_h_learn": [
+   "勾選“允許用本專案學習”。之後每數完一張圖點 ✓（完成），軟體就在後臺學這一張，越數越準。",
+   "「自動數這張圖」用當前類別學到的模型數，自動加的點帶虛線圈；核對後點 ✓（核對過的也會被學習）。",
+   "「少漏 ↔ 少報」：往左多找一些，往右只留把握大的。",
+   "全部在本機完成，不上傳。「更多」裡可以匯出學習資料包，發給開發者做成內建模型。"
+  ],
+  "c34_impBySub": "按子資料夾分組（{n} 組）",
+  "c34_impBySubTip": "每個子資料夾建一個資料夾（保持層級），裡面的圖片組 = 子資料夾名；資料統計和匯出直接按組",
+  "c34_impGrouped": "已按子資料夾分成 {n} 組：{g}",
+  "c34_group": "統計分組",
+  "c34_groupTip": "資料統計和匯出按組比較。沒填時按所在資料夾分組；匯入帶子資料夾的資料夾時自動按子資料夾名分組。點一下修改",
+  "c34_byFolder": "資料夾",
+  "c34_sampleTip": "樣本 ID：同一樣本的幾張圖先平均再比較。沒填 = 每張圖算一個樣本。點一下修改",
+  "c34_sampleEach": "每張圖",
+  "c34_expLang": "匯出語言",
+  "c34_expLangUi": "跟介面（{l}）",
+  "c34_expLangTip": "Excel、CSV、圖表、報告里程序寫的表頭和說明用這個語言；組名、類別名等你輸入的文字不變",
+  "c34_pts": "資料點",
+  "c34_ptSize": "大小（半徑）",
+  "c34_ptColor": "顏色",
+  "c34_pt_group": "跟組顏色",
+  "c34_pt_black": "黑色",
+  "c34_pt_gray": "灰色",
+  "c34_pt_hollow": "空心",
+  "c34_pt_custom": "自定義…",
+  "c34_colTip": "拖動改寬度；雙擊恢復預設",
+  "c34_sideTip": "點一下：隱藏 / 開啟右側欄（\\）；拖動：改寬度；雙擊：恢復預設寬度",
+  "c34_hudGrip": "拖動移到別處；雙擊回到預設位置",
+  "wn_ai24_t": "AI 計數：先選要數什麼",
+  "wn_ai24": "學習計數並進了 AI 計數。上面選計數物件（卵囊、蚊卵、菌落、噬斑），下面就是它的設定和「自動數這張圖」。",
+  "wn_group24_t": "按子資料夾自動分組",
+  "wn_group24": "匯入一個帶子資料夾的資料夾（也可以直接拖進視窗），每個子資料夾的圖片自動成一組，資料統計、Excel、CSV 直接按組。這裡的「統計分組」顯示本圖屬於哪組，點一下可改。",
+  "wn_ui24_t": "拖動、調寬、選匯出語言",
+  "wn_ui24": "面板可以拖動、拖邊調寬，圖片下方的浮動條也能拖；對話方塊右上角 × 關閉、標題旁 ? 看說明；「資料統計 → 匯出」可以選匯出語言，圖表的點大小、顏色可調。"
+ },
+ "en": {
+  "c34_profile": "Profile",
+  "c34_tOocyst": "Oocysts",
+  "c34_tEgg": "Mosquito eggs",
+  "c34_tColony": "Colonies",
+  "c34_tPlaque": "Plaques",
+  "c34_tLearn": "Learned",
+  "c34_tLearnTip": "Learned: a model trained on this device from the images you ticked ✓ in this project (allow it below first)",
+  "c34_tCustom": "Custom",
+  "c34_tCustomTip": "Custom: simple spot detection (by size and brightness), or a cloud AI",
+  "c34_cardTip": "Built-in AI model “{model}”: points go to the current category “{cat}” (change it in the category list)",
+  "c13_h_aimodel": [
+   "Choose what to count at the top: oocysts and mosquito eggs use built-in AI models; colonies and plaques use thresholding; “Learned” uses a model learned from images you ticked ✓; “Custom” is simple spot detection.",
+   "“Count this image” puts the points into the current category (change it in the category list); counting again replaces the previous machine points; Ctrl+Z undoes the whole batch.",
+   "“Count selected images”: tick images or folders; several are computed at once and written back in order.",
+   "Oocysts: “Main midgut only” is on by default; a count area you drew takes precedence. Uncertain points are not marked (precision first).",
+   "“More”: object size (measured automatically if empty); export a learning pack to send to the developer."
+  ],
+  "c13_h_ai": [
+   "“Custom” is simple spot detection: set size and brightness in the profile, or use a cloud AI (your own API key).",
+   "Count the whole image or a selection (draw it with the lasso, L). Results are added as marks; Ctrl+Z undoes the batch.",
+   "“Check” marks possibly missed / extra points for you to confirm.",
+   "For oocysts, mosquito eggs, colonies or plaques, choose that object at the top for better results."
+  ],
+  "c13_h_learn": [
+   "Tick “Allow learning from this project”. After that, each image you finish and tick ✓ is learned in the background.",
+   "“Count this image” uses the model learned for the current category; new marks have dashed circles — check them, then tick ✓ (checked images are learned too).",
+   "“Fewer misses ↔ fewer false”: left finds more, right keeps only confident points.",
+   "Everything stays on this device. “More” can export a learning pack to send to the developer for a built-in model."
+  ],
+  "c34_impBySub": "Group by subfolder ({n} groups)",
+  "c34_impBySubTip": "One folder per subfolder (keeping the hierarchy); the images in it get the subfolder name as their group, so statistics and exports are grouped",
+  "c34_impGrouped": "Grouped by subfolder into {n} groups: {g}",
+  "c34_group": "Group",
+  "c34_groupTip": "Statistics and exports compare groups. If empty, the image's folder is its group; importing a folder with subfolders groups images by subfolder name. Click to edit",
+  "c34_byFolder": "folder",
+  "c34_sampleTip": "Sample ID: images of the same sample are averaged before comparing. Empty = each image is one sample. Click to edit",
+  "c34_sampleEach": "per image",
+  "c34_expLang": "Export language",
+  "c34_expLangUi": "Same as interface ({l})",
+  "c34_expLangTip": "Headers and notes written by the program in Excel, CSV, charts and reports use this language; your group and category names stay as typed",
+  "c34_pts": "Data points",
+  "c34_ptSize": "Size (radius)",
+  "c34_ptColor": "Colour",
+  "c34_pt_group": "Group colour",
+  "c34_pt_black": "Black",
+  "c34_pt_gray": "Grey",
+  "c34_pt_hollow": "Hollow",
+  "c34_pt_custom": "Custom…",
+  "c34_colTip": "Drag to change the width; double-click to reset",
+  "c34_sideTip": "Click: hide / show the side panel (\\); drag: change its width; double-click: reset the width",
+  "c34_hudGrip": "Drag to move; double-click to put it back",
+  "wn_ai24_t": "AI count: first choose what to count",
+  "wn_ai24": "Learning count is now part of AI count. Choose the object at the top (oocysts, mosquito eggs, colonies, plaques); its settings and “Count this image” are below.",
+  "wn_group24_t": "Automatic groups from subfolders",
+  "wn_group24": "Import a folder with subfolders (or drag it into the window): each subfolder becomes a group, so statistics, Excel and CSV are grouped. “Group” here shows the current image's group — click to change it.",
+  "wn_ui24_t": "Drag, resize, choose the export language",
+  "wn_ui24": "Panels can be dragged and resized by their edges, and so can the bar under the image; dialogs close with × at the top right and show help with ? next to the title. Statistics → Export lets you choose the export language; chart point size and colour are adjustable."
+ },
+ "es": {
+  "c34_profile": "Perfil",
+  "c34_tOocyst": "Ooquistes",
+  "c34_tEgg": "Huevos de mosquito",
+  "c34_tColony": "Colonias",
+  "c34_tPlaque": "Placas",
+  "c34_tLearn": "Aprendido",
+  "c34_tLearnTip": "Aprendido: modelo entrenado en este equipo con las imágenes marcadas ✓ del proyecto (permítalo abajo primero)",
+  "c34_tCustom": "Personalizado",
+  "c34_tCustomTip": "Personalizado: detección simple de puntos (tamaño y brillo) o IA en la nube",
+  "c34_cardTip": "Modelo de IA integrado «{model}»: los puntos van a la categoría actual «{cat}» (cámbiela en la lista de categorías)",
+  "c13_h_aimodel": [
+   "Elija arriba qué contar: ooquistes y huevos usan modelos de IA integrados; colonias y placas, umbral; «Aprendido», un modelo aprendido de las imágenes ✓; «Personalizado», detección simple de puntos.",
+   "«Contar esta imagen» pone los puntos en la categoría actual; volver a contar reemplaza los puntos anteriores de la máquina; Ctrl+Z deshace el lote.",
+   "«Contar imágenes seleccionadas»: marque imágenes o carpetas; se calculan varias a la vez y se escriben en orden.",
+   "Ooquistes: «Solo el intestino principal» está activado; un área de recuento dibujada tiene prioridad. Los puntos dudosos no se marcan (precisión primero).",
+   "«Más»: tamaño del objeto (automático si está vacío); exportar un paquete de aprendizaje para el desarrollador."
+  ],
+  "c13_h_ai": [
+   "«Personalizado» es detección simple de puntos: ajuste tamaño y brillo en el perfil, o use una IA en la nube (su propia clave API).",
+   "Cuente toda la imagen o una selección (lazo, L). Los resultados se añaden como marcas; Ctrl+Z deshace el lote.",
+   "«Revisar» señala puntos posiblemente omitidos o de más para que los confirme.",
+   "Para ooquistes, huevos, colonias o placas, elija ese objeto arriba para mejores resultados."
+  ],
+  "c13_h_learn": [
+   "Marque «Permitir aprender de este proyecto». Luego cada imagen terminada con ✓ se aprende en segundo plano.",
+   "«Contar esta imagen» usa el modelo aprendido de la categoría actual; revise las marcas y marque ✓.",
+   "«Menos omisiones ↔ menos falsos»: a la izquierda encuentra más, a la derecha solo los seguros.",
+   "Todo queda en este equipo. En «Más» puede exportar un paquete de aprendizaje para el desarrollador."
+  ],
+  "c34_impBySub": "Agrupar por subcarpeta ({n} grupos)",
+  "c34_impBySubTip": "Una carpeta por subcarpeta (se mantiene la jerarquía); sus imágenes toman el nombre de la subcarpeta como grupo, así las estadísticas y exportaciones quedan agrupadas",
+  "c34_impGrouped": "Agrupado por subcarpeta en {n} grupos: {g}",
+  "c34_group": "Grupo",
+  "c34_groupTip": "Las estadísticas y exportaciones comparan grupos. Si está vacío, la carpeta de la imagen es su grupo; al importar una carpeta con subcarpetas se agrupa por subcarpeta. Clic para editar",
+  "c34_byFolder": "carpeta",
+  "c34_sampleTip": "ID de muestra: las imágenes de una misma muestra se promedian antes de comparar. Vacío = cada imagen es una muestra. Clic para editar",
+  "c34_sampleEach": "por imagen",
+  "c34_expLang": "Idioma de exportación",
+  "c34_expLangUi": "Igual que la interfaz ({l})",
+  "c34_expLangTip": "Los encabezados y notas que escribe el programa en Excel, CSV, gráficos e informes usan este idioma; sus nombres de grupos y categorías no cambian",
+  "c34_pts": "Puntos de datos",
+  "c34_ptSize": "Tamaño (radio)",
+  "c34_ptColor": "Color",
+  "c34_pt_group": "Color del grupo",
+  "c34_pt_black": "Negro",
+  "c34_pt_gray": "Gris",
+  "c34_pt_hollow": "Hueco",
+  "c34_pt_custom": "Personalizado…",
+  "c34_colTip": "Arrastre para cambiar el ancho; doble clic para restablecer",
+  "c34_sideTip": "Clic: ocultar / mostrar el panel lateral (\\); arrastrar: cambiar el ancho; doble clic: restablecer",
+  "c34_hudGrip": "Arrastre para mover; doble clic para volver a su sitio",
+  "wn_ai24_t": "Conteo con IA: primero elija qué contar",
+  "wn_ai24": "El conteo por aprendizaje ahora forma parte del conteo con IA. Elija el objeto arriba (ooquistes, huevos de mosquito, colonias, placas); debajo están sus ajustes y «Contar esta imagen».",
+  "wn_group24_t": "Grupos automáticos por subcarpeta",
+  "wn_group24": "Importe una carpeta con subcarpetas (o arrástrela a la ventana): cada subcarpeta forma un grupo, así las estadísticas, Excel y CSV quedan agrupados. «Grupo» muestra el grupo de esta imagen; haga clic para cambiarlo.",
+  "wn_ui24_t": "Arrastrar, ajustar el ancho, idioma de exportación",
+  "wn_ui24": "Los paneles se pueden arrastrar y ensanchar desde el borde, igual que la barra bajo la imagen; los diálogos se cierran con × arriba a la derecha y ? junto al título muestra la ayuda. En Estadísticas → Exportar puede elegir el idioma; el tamaño y color de los puntos del gráfico son ajustables."
+ },
+ "pt": {
+  "c34_profile": "Perfil",
+  "c34_tOocyst": "Oocistos",
+  "c34_tEgg": "Ovos de mosquito",
+  "c34_tColony": "Colónias",
+  "c34_tPlaque": "Placas",
+  "c34_tLearn": "Aprendido",
+  "c34_tLearnTip": "Aprendido: modelo treinado neste dispositivo com as imagens marcadas ✓ do projeto (permita abaixo primeiro)",
+  "c34_tCustom": "Personalizado",
+  "c34_tCustomTip": "Personalizado: deteção simples de pontos (tamanho e brilho) ou IA na nuvem",
+  "c34_cardTip": "Modelo de IA integrado «{model}»: os pontos vão para a categoria atual «{cat}» (mude-a na lista de categorias)",
+  "c13_h_aimodel": [
+   "Escolha em cima o que contar: oocistos e ovos usam modelos de IA integrados; colónias e placas, limiar; «Aprendido», um modelo aprendido das imagens ✓; «Personalizado», deteção simples de pontos.",
+   "«Contar esta imagem» põe os pontos na categoria atual; contar de novo substitui os pontos anteriores da máquina; Ctrl+Z desfaz o lote.",
+   "«Contar imagens selecionadas»: marque imagens ou pastas; várias são calculadas ao mesmo tempo e escritas por ordem.",
+   "Oocistos: «Só o intestino principal» está ligado; uma área de contagem desenhada tem prioridade. Pontos incertos não são marcados (precisão primeiro).",
+   "«Mais»: tamanho do objeto (automático se vazio); exportar um pacote de aprendizagem para o programador."
+  ],
+  "c13_h_ai": [
+   "«Personalizado» é deteção simples de pontos: ajuste tamanho e brilho no perfil, ou use uma IA na nuvem (a sua chave API).",
+   "Conte a imagem toda ou uma seleção (laço, L). Os resultados são adicionados como marcas; Ctrl+Z desfaz o lote.",
+   "«Verificar» assinala pontos possivelmente em falta ou a mais para confirmar.",
+   "Para oocistos, ovos, colónias ou placas, escolha esse objeto em cima para melhores resultados."
+  ],
+  "c13_h_learn": [
+   "Marque «Permitir aprender com este projeto». Depois, cada imagem concluída com ✓ é aprendida em segundo plano.",
+   "«Contar esta imagem» usa o modelo aprendido da categoria atual; verifique as marcas e marque ✓.",
+   "«Menos falhas ↔ menos falsos»: à esquerda encontra mais, à direita só os seguros.",
+   "Tudo fica neste dispositivo. Em «Mais» pode exportar um pacote de aprendizagem para o programador."
+  ],
+  "c34_impBySub": "Agrupar por subpasta ({n} grupos)",
+  "c34_impBySubTip": "Uma pasta por subpasta (mantém a hierarquia); as imagens recebem o nome da subpasta como grupo, por isso as estatísticas e exportações ficam agrupadas",
+  "c34_impGrouped": "Agrupado por subpasta em {n} grupos: {g}",
+  "c34_group": "Grupo",
+  "c34_groupTip": "As estatísticas e exportações comparam grupos. Se vazio, a pasta da imagem é o grupo; ao importar uma pasta com subpastas agrupa-se pelo nome da subpasta. Clique para editar",
+  "c34_byFolder": "pasta",
+  "c34_sampleTip": "ID da amostra: as imagens da mesma amostra são calculadas em média antes de comparar. Vazio = cada imagem é uma amostra. Clique para editar",
+  "c34_sampleEach": "por imagem",
+  "c34_expLang": "Idioma da exportação",
+  "c34_expLangUi": "Igual à interface ({l})",
+  "c34_expLangTip": "Os cabeçalhos e notas escritos pelo programa no Excel, CSV, gráficos e relatórios usam este idioma; os seus nomes de grupos e categorias não mudam",
+  "c34_pts": "Pontos de dados",
+  "c34_ptSize": "Tamanho (raio)",
+  "c34_ptColor": "Cor",
+  "c34_pt_group": "Cor do grupo",
+  "c34_pt_black": "Preto",
+  "c34_pt_gray": "Cinzento",
+  "c34_pt_hollow": "Vazado",
+  "c34_pt_custom": "Personalizada…",
+  "c34_colTip": "Arraste para mudar a largura; duplo clique para repor",
+  "c34_sideTip": "Clique: ocultar / mostrar o painel lateral (\\); arrastar: mudar a largura; duplo clique: repor",
+  "c34_hudGrip": "Arraste para mover; duplo clique para voltar ao lugar",
+  "wn_ai24_t": "Contagem com IA: escolha primeiro o que contar",
+  "wn_ai24": "A contagem por aprendizagem passou a fazer parte da contagem com IA. Escolha o objeto no topo (oocistos, ovos de mosquito, colónias, placas); por baixo ficam as definições e «Contar esta imagem».",
+  "wn_group24_t": "Grupos automáticos por subpasta",
+  "wn_group24": "Importe uma pasta com subpastas (ou arraste-a para a janela): cada subpasta forma um grupo, por isso as estatísticas, o Excel e o CSV ficam agrupados. «Grupo» mostra o grupo desta imagem; clique para mudar.",
+  "wn_ui24_t": "Arrastar, ajustar a largura, idioma da exportação",
+  "wn_ui24": "Os painéis podem ser arrastados e alargados pela borda, tal como a barra por baixo da imagem; os diálogos fecham com × no canto superior direito e ? junto ao título mostra a ajuda. Em Estatísticas → Exportar pode escolher o idioma; o tamanho e a cor dos pontos do gráfico são ajustáveis."
+ },
+ "ja": {
+  "c34_profile": "プロファイル",
+  "c34_tOocyst": "オーシスト",
+  "c34_tEgg": "蚊の卵",
+  "c34_tColony": "コロニー",
+  "c34_tPlaque": "プラーク",
+  "c34_tLearn": "自己学習",
+  "c34_tLearnTip": "自己学習：このプロジェクトで ✓ を付けた画像からこの端末で学習したモデル（先に下で許可）",
+  "c34_tCustom": "カスタム",
+  "c34_tCustomTip": "カスタム：簡易スポット検出（大きさ・明るさ）、またはクラウド AI",
+  "c34_cardTip": "内蔵 AI モデル「{model}」：点は現在のカテゴリ「{cat}」に入ります（カテゴリ一覧で変更）",
+  "c13_h_aimodel": [
+   "上で数える対象を選びます：オーシストと蚊の卵は内蔵 AI モデル、コロニーとプラークはしきい値法、「自己学習」は ✓ を付けた画像から学んだモデル、「カスタム」は簡易スポット検出。",
+   "「この画像を数える」は点を現在のカテゴリに入れます。もう一度数えると前回の機械の点を置き換え、Ctrl+Z で一括で戻せます。",
+   "「選んだ画像をまとめて数える」：画像やフォルダーを選ぶと、数枚を同時に計算し、順番に書き戻します。",
+   "オーシスト：「主中腸だけ」は既定でオン。自分で描いた計数領域があればそれを優先。自信のない点は付けません（適合率優先）。",
+   "「その他」：対象の大きさ（空欄なら自動測定）、学習データパックの書き出し（開発者へ送付用）。"
+  ],
+  "c13_h_ai": [
+   "「カスタム」は簡易スポット検出です。プロファイルで大きさと明るさを設定するか、クラウド AI（自分の API キー）を使います。",
+   "画像全体または選択範囲（投げ縄 L）を数えます。結果はマーカーとして追加され、Ctrl+Z で一括で戻せます。",
+   "「確認」は見落とし・余分の可能性がある点を示します。",
+   "オーシスト、蚊の卵、コロニー、プラークは、上でその対象を選ぶとより正確です。"
+  ],
+  "c13_h_learn": [
+   "「このプロジェクトで学習を許可」にチェック。以後、数え終えて ✓ を付けた画像をバックグラウンドで学習します。",
+   "「この画像を数える」は現在のカテゴリで学んだモデルを使います。点を確認して ✓ を付けてください。",
+   "「見落とし少 ↔ 誤検出少」：左はより多く、右は確実な点だけ。",
+   "すべてこの端末内で行い、アップロードしません。「その他」から学習データパックを書き出せます。"
+  ],
+  "c34_impBySub": "サブフォルダーでグループ分け（{n} グループ）",
+  "c34_impBySubTip": "サブフォルダーごとにフォルダーを作り（階層を保持）、中の画像のグループ = サブフォルダー名。統計とエクスポートはそのままグループ別",
+  "c34_impGrouped": "サブフォルダーで {n} グループに分けました：{g}",
+  "c34_group": "統計グループ",
+  "c34_groupTip": "統計とエクスポートはグループごとに比較します。未入力なら所属フォルダーがグループ。サブフォルダーを含むフォルダーを読み込むとサブフォルダー名で自動的に分けます。クリックで編集",
+  "c34_byFolder": "フォルダー",
+  "c34_sampleTip": "サンプル ID：同じサンプルの画像は平均してから比較します。未入力 = 画像 1 枚が 1 サンプル。クリックで編集",
+  "c34_sampleEach": "画像ごと",
+  "c34_expLang": "エクスポートの言語",
+  "c34_expLangUi": "画面と同じ（{l}）",
+  "c34_expLangTip": "Excel・CSV・グラフ・レポートでプログラムが書く見出しと説明をこの言語にします。入力したグループ名・カテゴリ名は変わりません",
+  "c34_pts": "データ点",
+  "c34_ptSize": "大きさ（半径）",
+  "c34_ptColor": "色",
+  "c34_pt_group": "グループの色",
+  "c34_pt_black": "黒",
+  "c34_pt_gray": "灰色",
+  "c34_pt_hollow": "白抜き",
+  "c34_pt_custom": "カスタム…",
+  "c34_colTip": "ドラッグで幅を変更、ダブルクリックで元に戻す",
+  "c34_sideTip": "クリック：サイドパネルの表示 / 非表示（\\）、ドラッグ：幅を変更、ダブルクリック：幅を元に戻す",
+  "c34_hudGrip": "ドラッグで移動、ダブルクリックで元の位置へ",
+  "wn_ai24_t": "AI カウント：まず何を数えるか選ぶ",
+  "wn_ai24": "学習カウントは AI カウントに統合されました。上で対象（オーシスト、蚊の卵、コロニー、プラーク）を選ぶと、その下に設定と「この画像を数える」があります。",
+  "wn_group24_t": "サブフォルダーで自動グループ分け",
+  "wn_group24": "サブフォルダーを含むフォルダーを読み込む（ウィンドウにドラッグしても可）と、サブフォルダーごとにグループになり、統計・Excel・CSV もそのままグループ別。ここの「統計グループ」でこの画像のグループを確認でき、クリックで変更できます。",
+  "wn_ui24_t": "ドラッグ・幅の調整・エクスポートの言語",
+  "wn_ui24": "パネルはドラッグでき、端をドラッグして幅を変えられます。画像の下のバーも移動できます。ダイアログは右上の × で閉じ、タイトル横の ? で説明を表示。「統計 → エクスポート」で言語を選べ、グラフの点の大きさと色も変えられます。"
+ },
+ "ko": {
+  "c34_profile": "프로필",
+  "c34_tOocyst": "오시스트",
+  "c34_tEgg": "모기 알",
+  "c34_tColony": "집락",
+  "c34_tPlaque": "플라크",
+  "c34_tLearn": "자체 학습",
+  "c34_tLearnTip": "자체 학습: 이 프로젝트에서 ✓ 표시한 이미지로 이 기기에서 학습한 모델(먼저 아래에서 허용)",
+  "c34_tCustom": "사용자 지정",
+  "c34_tCustomTip": "사용자 지정: 간단한 점 검출(크기·밝기) 또는 클라우드 AI",
+  "c34_cardTip": "내장 AI 모델 “{model}”: 점은 현재 범주 “{cat}”에 들어갑니다(범주 목록에서 변경)",
+  "c13_h_aimodel": [
+   "위에서 셀 대상을 고르세요: 오시스트와 모기 알은 내장 AI 모델, 집락과 플라크는 임계값 방법, “자체 학습”은 ✓ 표시한 이미지로 배운 모델, “사용자 지정”은 간단한 점 검출입니다.",
+   "“이 이미지 세기”는 점을 현재 범주에 넣습니다. 다시 세면 이전 기계 점을 바꾸며 Ctrl+Z로 한 번에 되돌립니다.",
+   "“선택한 이미지 함께 세기”: 이미지나 폴더를 고르면 여러 장을 동시에 계산하고 순서대로 기록합니다.",
+   "오시스트: “주 중장만”이 기본으로 켜져 있습니다. 직접 그린 계수 영역이 있으면 그것을 우선합니다. 확실하지 않은 점은 표시하지 않습니다(정밀도 우선).",
+   "“더 보기”: 대상 크기(비우면 자동 측정), 개발자에게 보낼 학습 데이터 팩 내보내기."
+  ],
+  "c13_h_ai": [
+   "“사용자 지정”은 간단한 점 검출입니다. 프로필에서 크기와 밝기를 정하거나 클라우드 AI(본인 API 키)를 씁니다.",
+   "이미지 전체 또는 선택 영역(올가미 L)을 셉니다. 결과는 표시로 추가되며 Ctrl+Z로 한 번에 되돌립니다.",
+   "“확인”은 놓쳤거나 더 셌을 수 있는 점을 보여 줍니다.",
+   "오시스트, 모기 알, 집락, 플라크는 위에서 해당 대상을 고르면 더 정확합니다."
+  ],
+  "c13_h_learn": [
+   "“이 프로젝트로 학습 허용”을 체크하세요. 이후 다 센 이미지에 ✓ 하면 백그라운드에서 학습합니다.",
+   "“이 이미지 세기”는 현재 범주에서 배운 모델을 씁니다. 점을 확인하고 ✓ 하세요.",
+   "“누락 적게 ↔ 오검출 적게”: 왼쪽은 더 많이, 오른쪽은 확실한 점만.",
+   "모두 이 기기에서 처리하며 업로드하지 않습니다. “더 보기”에서 학습 데이터 팩을 내보낼 수 있습니다."
+  ],
+  "c34_impBySub": "하위 폴더별로 그룹 나누기 ({n}개 그룹)",
+  "c34_impBySubTip": "하위 폴더마다 폴더를 만들고(계층 유지) 그 안의 이미지 그룹 = 하위 폴더 이름. 통계와 내보내기가 바로 그룹별로 됩니다",
+  "c34_impGrouped": "하위 폴더별로 {n}개 그룹으로 나눴습니다: {g}",
+  "c34_group": "통계 그룹",
+  "c34_groupTip": "통계와 내보내기는 그룹별로 비교합니다. 비어 있으면 이미지가 있는 폴더가 그룹입니다. 하위 폴더가 있는 폴더를 가져오면 하위 폴더 이름으로 자동 분류합니다. 클릭하여 수정",
+  "c34_byFolder": "폴더",
+  "c34_sampleTip": "샘플 ID: 같은 샘플의 이미지는 평균을 낸 뒤 비교합니다. 비어 있음 = 이미지 한 장이 한 샘플. 클릭하여 수정",
+  "c34_sampleEach": "이미지별",
+  "c34_expLang": "내보내기 언어",
+  "c34_expLangUi": "화면과 같음 ({l})",
+  "c34_expLangTip": "Excel, CSV, 그래프, 보고서에서 프로그램이 쓰는 머리글과 설명이 이 언어로 나옵니다. 입력한 그룹 이름·카테고리 이름은 바뀌지 않습니다",
+  "c34_pts": "데이터 점",
+  "c34_ptSize": "크기(반지름)",
+  "c34_ptColor": "색",
+  "c34_pt_group": "그룹 색",
+  "c34_pt_black": "검정",
+  "c34_pt_gray": "회색",
+  "c34_pt_hollow": "속 빈 점",
+  "c34_pt_custom": "사용자 지정…",
+  "c34_colTip": "끌어서 너비 변경, 두 번 클릭하면 기본값",
+  "c34_sideTip": "클릭: 오른쪽 패널 숨기기 / 보이기(\\), 끌기: 너비 변경, 두 번 클릭: 기본 너비",
+  "c34_hudGrip": "끌어서 옮기기, 두 번 클릭하면 원래 위치",
+  "wn_ai24_t": "AI 계수: 먼저 무엇을 셀지 선택",
+  "wn_ai24": "학습 계수가 AI 계수에 합쳐졌습니다. 위에서 대상(오오시스트, 모기알, 콜로니, 플라크)을 고르면 아래에 설정과 「이 이미지 세기」가 있습니다.",
+  "wn_group24_t": "하위 폴더별 자동 그룹",
+  "wn_group24": "하위 폴더가 있는 폴더를 가져오면(창으로 끌어와도 됨) 하위 폴더마다 그룹이 되고 통계·Excel·CSV도 그룹별로 나옵니다. 여기 「통계 그룹」에서 이 이미지의 그룹을 보고 클릭해 바꿀 수 있습니다.",
+  "wn_ui24_t": "끌기, 너비 조정, 내보내기 언어",
+  "wn_ui24": "패널은 끌어서 옮기고 가장자리를 끌어 너비를 바꿀 수 있으며 이미지 아래 막대도 옮길 수 있습니다. 대화상자는 오른쪽 위 × 로 닫고 제목 옆 ? 로 설명을 봅니다. 「통계 → 내보내기」에서 언어를 고를 수 있고 그래프 점의 크기와 색도 바꿀 수 있습니다."
+ }
+};
+  for (const [lang, m] of Object.entries(add)) Object.assign(I18N[lang] || (I18N[lang] = {}), m);
+})();
+
+// ===== i18n-v20.js =====
+// ---------------------------------------------------------------------------
+// i18n-v20.js — v2.0：新功能导览（更新提示，给从 1.4.23 升级的用户）
+// （由脚本生成；繁體中文由简体经 OpenCC s2twp 转换）
+// ---------------------------------------------------------------------------
+(function () {
+  const add = {
+ "zh": {
+  "wn_v20_t": "Counting Helper 2.0",
+  "wn_v20": "这是一次大版本更新。接下来 4 步介绍主要变化：AI 计数先选对象、按子文件夹自动分组、导出更方便、界面更顺手。<br>你的项目和进度会自动接上，不需要做任何事。",
+  "wn_export20_t": "导出：按组、可选语言",
+  "wn_export20": "「数据统计 → 导出」可以选导出语言（与界面语言分开），Excel、CSV、图表、PDF 报告都用这个语言；汇总 CSV 按组排列。图表上的数据点不再跑进相邻的组，点的大小和颜色可以改。",
+  "wn_ui20_t": "界面更顺手",
+  "wn_ui20": "面板可以拖出来浮动、拖回两边停靠、拖边调宽；图片下方的浮动条也能拖（双击回原位）。对话框右上角 × 关闭。当前类别和它的颜色、形状设置合成一块磨砂板；窗口较窄时工具栏自动收起文字。安装的网页版标题栏颜色跟随深色 / 浅色主题。",
+  "wn_ui20_m": "对话框右上角 × 关闭。当前类别和它的颜色、形状设置合成一块磨砂板。浏览器顶部的颜色跟随深色 / 浅色主题。"
+ },
+ "zh-Hant": {
+  "wn_v20_t": "Counting Helper 2.0",
+  "wn_v20": "這是一次大版本更新。接下來 4 步介紹主要變化：AI 計數先選物件、按子資料夾自動分組、匯出更方便、介面更順手。<br>你的專案和進度會自動接上，不需要做任何事。",
+  "wn_export20_t": "匯出：按組、可選語言",
+  "wn_export20": "「資料統計 → 匯出」可以選匯出語言（與介面語言分開），Excel、CSV、圖表、PDF 報告都用這個語言；彙總 CSV 按組排列。圖表上的資料點不再跑進相鄰的組，點的大小和顏色可以改。",
+  "wn_ui20_t": "介面更順手",
+  "wn_ui20": "面板可以拖出來浮動、拖回兩邊停靠、拖邊調寬；圖片下方的浮動條也能拖（雙擊回原位）。對話方塊右上角 × 關閉。當前類別和它的顏色、形狀設定合成一塊磨砂板；視窗較窄時工具欄自動收起文字。安裝的網頁版標題欄顏色跟隨深色 / 淺色主題。",
+  "wn_ui20_m": "對話方塊右上角 × 關閉。當前類別和它的顏色、形狀設定合成一塊磨砂板。瀏覽器頂部的顏色跟隨深色 / 淺色主題。"
+ },
+ "en": {
+  "wn_v20_t": "Counting Helper 2.0",
+  "wn_v20": "This is a major update. The next 4 steps show what changed: AI counting starts by choosing what to count, folders with subfolders are grouped automatically, exporting is easier, and the interface is smoother.<br>Your projects and progress carry over automatically — nothing to do.",
+  "wn_export20_t": "Export by group, in your chosen language",
+  "wn_export20": "Statistics → Export lets you choose the export language, separate from the interface language; Excel, CSV, charts and the PDF report all use it. The summary CSV is sorted by group. Chart points no longer spill into the neighbouring group, and their size and colour can be changed.",
+  "wn_ui20_t": "A smoother interface",
+  "wn_ui20": "Panels can be dragged out to float, dropped back at either side to dock, and resized by their edge; the bar under the image can be moved too (double-click to reset). Dialogs close with × at the top right. The current category and its colour / shape settings form one frosted panel, and the toolbar folds its labels in narrow windows. The installed web app’s title bar follows the dark / light theme.",
+  "wn_ui20_m": "Dialogs close with × at the top right. The current category and its colour / shape settings form one frosted panel. The top of the browser follows the dark / light theme."
+ },
+ "es": {
+  "wn_v20_t": "Counting Helper 2.0",
+  "wn_v20": "Esta es una actualización importante. Los 4 pasos siguientes muestran los cambios: el conteo con IA empieza eligiendo qué contar, las carpetas con subcarpetas se agrupan automáticamente, exportar es más fácil y la interfaz es más cómoda.<br>Sus proyectos y su progreso se conservan automáticamente; no tiene que hacer nada.",
+  "wn_export20_t": "Exportar por grupo y en el idioma que elija",
+  "wn_export20": "En Estadísticas → Exportar puede elegir el idioma de exportación, independiente del idioma de la interfaz; Excel, CSV, gráficos y el informe PDF lo usan. El CSV resumen se ordena por grupo. Los puntos del gráfico ya no invaden el grupo vecino, y su tamaño y color se pueden cambiar.",
+  "wn_ui20_t": "Una interfaz más cómoda",
+  "wn_ui20": "Los paneles se pueden sacar para que floten, volver a acoplar a cualquier lado y ensanchar desde el borde; la barra bajo la imagen también se mueve (doble clic para restablecerla). Los diálogos se cierran con × arriba a la derecha. La categoría actual y sus ajustes de color y forma forman un solo panel esmerilado, y la barra de herramientas pliega sus etiquetas en ventanas estrechas. La barra de título de la aplicación web instalada sigue el tema oscuro / claro.",
+  "wn_ui20_m": "Los diálogos se cierran con × arriba a la derecha. La categoría actual y sus ajustes de color y forma forman un solo panel esmerilado. La parte superior del navegador sigue el tema oscuro / claro."
+ },
+ "pt": {
+  "wn_v20_t": "Counting Helper 2.0",
+  "wn_v20": "Esta é uma atualização importante. Os 4 passos seguintes mostram o que mudou: a contagem com IA começa por escolher o que contar, as pastas com subpastas são agrupadas automaticamente, exportar ficou mais fácil e a interface mais cómoda.<br>Os seus projetos e o seu progresso continuam automaticamente; não precisa de fazer nada.",
+  "wn_export20_t": "Exportar por grupo, no idioma que escolher",
+  "wn_export20": "Em Estatísticas → Exportar pode escolher o idioma de exportação, independente do idioma da interface; Excel, CSV, gráficos e o relatório PDF usam-no. O CSV de resumo é ordenado por grupo. Os pontos do gráfico já não invadem o grupo vizinho, e o tamanho e a cor podem ser alterados.",
+  "wn_ui20_t": "Uma interface mais cómoda",
+  "wn_ui20": "Os painéis podem ser arrastados para flutuar, voltar a encaixar em qualquer lado e alargados pela borda; a barra por baixo da imagem também se move (duplo clique para repor). Os diálogos fecham com × no canto superior direito. A categoria atual e as definições de cor e forma formam um só painel fosco, e a barra de ferramentas recolhe as etiquetas em janelas estreitas. A barra de título da aplicação web instalada segue o tema escuro / claro.",
+  "wn_ui20_m": "Os diálogos fecham com × no canto superior direito. A categoria atual e as definições de cor e forma formam um só painel fosco. O topo do navegador segue o tema escuro / claro."
+ },
+ "ja": {
+  "wn_v20_t": "Counting Helper 2.0",
+  "wn_v20": "大きなアップデートです。次の 4 ステップで主な変更を紹介します：AI カウントはまず数える対象を選ぶ、サブフォルダーのあるフォルダーは自動でグループ分け、エクスポートがより簡単に、操作がより快適に。<br>プロジェクトと進捗は自動で引き継がれます。何もする必要はありません。",
+  "wn_export20_t": "エクスポート：グループ別、言語も選べる",
+  "wn_export20": "「統計 → エクスポート」で画面の言語とは別にエクスポートの言語を選べます。Excel、CSV、グラフ、PDF レポートはこの言語になります。サマリー CSV はグループ順に並びます。グラフの点は隣のグループにはみ出さなくなり、点の大きさと色も変えられます。",
+  "wn_ui20_t": "操作がより快適に",
+  "wn_ui20": "パネルはドラッグして浮かせたり、左右に戻してドッキングしたり、端をドラッグして幅を変えたりできます。画像の下のバーも移動できます（ダブルクリックで元の位置）。ダイアログは右上の × で閉じます。現在のカテゴリーと色・形の設定は 1 枚のすりガラス風パネルになり、狭いウィンドウではツールバーの文字が自動で省略されます。インストールした Web 版のタイトルバーの色はダーク / ライトのテーマに合わせて変わります。",
+  "wn_ui20_m": "ダイアログは右上の × で閉じます。現在のカテゴリーと色・形の設定は 1 枚のすりガラス風パネルになりました。ブラウザー上部の色はダーク / ライトのテーマに合わせて変わります。"
+ },
+ "ko": {
+  "wn_v20_t": "Counting Helper 2.0",
+  "wn_v20": "큰 업데이트입니다. 다음 4단계에서 주요 변경 사항을 소개합니다: AI 계수는 먼저 셀 대상을 고르고, 하위 폴더가 있는 폴더는 자동으로 그룹이 나뉘며, 내보내기가 쉬워지고, 화면 조작이 더 편해졌습니다.<br>프로젝트와 진행 상황은 자동으로 이어집니다. 따로 할 일은 없습니다.",
+  "wn_export20_t": "내보내기: 그룹별, 원하는 언어로",
+  "wn_export20": "「통계 → 내보내기」에서 화면 언어와 별도로 내보내기 언어를 고를 수 있습니다. Excel, CSV, 그래프, PDF 보고서가 이 언어를 씁니다. 요약 CSV는 그룹 순으로 정렬됩니다. 그래프의 점이 이웃 그룹으로 넘어가지 않으며, 점의 크기와 색을 바꿀 수 있습니다.",
+  "wn_ui20_t": "더 편해진 화면",
+  "wn_ui20": "패널을 끌어내 띄우거나 양쪽으로 다시 붙이고, 가장자리를 끌어 너비를 바꿀 수 있습니다. 이미지 아래 막대도 옮길 수 있습니다(더블클릭하면 원위치). 대화상자는 오른쪽 위 × 로 닫습니다. 현재 범주와 색·모양 설정이 하나의 반투명 유리 패널로 합쳐졌고, 창이 좁으면 도구 모음의 글자가 자동으로 접힙니다. 설치한 웹 앱의 제목 표시줄 색이 어두운 / 밝은 테마를 따릅니다.",
+  "wn_ui20_m": "대화상자는 오른쪽 위 × 로 닫습니다. 현재 범주와 색·모양 설정이 하나의 반투명 유리 패널로 합쳐졌습니다. 브라우저 위쪽 색이 어두운 / 밝은 테마를 따릅니다."
+ }
+};
+  for (const [lang, m] of Object.entries(add)) Object.assign(I18N[lang] || (I18N[lang] = {}), m);
+})();
+
 // ===== util.js =====
 // ---------------------------------------------------------------------------
 // util.js — 通用工具函数
@@ -18752,10 +19385,14 @@ const TOUR_STEPS = [
 ];
 
 // v1.4.14：版本更新后第一次打开时，用同样的箭头引导展示新功能（「新功能导览」）；新用户先看普通教程
-const WHATSNEW_VER = '1.4.23';
+// v2.0（公开发布，用户：要有更新提示）：给从公开网页版 1.4.23 升级的用户，先一步总览，再逐项介绍 1.4.23.1–1.4.24.2 的变化
+const WHATSNEW_VER = '2.0';
 const WHATSNEW_STEPS = [
-  { key: 'hello23', emoji: '⚡' },
-  { key: 'panel23', emoji: '☰', target: ['#catList', '#panel'] }
+  { key: 'v20', emoji: '🎉' },
+  { key: 'ai24', emoji: '✨', target: ['#aiTargets', '#aiPanel'] },
+  { key: 'group24', emoji: '📁', target: ['#imgInfoMini', '#folderPanel'] },
+  { key: 'export20', emoji: '📊', target: ['#btnStats'] },
+  { key: 'ui20', emoji: '↔' }
 ];
 const tour = { i: -1, el: null, ring: null, card: null, target: null, steps: TOUR_STEPS, wn: false };
 
@@ -18928,10 +19565,83 @@ function initTour() {
 // - 顺序：默认按选择的先后（多次选择依次追加）；也可按文件名 / 修改时间排序，或用 ◀ ▶ 逐张调整。
 //   导入时按列表顺序逐张处理并编号（A-01、A-02…），不会因为读取快慢而打乱。
 // - 导入到：当前文件夹、已有文件夹或新建文件夹；整个文件夹导入时可按子文件夹分别建立
+// - v1.4.24（用户要求）：导入含子文件夹的文件夹时默认「按子文件夹分组」：保持文件夹层级，子文件夹里的图片
+//   组 = 子文件夹名（多层用“ / ”连接），数据统计与导出直接按组。也适用于「打开文件夹」和把文件夹拖进窗口。
 // 项目文件（.mark.zip / .json）仍用「打开」。
 // ---------------------------------------------------------------------------
 const importer = { items: [], seq: 0, order: 'pick', useGroups: false, useSamples: false };   // 文件名建议默认不勾选（手动为默认）
 const IMG_EXT = /\.(png|jpe?g|bmp|gif|webp|tiff?|czi|heic|heif)$/i;
+const DIR_IMG = /\.(png|jpe?g|bmp|gif|webp|tiff?|czi)$/i;   // 整个文件夹读取时只收能直接读的格式
+
+// v1.4.24：文件在所选文件夹中的相对路径（“根/子/…/文件名”）。<input webkitdirectory> 的文件自带 webkitRelativePath；
+// 目录 API（showDirectoryPicker）和拖进来的文件夹没有，记在 f.ctRel 上
+const relPathOf = (f) => (f && (f.ctRel || f.webkitRelativePath)) || '';
+const hiddenPath = (rel) => rel.split('/').slice(0, -1).some(p => p.startsWith('.') || p === '__MACOSX');
+
+// 递归读取目录 API 的文件夹句柄：返回图片文件（ctRel = 文件夹名/子文件夹/…/文件名）；跳过隐藏文件夹，最多 8 层
+async function filesFromDirHandle(dir, prefix, depth) {
+  const out = [];
+  prefix = prefix || dir.name;
+  depth = depth || 0;
+  for await (const [n, h] of dir.entries()) {
+    if (n.startsWith('.') || n === '__MACOSX') continue;
+    if (h.kind === 'file') { if (DIR_IMG.test(n)) { const f = await h.getFile(); f.ctRel = prefix + '/' + n; out.push(f); } }
+    else if (h.kind === 'directory' && depth < 8) out.push(...await filesFromDirHandle(h, prefix + '/' + n, depth + 1));
+  }
+  return out;
+}
+// 拖进窗口的文件 / 文件夹（DataTransferItem.webkitGetAsEntry）：递归读取，文件夹里的文件记下相对路径
+async function filesFromEntries(entries) {
+  const out = [];
+  const walk = async (en, depth) => {
+    if (en.isFile) {
+      const f = await new Promise((res) => en.file(res, () => res(null)));
+      if (f && (depth === 0 || DIR_IMG.test(f.name))) { if (depth) f.ctRel = en.fullPath.replace(/^\//, ''); out.push(f); }
+    } else if (en.isDirectory && depth < 9 && !en.name.startsWith('.') && en.name !== '__MACOSX') {
+      const rd = en.createReader(), kids = [];
+      for (;;) { const b = await new Promise((res) => rd.readEntries(res, () => res([]))); if (!b.length) break; kids.push(...b); }   // readEntries 每次最多给 100 个
+      kids.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+      for (const k of kids) await walk(k, depth + 1);
+    }
+  };
+  for (const en of entries) await walk(en, 0);
+  return out;
+}
+
+// 按文件夹层级导入：list = [{ file, dirs: ['根', '子', …] }]（按此顺序）；在 parentId 下建「根」（重名时加 _2…），
+// 子文件夹建在里面；子文件夹里的图片组 = dirs[1..] 用“ / ”连接，根目录下的图片组不填（= 文件夹名）。返回新建的条目
+async function importTree(list, parentId) {
+  ensureWorkspace();
+  const made = [], cache = new Map(), groups = new Set();
+  const used = new Set(state.ws.folders.filter(f => (f.parentId || null) === (parentId || null)).map(f => f.name));
+  const folderFor = (dirs) => {
+    const key = dirs.join('/');
+    if (cache.has(key)) return cache.get(key);
+    let f;
+    if (dirs.length <= 1) {
+      const base = dirs[0] || nextFolderName();
+      let name = base, k = 2;
+      while (used.has(name)) name = `${base}_${k++}`;
+      used.add(name);
+      f = addFolder(name, parentId);
+    } else f = addFolder(dirs[dirs.length - 1], folderFor(dirs.slice(0, -1)).id);
+    cache.set(key, f);
+    return f;
+  };
+  const batches = new Map();   // 每个文件夹一批，文件夹按第一次出现的顺序，批内保持顺序
+  for (const it of list) { const k = it.dirs.join('/'); if (!batches.has(k)) batches.set(k, { dirs: it.dirs, files: [] }); batches.get(k).files.push(it.file); }
+  for (const { dirs, files } of batches.values()) {
+    state.ws.activeFolderId = folderFor(dirs).id;
+    const es = await addImageFiles(files, { keepOrder: true }) || [];
+    if (dirs.length > 1) { const g = dirs.slice(1).join(' / '); groups.add(g); es.forEach(e => setInfo(e, 'group', g)); }
+    made.push(...es);
+  }
+  if (made.length) { state.ws.activeFolderId = made[0].folderId; if (state.activeId !== made[0].id) await activateImage(made[0].id); }
+  onWorkspaceChanged();
+  if (groups.size) setTimeout(() => toast(t('c34_impGrouped', { n: groups.size, g: [...groups].slice(0, 4).join('、') + (groups.size > 4 ? '…' : '') }), 6000), 500);
+  return made;
+}
+const treeItem = (f, fallbackRoot) => { const p = (relPathOf(f) || ((fallbackRoot ? fallbackRoot + '/' : '') + f.name)).split('/'); return { file: f, dirs: p.slice(0, -1) }; };
 
 function openImporter(files) {
   importerClear();
@@ -18955,10 +19665,10 @@ function importerAdd(files) {
   for (const f of files) {
     const isImg = (f.type && f.type.startsWith('image/')) || IMG_EXT.test(f.name);
     if (!isImg) { skipped++; continue; }
-    const rel = f.webkitRelativePath || '';
+    const rel = relPathOf(f);
     if (importer.items.some(it => it.file.name === f.name && it.file.size === f.size && it.rel === rel)) continue;
     const parts = rel.split('/');
-    importer.items.push({ id: ++importer.seq, file: f, rel, sub: parts.length > 2 ? parts.slice(1, -1).join('/') : (parts.length === 2 ? parts[0] : ''),
+    importer.items.push({ id: ++importer.seq, file: f, rel, root: parts.length >= 2 ? parts[0] : '', sub: parts.length > 2 ? parts.slice(1, -1).join('/') : (parts.length === 2 ? parts[0] : ''),
       url: /\.(tiff?|czi)$/i.test(f.name) ? null : URL.createObjectURL(f), on: true });
   }
   applyImportOrder();
@@ -18991,6 +19701,7 @@ function renderImporter() {
   const ws = state.ws, folders = ws ? ws.folders : [];
   const cur = activeFolder();
   const subs = Array.from(new Set(items.filter(it => it.on && it.sub).map(it => it.sub)));
+  const roots = new Set(sel.map(it => it.root)), oneRoot = roots.size === 1 ? [...roots][0] : '';   // v1.4.24：选了一个文件夹 → 默认新建同名文件夹
   const canDir = 'webkitdirectory' in document.createElement('input') && !isMobile();
   const prev = { target: $('#impTarget') ? $('#impTarget').value : null, name: $('#impNewName') ? $('#impNewName').value : null, bySub: $('#impBySub') ? $('#impBySub').checked : true };
   body.innerHTML = `
@@ -19012,17 +19723,21 @@ function renderImporter() {
       <span class="imp-name">${escapeHtml(it.file.name)}</span><span class="imp-size muted">${fmtSize(it.file.size)}${it.sub ? ' · ' + escapeHtml(it.sub) : ''}</span></label>`).join('')}</div>
     <div class="imp-target">
       <label>${escapeHtml(t('impTo'))}<select id="impTarget">
-        ${folders.map(f => `<option value="${f.id}"${cur && f.id === cur.id ? ' selected' : ''}>${escapeHtml(folderPath(f))} (${f.imageIds.length})</option>`).join('')}
-        <option value="__new"${!folders.length ? ' selected' : ''}>＋ ${escapeHtml(t('impNewFolder'))}</option></select></label>
-      <input id="impNewName" placeholder="${escapeHtml(t('impNewName'))}" value="${escapeHtml(ws ? nextFolderName() : letterName(0))}">
-      ${subs.length > 1 ? `<label class="check small"><input type="checkbox" id="impBySub" checked> <span>${escapeHtml(t('impBySub', { n: subs.length }))}</span></label>` : ''}
+        ${folders.map(f => `<option value="${f.id}"${cur && f.id === cur.id && !oneRoot ? ' selected' : ''}>${escapeHtml(folderPath(f))} (${f.imageIds.length})</option>`).join('')}
+        <option value="__new"${!folders.length || oneRoot ? ' selected' : ''}>＋ ${escapeHtml(t('impNewFolder'))}</option></select></label>
+      <input id="impNewName" placeholder="${escapeHtml(t('impNewName'))}" value="${escapeHtml(oneRoot || (ws ? nextFolderName() : letterName(0)))}">
+      ${subs.length > 1 ? `<label class="check small imp-bysub" title="${escapeHtml(t('c34_impBySubTip'))}"><input type="checkbox" id="impBySub" checked> <span>${escapeHtml(t('c34_impBySub', { n: subs.length }))}</span></label>` : ''}
     </div>${suggestBlock(sel)}` : `<div class="imp-empty muted">${escapeHtml(t('impNone'))}</div>`}`;
   $('#importGo').disabled = !sel.length;
   $('#importGo').textContent = t('impGo', { n: sel.length });
   if (prev.target && $('#impTarget') && $(`#impTarget option[value="${prev.target}"]`)) $('#impTarget').value = prev.target;
   if (prev.name !== null && $('#impNewName')) $('#impNewName').value = prev.name;
   if ($('#impBySub')) $('#impBySub').checked = prev.bySub;
-  const syncName = () => { if ($('#impNewName')) $('#impNewName').hidden = $('#impTarget').value !== '__new' || ($('#impBySub') && $('#impBySub').checked); };
+  const syncName = () => {
+    const by = !!($('#impBySub') && $('#impBySub').checked);
+    if ($('#impNewName')) $('#impNewName').hidden = $('#impTarget').value !== '__new' || by;
+    $('#impTarget').disabled = by;   // 按子文件夹分组时建在当前位置，不用选目标
+  };
   if ($('#impTarget')) { $('#impTarget').addEventListener('change', syncName); syncName(); }
   if ($('#impBySub')) $('#impBySub').addEventListener('change', syncName);
   if ($('#impUseGroups')) $('#impUseGroups').addEventListener('change', (e) => { importer.useGroups = e.target.checked; renderImporter(); });
@@ -19064,26 +19779,37 @@ async function importerGo() {
   const useG = !!(S && S.okGroups && importer.useGroups), useS = !!(S && S.okSamples && importer.useSamples);
   const sugOf = new Map(sel.map((it, k) => [it, S ? S.per[k] : null]));
   const bySub = !useG && $('#impBySub') && $('#impBySub').checked;
-  // 分组：按子文件夹 → 各自新建文件夹；否则全部放进目标文件夹
-  const groups = new Map();
-  for (const it of sel) {
-    const key = useG ? sugOf.get(it).group : bySub ? (it.sub || $('#impNewName').value.trim() || (state.ws ? nextFolderName() : letterName(0))) : '';
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(it);
-  }
+  const newName = ($('#impNewName').value || '').trim();
   $('#importDialog').close();
   ensureWorkspace();
   let n = 0, firstMade = null;
   const parentId = newFolderParent();   // v1.4.11.1：新文件夹与当前文件夹同级
-  for (const [key, its] of groups) {
-    if (bySub || useG) addFolder(key, parentId);
-    else if (target === '__new') addFolder($('#impNewName').value.trim() || (state.ws ? nextFolderName() : letterName(0)), parentId);
-    else state.ws.activeFolderId = target;
-    const made = await addImageFiles(its.map(it => it.file), { keepOrder: true }) || [];   // 按列表顺序逐张导入、编号
-    if (!firstMade && made.length) firstMade = made[0];
-    // 文件名建议的样本 ID（读取失败的文件不会产生条目：按文件名对应）
-    if (useS) made.forEach(e => { const it = its.find(x => x.file.name === e.doc.image.name); if (it && sugOf.get(it)) setInfo(e, 'sample', sugOf.get(it).sample); });
-    n += its.length;
+  // v1.4.24：选的是整个文件夹 → 放在顶层（当前文件夹是只装子文件夹的空容器时放在它里面）
+  const a = activeFolder(), treeParent = a && folderHasChildren(a) && !a.imageIds.length ? a.id : null;
+  const wholeDir = sel.every(it => it.root) && new Set(sel.map(it => it.root)).size === 1;
+  if (bySub) {   // v1.4.24：保持文件夹层级；子文件夹里的图片组 = 子文件夹名
+    const made = await importTree(sel.map(it => (it.rel ? treeItem(it.file) : { file: it.file, dirs: [newName || nextFolderName()] })), treeParent);
+    firstMade = made[0] || null;
+    if (useS) made.forEach(e => { const it = sel.find(x => x.file.name === e.doc.image.name); if (it && sugOf.get(it)) setInfo(e, 'sample', sugOf.get(it).sample); });
+    n = sel.length;
+  } else {
+    // 文件名建议分组 → 各自新建文件夹；否则全部放进目标文件夹
+    const groups = new Map();
+    for (const it of sel) {
+      const key = useG ? sugOf.get(it).group : '';
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(it);
+    }
+    for (const [key, its] of groups) {
+      if (useG) addFolder(key, parentId);
+      else if (target === '__new') addFolder(newName || (state.ws ? nextFolderName() : letterName(0)), wholeDir ? treeParent : parentId);
+      else state.ws.activeFolderId = target;
+      const made = await addImageFiles(its.map(it => it.file), { keepOrder: true }) || [];   // 按列表顺序逐张导入、编号
+      if (!firstMade && made.length) firstMade = made[0];
+      // 文件名建议的样本 ID（读取失败的文件不会产生条目：按文件名对应）
+      if (useS) made.forEach(e => { const it = its.find(x => x.file.name === e.doc.image.name); if (it && sugOf.get(it)) setInfo(e, 'sample', sugOf.get(it).sample); });
+      n += its.length;
+    }
   }
   // 分组导入时打开第一组的第一张（v1.4.9.7：以前停在最后一组）
   if (firstMade && state.activeId !== firstMade.id) await activateImage(firstMade.id);
@@ -21017,7 +21743,7 @@ function initStackBar() {
 // 命令是纯数据（可序列化为 JSON），随项目文件一起保存，重新打开项目后仍可撤回。
 // 坐标单位：图片原始像素。尺寸单位："u" = max(图宽, 图高)/1000 像素。
 // ---------------------------------------------------------------------------
-const APP_VERSION = '1.4.23';
+const APP_VERSION = '2.0';
 const FORMAT_ID = 'counting-tool-project';          // v1.0：单张图片的 .mark.json
 const WS_FORMAT_ID = 'counting-tool-workspace';     // v1.1 起：多图项目 .mark.zip
 const WS_FORMAT_VERSION = 5;   // v1.3：图形对象 shape、标记单独大小 mw/mh、图层顺序、锁定
@@ -27001,52 +27727,47 @@ function initProcTab() {
   $('#prSync').addEventListener('click', () => { const n = syncDocPropToFolder('proc'); toast(t('syncedN', { n })); });
   $$('input[type=number]', root).forEach(el => el.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) e.stopPropagation(); }));
 }
-// AI 面板：顶部切换「AI 计数 / 阈值计数（非 AI）」
+// AI 面板：顶部一排「计数对象」（v1.4.24 起代替「AI 计数 / 学习计数」标签页）
 function initAiAutoCountSwitch() {
   const body = $('#aiPanel .ai-body');
-  if (!body || $('#aiModeSwitch')) return;
+  if (!body || $('#aiTargets')) return;
   const sw = document.createElement('div');
-  sw.id = 'aiModeSwitch';
-  sw.className = 'tabs ai-mode';
-  sw.innerHTML = `<button type="button" data-aimode="ai">${escapeHtml(t('c9_modeAi'))}</button><button type="button" data-aimode="learn">${escapeHtml(t('c16_modeLearn'))}</button>`;
+  sw.id = 'aiTargets';
+  sw.className = 'ai-targets';
+  sw.setAttribute('role', 'group');
   body.prepend(sw);
   const host = document.createElement('div');
   host.id = 'acHostAi';
   body.appendChild(host);
-  const lhost = document.createElement('div');   // v1.4.11：学习计数
+  const lhost = document.createElement('div');   // 内置模型 / 自学：大块界面（learn.js）
   lhost.id = 'lcHost';
   lhost.hidden = true;
   body.appendChild(lhost);
-  sw.addEventListener('click', (e) => { const b = e.target.closest('[data-aimode]'); if (!b) return; prefs.set('aiMode', b.dataset.aimode); syncAiMode(); });
+  sw.addEventListener('click', (e) => { const b = e.target.closest('[data-target]'); if (b) setAiTarget(b.dataset.target); });
   syncAiMode();
 }
 function syncAiMode() {
   const body = $('#aiPanel .ai-body');
   if (!body) return;
-  // v1.4.15：「阈值计数」标签页并入 AI 计数的「目标」（菌落 / 噬斑）；旧偏好 threshold → AI 计数 + 菌落
-  let mode = prefs.get('aiMode', 'ai');
-  if (mode === 'threshold') { mode = 'ai'; prefs.set('aiMode', 'ai'); if (!prefs.get('ai.target', null)) prefs.set('ai.target', 't:colony'); }
-  if (typeof fillProfileSelect === 'function' && $('#aiProfile')) fillProfileSelect();
-  const tg = mode === 'ai' && typeof aiTarget === 'function' ? aiTarget() : null;
-  $$('#aiModeSwitch [data-aimode]').forEach(b => { b.classList.toggle('active', b.dataset.aimode === mode); b.textContent = t(b.dataset.aimode === 'ai' ? 'c9_modeAi' : 'c16_modeLearn'); });
-  const keep = (ch) => ch.id === 'aiStatus' || ch.contains($('#aiProfile')) || (tg && tg.startsWith('m:') && ch.classList.contains('ai-actions'));
+  const tg = aiTarget(), kind = tg[0];   // m 内置模型 / t 阈值 / l 自学 / g 自定义
+  renderAiTargets();
+  if (kind === 'g' && $('#aiProfile') && $('#aiProfile').options.length !== ai.profiles.length) fillProfileSelect();
+  // 「自定义」= 原 AI 计数（简单斑点检测 / 云端）的全部控件；其他对象只显示自己的界面
   Array.from(body.children).forEach(ch => {
-    if (ch.id === 'aiModeSwitch' || ch.id === 'acHostAi' || ch.id === 'lcHost') return;
-    ch.classList.toggle('ac-hidden', mode !== 'ai' || (!!tg && !keep(ch)));
+    if (ch.id === 'aiTargets' || ch.id === 'acHostAi' || ch.id === 'lcHost') return;
+    ch.classList.toggle('ac-hidden', kind !== 'g');
   });
-  ['#aiProfNew', '#aiProfDel'].forEach(sel => { const el = $(sel); if (el) el.hidden = !!tg; });
-  const vb = $('#aiVerify'); if (vb) vb.hidden = !!tg;
-  const host = $('#acHostAi');
-  host.hidden = !(tg && tg.startsWith('t:'));
+  const bb = $('#aiBatch'); if (bb) bb.hidden = true;   // 斑点检测没有批量；模型 / 自学用大块界面里的「选图片一起数」
+  $('#acHostAi').hidden = kind !== 't';
   const lhost = $('#lcHost');
   if (lhost) {
-    lhost.hidden = mode !== 'learn';
+    lhost.hidden = !(kind === 'm' || kind === 'l');
     // 换语言后重建（文字都在生成的 HTML 中）
-    if (mode === 'learn' && (!lhost.firstChild || lhost.dataset.lang !== LANG) && !lc.busy) { learnHostInit(lhost); lhost.dataset.lang = LANG; }
-    else if (mode === 'learn') refreshLearnUI();
+    if (!lhost.hidden && (!lhost.firstChild || lhost.dataset.lang !== LANG) && !lc.busy) { learnHostInit(lhost); lhost.dataset.lang = LANG; }
+    else if (!lhost.hidden) renderLearnUI();
   }
   if (typeof refreshOpHelp === 'function') refreshOpHelp('aiPanel');
-  if (tg && tg.startsWith('t:')) { updateAutoCountUI(); scheduleAutoCount(); }
+  if (kind === 't') { updateAutoCountUI(); scheduleAutoCount(); }
   requestRender();
 }
 // 切换图片 / 文档变化时
@@ -28923,7 +29644,7 @@ function safeFileName(s) {
 }
 
 function projectFileName() {
-  const names = state.ws ? state.ws.folders.map(f => f.name) : [];
+  const names = state.ws ? state.ws.folders.filter(f => !f.parentId).map(f => f.name) : [];   // v1.4.24：只用顶层文件夹名（子文件夹多时名字太长）
   return safeFileName(names.join('_').slice(0, 60) || 'project') + '.mark.zip';
 }
 
@@ -28950,7 +29671,7 @@ async function buildProjectFiles() {
     files.push({ name: assetFileName(a), data: new Uint8Array(await a.blob.arrayBuffer()) });
   }
   files.unshift({ name: 'project.json', data: enc.encode(JSON.stringify(serializeWorkspace())) });
-  try { files.push({ name: PROJECT_SUMMARY_CSV, data: enc.encode(toCsv(summaryRows())) }); } catch (e) { console.warn(e); }
+  try { files.push({ name: PROJECT_SUMMARY_CSV, data: enc.encode(toCsv(inExportLang(summaryRows))) }); } catch (e) { console.warn(e); }
   return files;
 }
 const PROJECT_SUMMARY_CSV = 'counts_summary.csv';
@@ -29089,20 +29810,26 @@ async function exportCsv() {
 
 const fmt = (v, d) => (Number.isFinite(v) ? v.toFixed(d) : '');
 
+// v1.4.24（用户：导出时自动分好组）：每张图一行，带统计分组（groupOf：填写的组，没填 = 文件夹路径）与样本 ID，
+// 按组排列（组的顺序 = 第一次出现的顺序，组内保持原顺序）；下面的均值 / SD 按组算（以前按文件夹）
 function summaryRows() {
   const S = computeSummary();
   const catNames = S.cats.map(c => c.name);
-  const rows = [['folder', 'image', 'original_file', 'done', ...catNames, 'total']];
-  S.rows.forEach(r => rows.push([r.folder ? folderPath(r.folder) : '', r.name, r.entry.doc.image.name, r.entry.done ? 'yes' : '',
-    ...S.cats.map(c => r.counts[c.id]), r.total]));
+  const rows = [['folder', 'group', 'sample', 'image', 'original_file', 'done', ...catNames, 'total']];
+  const gNames = [];
+  S.rows.forEach(r => { r.group = groupOf(r.entry); if (!gNames.includes(r.group)) gNames.push(r.group); });
+  const byG = gNames.map(name => ({ name, rows: S.rows.filter(r => r.group === name) }));
+  byG.forEach(g => g.rows.forEach(r => rows.push([r.folder ? folderPath(r.folder) : '', r.group, String(infoOf(r.entry).sample || ''), r.name, r.entry.doc.image.name, r.entry.done ? 'yes' : '',
+    ...S.cats.map(c => r.counts[c.id]), r.total])));
   rows.push([]);
-  rows.push(['group', 'statistic', 'n_images', '', ...catNames, 'total']);
-  const add = (label, st) => {
-    rows.push([label, 'mean', st.n, '', ...S.cats.map(c => fmt(st.mean[c.id], 2)), fmt(st.mean.total, 2)]);
-    rows.push([label, 'sd (n-1)', st.n, '', ...S.cats.map(c => fmt(st.sd[c.id], 2)), fmt(st.sd.total, 2)]);
+  rows.push(['group', 'statistic', 'n_images', '', '', '', ...catNames, 'total']);
+  const add = (label, sub) => {
+    const v = (id) => sub.map(r => (id === 'total' ? r.total : r.counts[id]));
+    rows.push([label, 'mean', sub.length, '', '', '', ...S.cats.map(c => fmt(mean(v(c.id)), 2)), fmt(mean(v('total')), 2)]);
+    rows.push([label, 'sd (n-1)', sub.length, '', '', '', ...S.cats.map(c => fmt(sd(v(c.id)), 2)), fmt(sd(v('total')), 2)]);
   };
-  S.groups.forEach(g => add(folderPath(g.folder), g.stats));
-  add(t('allImages'), S.overall);
+  byG.forEach(g => add(g.name, g.rows));
+  add(t('allImages'), S.rows);
   // 比例尺（每张图的像素大小）
   const cal = orderedEntries().filter(e => scaleOf(e.doc));
   if (cal.length) {
@@ -29118,7 +29845,7 @@ function summaryRows() {
 
 async function exportSummaryCsv() {
   if (!state.ws) return;
-  const blob = new Blob([toCsv(summaryRows())], { type: 'text/csv;charset=utf-8' });
+  const blob = new Blob([toCsv(inExportLang(summaryRows))], { type: 'text/csv;charset=utf-8' });
   const name = projectFileName().replace(/\.mark\.zip$/, '') + '_summary.csv';
   const r = await saveBlobAs(blob, name, { description: 'CSV', accept: { 'text/csv': ['.csv'] } });
   if (r) toast(t('exportedToast', { name: r.name }));
@@ -29154,7 +29881,7 @@ async function exportAll() {
         releaseEntryBitmap(eb);
       }
     }
-    files.push({ name: 'summary.csv', data: enc.encode(toCsv(summaryRows())) });
+    files.push({ name: 'summary.csv', data: enc.encode(toCsv(inExportLang(summaryRows))) });
     // v1.4.9.8：GraphPad Prism 文件与每张图的 ImageJ Cell Counter 标记
     files.push({ name: 'prism.pzfx', data: enc.encode(pzfxXml(prismTables())) });
     for (const e of entries.filter(x => !isTallyEntry(x))) {
@@ -30846,7 +31573,7 @@ function plateSheet(kind, { CNT, rowOf, colOf, SEC }) {
 async function exportStatsXlsx() {
   if (!state.ws || !orderedEntries().length) { toast(t('noImagesYet')); return; }
   commitTextEditor();
-  const blob = makeXlsx(statsWorkbookSheets());
+  const blob = makeXlsx(inExportLang(statsWorkbookSheets));   // v1.4.24：导出语言
   const name = projectFileName().replace(/\.mark\.zip$/, '') + '_' + formatTime(new Date()).slice(0, 10) + '.xlsx';
   const r = await saveBlobAs(blob, name, { description: 'Excel', accept: { [XLSX_MIME]: ['.xlsx'] } });
   if (r) toast(t('exportedToast', { name: r.name }));
@@ -31223,6 +31950,29 @@ function renderConc() {
   }));
 }
 
+// ---- v1.4.24（用户要求）：数据表 / 导出的语言可以与界面不同 ------------------------------------------
+// 偏好 exportLang（'' = 跟界面）。只影响导出内容中程序写的表头、说明、图表文字；组名、类别名等用户输入的文字不变。
+// t() 读全局 LANG：inExportLang 只在同步函数里临时切换，返回前恢复（异步的报告见 report.js）
+const EXPORT_LANGS = ['zh', 'zh-Hant', 'en', 'es', 'pt', 'ja', 'ko'];
+function exportLang() { const v = prefs.get('exportLang', ''); return EXPORT_LANGS.includes(v) ? v : ''; }
+function inExportLang(fn) {
+  const x = exportLang(), L0 = LANG;
+  if (!x || x === L0) return fn();
+  LANG = x;
+  try { return fn(); } finally { LANG = L0; }
+}
+const methodsLangDefault = () => (/^zh/.test(exportLang() || LANG) ? 'zh' : 'en');   // 方法学描述只有中文 / 英文
+function exportLangSelect(id) {
+  const names = Array.from(($('#langSelect') || { options: [] }).options).map(o => [o.value, o.textContent]);
+  const cur = exportLang(), uiName = (names.find(n => n[0] === LANG) || [LANG, LANG])[1];
+  return `<label class="exp-lang" title="${escapeHtml(t('c34_expLangTip'))}">${escapeHtml(t('c34_expLang'))} <select id="${id}" data-explang>
+    <option value=""${cur ? '' : ' selected'}>${escapeHtml(t('c34_expLangUi', { l: uiName }))}</option>
+    ${names.map(([v, n]) => `<option value="${v}"${cur === v ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label>`;
+}
+function bindExportLang(root) {
+  $$('[data-explang]', root).forEach(sel => sel.addEventListener('change', () => { prefs.set('exportLang', sel.value); renderStats(); }));
+}
+
 function renderExportOpts() {
   const cfg = stats4Cfg();   // 含 v1.4.9.4 的默认值（methods 默认开启），复选框与实际导出一致
   const hasRoi = orderedEntries().some(e => roisOf(e.doc).length);
@@ -31230,6 +31980,7 @@ function renderExportOpts() {
   const item = (key, label, note) => `<label class="check"><input type="checkbox" data-cfg="${key}"${cfg[key] ? ' checked' : ''}> <span>${escapeHtml(label)}</span>${note ? ` <span class="muted small">${escapeHtml(note)}</span>` : ''}</label>`;
   $('#statsExportPage').innerHTML = `
     <p class="muted small">${escapeHtml(t('exportIntro'))}</p>
+    <div class="exp-lang-row">${exportLangSelect('expLang')}<span class="muted small">${escapeHtml(t('c34_expLangTip'))}</span></div>
     <label class="check"><input type="checkbox" checked disabled> <span>${escapeHtml(t('xlsxCounts'))}</span> <span class="muted small">${escapeHtml(t('sheetCountsNote'))}</span></label>
     ${item('statsSheet', t('xlsxStats'), t('sheetStatsNote'))}
     ${item('chart', t('optChart'), t('optChartNote'))}
@@ -31250,6 +32001,7 @@ function renderExportOpts() {
     ${renderAliasEditor()}`;
   $('#statsExportBtn').addEventListener('click', exportStatsXlsx);
   $('#statsReportBtn').addEventListener('click', openReportDialog);
+  bindExportLang($('#statsExportPage'));
   bindAliasEditor();
 }
 
@@ -31322,7 +32074,8 @@ const STATS4_DEFAULTS = {
   countCfg: { mode: 'count', family: 'auto', cat: 'total', pos: null, den: 'total' },
   chartCfg: { type: 'dot', err: 'sd', cat: 'total', brackets: true, showNs: true, title: '', ylab: '', xlab: '', font: 13,
     yscale: 'linear', ymin: '', ymax: '', ystep: '', brk: false, brkFrom: '', brkTo: '', plotH: 300, groupW: 90,
-    center: 'mean', posOnly: false, pieD: 110 },   // v1.4.19：中心值（均值 / 中位数）、只算 >0 的样本、感染率圈图直径
+    center: 'mean', posOnly: false, pieD: 110,     // v1.4.19：中心值（均值 / 中位数）、只算 >0 的样本、感染率圈图直径
+    ptR: 4, ptStyle: 'group', ptCol: '#222222' },  // v1.4.24：数据点半径（px）、颜色（跟组 / 黑 / 灰 / 空心 / 自定义）
   countm: false, methods: true, prev: false
 };
 function stats4Cfg() {
@@ -31613,7 +32366,7 @@ function renderCompare() {
   const blocks = A.keys.map(key => compareBlock(A, key)).join('');
   page.innerHTML = moduleToggle('compare', t('inclCompare')) + unitBanner + chooser + bar +
     (cfg.testType ? `<div class="btn-row c4-copy"><button id="c4CopyMethods" class="small">📋 ${escapeHtml(t('c4_copyMethods'))}</button>
-      <select id="c4MethLang" class="small">${['en', 'zh'].map(l => `<option value="${l}">${l === 'en' ? 'English' : '中文'}</option>`).join('')}</select>
+      <select id="c4MethLang" class="small">${['en', 'zh'].map(l => `<option value="${l}"${l === methodsLangDefault() ? ' selected' : ''}>${l === 'en' ? 'English' : '中文'}</option>`).join('')}</select>
       <button id="c4CopyResults" class="small">📋 ${escapeHtml(t('c4_copyResults'))}</button>
       <button class="small" data-c4go="chart">📊 ${escapeHtml(t('c4_toChart'))}</button></div>` : '') + blocks;
   bindC4(page);
@@ -31892,6 +32645,14 @@ function chartSvg(A, cc) {
   };
   const y = (v) => Math.max(mT - 2, Math.min(mT + ph + 2, yOf(v)));
   const cx = (i) => mL + gw * (i + 0.5);
+  // v1.4.24：数据点大小与颜色
+  const pr = Math.max(1, Math.min(12, numOr(cc.ptR, 4))), maxOff = Math.max(0, gw / 2 - pr - 3);
+  const ptSvg = (px, py, color) => {
+    const st = cc.ptStyle || 'group', f = (v) => +v.toFixed(2);
+    if (st === 'hollow') return `<circle cx="${f(px)}" cy="${f(py)}" r="${pr}" fill="#fff" stroke="${color}" stroke-width="${Math.max(1, pr * 0.3).toFixed(2)}"/>`;
+    const fill = st === 'black' ? '#222' : st === 'gray' ? '#888' : st === 'custom' && /^#[0-9a-f]{6}$/i.test(cc.ptCol || '') ? cc.ptCol : color;
+    return `<circle cx="${f(px)}" cy="${f(py)}" r="${pr}" fill="${fill}" fill-opacity="0.85" stroke="#fff" stroke-width="0.8"/>`;
+  };
   const esc = escapeHtml;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${CHART_FONT}" font-size="${fs}">
 <rect width="${W}" height="${H}" fill="#fff"/>`;
@@ -31926,9 +32687,15 @@ function chartSvg(A, cc) {
 <rect x="${c - half}" y="${y(d.q3)}" width="${2 * half}" height="${Math.max(1, y(d.q1) - y(d.q3))}" fill="${color}" fill-opacity="0.25" stroke="#333"/>
 <line x1="${c - half}" x2="${c + half}" y1="${y(d.median)}" y2="${y(d.median)}" stroke="#000" stroke-width="2"/>`;
     }
-    const seen = new Map();
-    x.v.forEach(v => { if (L.log && !(v > 0)) return; const kk = v.toPrecision(8), q = seen.get(kk) || 0; seen.set(kk, q + 1); const off = (q % 2 ? 1 : -1) * Math.ceil(q / 2) * 6;
-      s += `<circle cx="${c + off}" cy="${y(v)}" r="4" fill="${color}" fill-opacity="0.85" stroke="#fff" stroke-width="0.8"/>`; });
+    // v1.4.24（用户：点超出了组的范围）：纵向相距不到一个点直径的点归为一行，在本组的列内横向排开；
+    // 排不下时缩小间距（允许重叠），保证不越出本组的列（以前相同的值每个向外多挪 6 px，点多时会跑进相邻组）
+    const pts = x.v.filter(v => !(L.log && !(v > 0))).map(v => ({ v, py: y(v) })).sort((p, q) => p.py - q.py || p.v - q.v);
+    const rowsP = [];
+    for (const p of pts) { const r0 = rowsP[rowsP.length - 1]; if (r0 && p.py - r0[0].py < pr * 2) r0.push(p); else rowsP.push([p]); }
+    for (const r0 of rowsP) {
+      const m = r0.length, sp = m > 1 ? Math.min(pr * 2 + 1, 2 * maxOff / (m - 1)) : 0;
+      r0.forEach((p, k) => { s += ptSvg(c + (k - (m - 1) / 2) * sp, p.py, color); });
+    }
     if (cc.type !== 'box' && d.n > 1 && Number.isFinite(ctr)) {
       const [e0, e1] = L.errOf(d);
       s += `<line x1="${c}" x2="${c}" y1="${y(e0)}" y2="${y(e1)}" stroke="#000" stroke-width="1.5"/><line x1="${c - 8}" x2="${c + 8}" y1="${y(e0)}" y2="${y(e0)}" stroke="#000" stroke-width="1.5"/><line x1="${c - 8}" x2="${c + 8}" y1="${y(e1)}" y2="${y(e1)}" stroke="#000" stroke-width="1.5"/>`;
@@ -32078,12 +32845,17 @@ function renderChart() {
       <button type="button" id="chColReset" class="small">${escapeHtml(t('c20_colorsReset'))}</button>
       <label class="check small"><input type="checkbox" id="chNote"${cc.note !== false ? ' checked' : ''}> ${escapeHtml(t('c20_showNote'))}</label>
     </fieldset>
+    ${prev ? '' : `<fieldset class="c4-axes c4-pts"><legend>${escapeHtml(t('c34_pts'))}</legend>
+      <label>${escapeHtml(t('c34_ptSize'))} ${num('chPtR', 'ptR', '4', '4em', ' min="1" max="12" step="0.5"')} px</label>
+      <label>${escapeHtml(t('c34_ptColor'))} <select id="chPtStyle">${['group', 'black', 'gray', 'hollow', 'custom'].map(k => `<option value="${k}"${(cc.ptStyle || 'group') === k ? ' selected' : ''}>${escapeHtml(t('c34_pt_' + k))}</option>`).join('')}</select></label>
+      ${cc.ptStyle === 'custom' ? `<input type="color" id="chPtCol" value="${/^#[0-9a-f]{6}$/i.test(cc.ptCol || '') ? cc.ptCol : '#222222'}" aria-label="${escapeHtml(t('c34_ptColor'))}">` : ''}
+    </fieldset>`}
     ${prev ? '' : L.warn.map(w => `<div class="c4-warnline">⚠ ${escapeHtml(t(w))}</div>`).join('')}
     ${prev ? '' : cc.posOnly && L.groups.some(x => !x.d.n) ? `<div class="c4-warnline">⚠ ${escapeHtml(t('c29_warnNoPos'))}</div>` : ''}
     ${!cfg.testType && A.groups.length > 1 ? `<div class="muted small">${escapeHtml(t('c4_chartNeedTest'))} <button type="button" class="link" data-c4go="compare">${escapeHtml(t('stab_compare'))}</button></div>` : ''}
-    <div class="c4-chart" id="c4Chart">${chartSvg(A, cc)}</div>
+    <div class="c4-chart" id="c4Chart">${inExportLang(() => chartSvg(A, cc))}</div>
     ${prev ? `<div class="c29-prevbox">${moduleToggle('prev', t('c29_inclPrev'))}${prevTableHtml(A, cc)}</div>` : ''}
-    <div class="btn-row"><button id="chPng" class="primary small">⬇ PNG (300 dpi)</button><button id="chSvg" class="small">⬇ SVG</button><button id="chCopy" class="small">📋 ${escapeHtml(t('c4_copyImg'))}</button></div>
+    <div class="btn-row"><button id="chPng" class="primary small">⬇ PNG (300 dpi)</button><button id="chSvg" class="small">⬇ SVG</button><button id="chCopy" class="small">📋 ${escapeHtml(t('c4_copyImg'))}</button>${exportLangSelect('chLang')}</div>
     <div class="muted small">${escapeHtml(t('c4_chartNote'))}</div>`;
   bindC4(page);
   const setCh = (patch) => setStatsCfg({ chartCfg: Object.assign({}, cc, patch) });
@@ -32105,8 +32877,11 @@ function renderChart() {
   $$('[data-gcol]', page).forEach(inp => inp.addEventListener('change', () => setCh({ colors: Object.assign({}, cc.colors || {}, { [inp.dataset.gcol]: inp.value }) })));
   $('#chColReset').addEventListener('click', () => setCh({ colors: {} }));
   $('#chNote').addEventListener('change', (e) => setCh({ note: e.target.checked }));
+  if ($('#chPtStyle')) $('#chPtStyle').addEventListener('change', (e) => setCh({ ptStyle: e.target.value }));
+  if ($('#chPtCol')) $('#chPtCol').addEventListener('change', (e) => setCh({ ptCol: e.target.value }));
+  bindExportLang(page);
   if ($('#chAxReset')) $('#chAxReset').addEventListener('click', () => setCh({ ymin: '', ymax: '', ystep: '', brk: false, brkFrom: '', brkTo: '', yscale: 'linear' }));
-  const svgText = () => chartSvg(sampleData(), stats4Cfg().chartCfg);
+  const svgText = () => inExportLang(() => chartSvg(sampleData(), stats4Cfg().chartCfg));   // v1.4.24：导出语言（与预览一致）
   const fname = (ext) => `${(cc.title || 'chart').replace(/[\\/:*?"<>|]+/g, '_')}.${ext}`;
   $('#chSvg').addEventListener('click', () => saveBlobAs(new Blob([svgText()], { type: 'image/svg+xml' }), fname('svg'), undefined, { picker: false }));
   $('#chPng').addEventListener('click', async () => saveBlobAs(await chartPng(svgText(), 300 / 96), fname('png'), undefined, { picker: false }));
@@ -32368,8 +33143,34 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowra
 `;
 
 const rEsc = (s) => escapeHtml(s == null ? '' : String(s));
+// v1.4.24：报告文字用「导出语言」（exportLang）。t() 读全局 LANG，只能在同步代码里临时切换：
+// 文字部分（reportText）在 inExportLang 里一次生成；缩略图要 await，用事先取好的文字
 async function buildReportHtml(opts) {
   opts = Object.assign({ images: true, perImage: true }, opts);
+  const P = inExportLang(() => reportText(opts));
+  const out = P.out;
+  if (opts.images) {
+    const thumbs = [];
+    for (const r of P.A.rows) {
+      const e = r.entry;
+      const eb = await entryBitmap(e);
+      try {
+        await preloadAssets(e.doc.objects);
+        const c = withEntry(e, () => renderExportCanvas(eb.img, {}));
+        const k = Math.min(1, 900 / Math.max(c.width, c.height));
+        const s = document.createElement('canvas');
+        s.width = Math.max(1, Math.round(c.width * k)); s.height = Math.max(1, Math.round(c.height * k));
+        s.getContext('2d').drawImage(c, 0, 0, s.width, s.height);
+        thumbs.push(`<div class="thumb"><img src="${s.toDataURL('image/jpeg', 0.85)}" alt=""><b>${rEsc(r.name)}</b> · ${rEsc(r.group)} · ${rEsc(P.totL)} ${r.total}</div>`);
+      } finally { releaseEntryBitmap(eb); }
+    }
+    out.push(`${P.thumbsHead}<div class="thumbs">${thumbs.join('')}</div>`);
+  }
+  out.push(P.footer);
+  return `${P.head}
+${out.join('\n')}</body></html>`;
+}
+function reportText(opts) {
   const A = sampleData(), cfg = stats4Cfg();
   const lang = /^zh/.test(LANG) ? 'zh' : 'en';
   const now = new Date();
@@ -32420,29 +33221,16 @@ async function buildReportHtml(opts) {
       ${A.rows.map(r => `<tr><td>${rEsc(r.name)}</td><td>${rEsc(r.entry.doc.image.name)}</td><td>${rEsc(r.group)}</td><td>${rEsc(sampleIdOf(r.entry))}</td>
         ${A.cats.map(c => `<td class="n">${r.counts[c.id]}</td>`).join('')}<td class="n"><b>${r.total}</b></td><td>${r.entry.done ? '✓' : ''}</td></tr>`).join('')}</tbody></table>`);
   }
-  // 7. 带标记的缩略图
-  if (opts.images) {
-    const thumbs = [];
-    for (const r of A.rows) {
-      const e = r.entry;
-      const eb = await entryBitmap(e);
-      try {
-        await preloadAssets(e.doc.objects);
-        const c = withEntry(e, () => renderExportCanvas(eb.img, {}));
-        const k = Math.min(1, 900 / Math.max(c.width, c.height));
-        const s = document.createElement('canvas');
-        s.width = Math.max(1, Math.round(c.width * k)); s.height = Math.max(1, Math.round(c.height * k));
-        s.getContext('2d').drawImage(c, 0, 0, s.width, s.height);
-        thumbs.push(`<div class="thumb"><img src="${s.toDataURL('image/jpeg', 0.85)}" alt=""><b>${rEsc(r.name)}</b> · ${rEsc(r.group)} · ${rEsc(totalLabel())} ${r.total}</div>`);
-      } finally { releaseEntryBitmap(eb); }
-    }
-    out.push(`<h2>${sec++}. ${rEsc(t('c6_repThumbs'))}</h2><div class="thumbs">${thumbs.join('')}</div>`);
-  }
-  out.push(`<p class="note">${rEsc(t('c6_repFooter', { v: APP_VERSION }))}</p>`);
-  return `<!doctype html><html lang="${rEsc(document.documentElement.lang || 'en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${rEsc(t('c6_repTitle'))} — ${rEsc(proj)}</title><style>${REPORT_CSS}</style></head><body>
-<div class="noprint"><button onclick="window.print()">🖨 ${rEsc(t('c6_repPrint'))}</button></div>
-${out.join('\n')}</body></html>`;
+  // 7. 带标记的缩略图（在 buildReportHtml 里生成，这里只取标题等文字）
+  const proj2 = proj;
+  return {
+    A, out, totL: totalLabel(),
+    thumbsHead: opts.images ? `<h2>${sec++}. ${rEsc(t('c6_repThumbs'))}</h2>` : '',
+    footer: `<p class="note">${rEsc(t('c6_repFooter', { v: APP_VERSION }))}</p>`,
+    head: `<!doctype html><html lang="${rEsc(LANG)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${rEsc(t('c6_repTitle'))} — ${rEsc(proj2)}</title><style>${REPORT_CSS}</style></head><body>
+<div class="noprint"><button onclick="window.print()">🖨 ${rEsc(t('c6_repPrint'))}</button></div>`
+  };
 }
 
 // 打印（另存为 PDF）：隐藏的 iframe，内容加载完后调用打印
@@ -32481,6 +33269,9 @@ async function downloadReport(opts) {
 
 function openReportDialog() {
   if (!state.ws || !orderedEntries().length) { toast(t('noImagesYet')); return; }
+  // v1.4.24：报告语言 = 导出语言（与「数据统计 → 导出」同一设置）
+  $('#repLangRow').innerHTML = exportLangSelect('repLang');
+  $('#repLang').addEventListener('change', (e) => { prefs.set('exportLang', e.target.value); if ($('#summaryDialog').open) renderStats(); });
   $('#reportDialog').showModal();
 }
 function initReport() {
@@ -32825,8 +33616,8 @@ ${tables.map(tbl).join('\n')}
 async function exportPzfx() {
   if (!state.ws || !orderedEntries().length) { toast(t('noImagesYet')); return; }
   commitTextEditor();
-  const tables = prismTables();
-  const blob = new Blob([pzfxXml(tables)], { type: 'application/xml' });
+  const xml = inExportLang(() => pzfxXml(prismTables()));   // v1.4.24：导出语言
+  const blob = new Blob([xml], { type: 'application/xml' });
   const name = projectFileName().replace(/\.mark\.zip$/, '') + '_' + formatTime(new Date()).slice(0, 10) + '.pzfx';
   const r = await saveBlobAs(blob, name, { description: 'GraphPad Prism', accept: { 'application/xml': ['.pzfx'] } });
   if (r) toast(t('c8_pzExported', { name: r.name }), 5000);
@@ -33789,7 +34580,7 @@ function initLivePanel() {
 const HELP_SPOTS = [
   // id：容器；head：放 ? 的位置；after：说明插在它后面；key：当前说明
   { id: 'folderPanel', key: () => 'folders' },
-  { id: 'aiPanel', key: () => (prefs.get('aiMode', 'ai') === 'learn' ? 'learn' : String(prefs.get('ai.target', '') || '').startsWith('t:') ? 'tools_auto' : 'ai') },
+  { id: 'aiPanel', key: () => ({ m: 'aimodel', t: 'tools_auto', l: 'learn', g: 'ai' })[aiTarget()[0]] },   // v1.4.24：按计数对象
   { id: 'toolsPanel', key: () => 'tools_' + (PANEL_TABS.includes(prefs.get('toolsTab', 'adjust')) ? prefs.get('toolsTab', 'adjust') : 'adjust') },
   { id: 'livePanel', key: () => 'live' },
   { id: 'adjPanel', key: () => 'adjust' },
@@ -33821,6 +34612,39 @@ const HELP_DOCKED = ['folderPanel', 'aiPanel', 'catSection'];
 const helpOpen = (id) => { const m = prefs.get('opHelp', {}) || {}; return id in m ? !!m[id] : !isMobile() && !HELP_DOCKED.includes(id); };
 function setHelpOpen(id, open) { const m = Object.assign({}, prefs.get('opHelp', {}) || {}); m[id] = open; prefs.set('opHelp', m); }
 
+// ---- v1.4.24（用户：关闭应在右上角）：每个对话框右上角一个 ×；底部单独的「关闭」按钮不再显示 ----------------
+// × 与对话框自己的「关闭 / 取消」按钮做同样的事（点它），没有这样的按钮时直接关闭。在 showModal / show 时补上，
+// 所以内容由脚本重建的对话框（模板等）也有。
+function dialogCloseTarget(d) {
+  return d.querySelector('.dlg-actions [data-i18n="close"], .dlg-actions [data-i18n="cancel"], .dlg-actions [data-i18n="cancelBtn"]') ||
+    Array.from(d.querySelectorAll('.dlg-actions button')).find(b => /(Cancel|Close)$/.test(b.id)) || null;
+}
+function ensureDialogChrome(d) {
+  if (!d || d.hasAttribute('data-nox')) return;
+  let x = d.querySelector(':scope > .dlg-x');
+  if (!x) {
+    x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'icon-btn dlg-x';
+    x.textContent = '×';
+    x.addEventListener('click', () => { const b = dialogCloseTarget(d); if (b) b.click(); else d.close(); });
+    d.appendChild(x);
+  }
+  x.title = t('close'); x.setAttribute('aria-label', t('close'));
+  d.querySelectorAll('.dlg-actions').forEach(row => {
+    const bs = Array.from(row.querySelectorAll('button'));
+    bs.forEach(b => { if (b.getAttribute('data-i18n') === 'close') b.classList.add('dlg-dup-close'); });
+    row.classList.toggle('dlg-actions-empty', bs.length > 0 && bs.every(b => b.classList.contains('dlg-dup-close')));
+  });
+}
+(function patchDialogs() {
+  if (typeof HTMLDialogElement === 'undefined' || HTMLDialogElement.prototype.__ctChrome) return;
+  const P = HTMLDialogElement.prototype, sm = P.showModal, sh = P.show;
+  P.showModal = function () { try { ensureDialogChrome(this); } catch (e) { /* 忽略 */ } return sm.apply(this, arguments); };
+  P.show = function () { try { ensureDialogChrome(this); } catch (e) { /* 忽略 */ } return sh.apply(this, arguments); };
+  P.__ctChrome = true;
+})();
+
 function helpListHtml(key) {
   const items = t('c13_h_' + key);
   return Array.isArray(items) ? `<ul>${items.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : '';
@@ -33846,13 +34670,25 @@ function ensureHelp(spot) {
     const b = helpButton(spot.id);
     if (isFloat) { const head = root.querySelector('.fp-head'); head.insertBefore(b, head.querySelector('.fp-collapse')); }
     else if (spot.head) root.querySelector(spot.head).appendChild(b);
-    else { b.classList.add('dlg'); root.appendChild(b); }   // 对话框：右上角
+    else {   // 对话框：v1.4.24（用户）「?」放在标题旁边，右上角留给 × 关闭
+      b.classList.add('dlg');
+      const h = root.querySelector('h2');
+      if (h) {
+        if (!h.parentElement.classList.contains('dlg-head')) {
+          const head = document.createElement('div');
+          head.className = 'dlg-head';
+          h.before(head);
+          head.appendChild(h);
+        }
+        h.after(b);
+      } else root.appendChild(b);
+    }
   }
   if (!box) {
     box = document.createElement('div');
     box.className = 'op-help';
     box.dataset.helpRoot = spot.id;
-    const after = isFloat ? root.querySelector('.fp-head') : spot.after ? root.querySelector(spot.after) : root.querySelector('h2');
+    const after = isFloat ? root.querySelector('.fp-head') : spot.after ? root.querySelector(spot.after) : root.querySelector('.dlg-head') || root.querySelector('h2');
     if (after) after.insertAdjacentElement('afterend', box); else root.prepend(box);
   }
   renderHelp(spot, box);
@@ -34949,9 +35785,7 @@ async function openProjectFolder() {
       state.dirHandle = dir;
       return;
     }
-    const imgs = [];
-    for await (const [n, h] of dir.entries()) if (h.kind === 'file' && /\.(png|jpe?g|bmp|gif|webp|tiff?|czi)$/i.test(n)) imgs.push(await h.getFile());
-    await importFolderImages(imgs, dir.name);
+    await importFolderImages(await filesFromDirHandle(dir), dir.name);   // v1.4.24：子文件夹里的图片也读，按子文件夹分组
     return;
   }
   // 没有目录 API：用 <input webkitdirectory> 读取（只能读，保存时另存为项目文件）
@@ -34963,7 +35797,7 @@ async function openProjectFolder() {
       await loadFolderProject(new Uint8Array(await map.get('project.json').arrayBuffer()), get, root);
       return;
     }
-    await importFolderImages(files.filter(f => f.webkitRelativePath.split('/').length === 2 && /\.(png|jpe?g|bmp|gif|webp|tiff?|czi)$/i.test(f.name)), root);
+    await importFolderImages(files.filter(f => DIR_IMG.test(f.name) && !hiddenPath(f.webkitRelativePath)), root);
   });
 }
 function pickDirFiles(cb) {
@@ -35001,36 +35835,43 @@ async function loadFolderProject(pjBytes, get, name) {
   }
 }
 
+// 普通图片文件夹：按自然顺序导入为新文件夹（与文件夹同名）。v1.4.24：有子文件夹时保持层级，子文件夹里的图片组 = 子文件夹名
 async function importFolderImages(files, name) {
   if (!files.length) { toast(t('c15_dirEmpty')); return; }
-  files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
-  ensureWorkspace();
-  const used = new Set(state.ws.folders.map(f => f.name));
-  let fname = name || nextFolderName(), k = 2;
-  while (used.has(fname)) fname = `${name}_${k++}`;
-  addFolder(fname);
-  await addImageFiles(files);
+  const nat = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+  const list = files.map(f => treeItem(f, name));
+  list.forEach(it => { if (name && it.dirs.length) it.dirs[0] = name; });
+  // 根目录下的图片在前，然后按子文件夹路径、文件名的自然顺序（p2 在 p10 之前）
+  list.sort((a, b) => (a.dirs.length > 1) - (b.dirs.length > 1) || nat(a.dirs.slice(1).join('/'), b.dirs.slice(1).join('/')) || nat(a.file.name, b.file.name));
+  await importTree(list, null);
 }
 
 // ---- 项目菜单 ---------------------------------------------------------------------
+// 菜单里只显示主名：去掉末尾括号里的补充说明，如「保存进度（存在本机）」→「保存进度」、"Export backup (…)" → "Export backup"；
+// 去掉开头的 emoji
+const menuMainName = (s) => String(s).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+/u, '').replace(/\s*[（(][^（()）]*[)）]\s*$/, '').trim() || String(s);
 function openProjMenu(anchor) {
   const menu = $('#projMenu');
   const has = !!(state.ws && orderedEntries().length), doc = !!state.doc;
-  const item = (act, icon, label, on, tip) => `<button data-proj="${act}"${on === false ? ' disabled' : ''}><span>${icon} ${escapeHtml(t(label))}</span>${tip ? `<small class="muted">${escapeHtml(t(tip))}</small>` : ''}</button>`;
+  // v1.4.24（用户：太乱）：每项只显示主名（去掉括号里的补充），线条图标左对齐；完整名称和说明在悬停提示里（手机上长按）
+  const item = (act, icon, label, on, tip) => {
+    const full = t(label), main = menuMainName(full), title = (main !== full ? full + '\n' : '') + (tip ? t(tip) : '');
+    return `<button data-proj="${act}" class="mi"${on === false ? ' disabled' : ''}${title ? ` title="${escapeHtml(title)}"` : ''}>${svgIcon(icon)}<span class="mi-l">${escapeHtml(main)}</span></button>`;
+  };
   menu.innerHTML = [
-    item('new', '＋', 'c22_menuNew', true, 'c22_menuNewTip'),
-    item('lib', '💾', 'c15_menuLib', !!(state.ws && (has || state.libId)), 'c15_menuLibTip'),
-    canPickDir() ? item('dirSave', '📁', 'c15_menuDirSave', has, 'c15_menuDirSaveTip') : '',
-    canPickDir() || !isMobile() ? item('dirOpen', '📂', 'c15_menuDirOpen', true, 'c15_menuDirOpenTip') : '',
+    item('new', 'newDoc', 'c22_menuNew', true, 'c22_menuNewTip'),
+    item('lib', 'save', 'c15_menuLib', !!(state.ws && (has || state.libId)), 'c15_menuLibTip'),
+    canPickDir() ? item('dirSave', 'folder', 'c15_menuDirSave', has, 'c15_menuDirSaveTip') : '',
+    canPickDir() || !isMobile() ? item('dirOpen', 'open', 'c15_menuDirOpen', true, 'c15_menuDirOpenTip') : '',
     '<hr>',
-    item('fileSave', '📤', 'c28_menuBackup', has, 'c28_menuBackupTip'),
-    item('fileOpen', '📥', 'c28_menuOpenBackup', true, 'c28_menuOpenBackupTip'),
+    item('fileSave', 'exportAll', 'c28_menuBackup', has, 'c28_menuBackupTip'),
+    item('fileOpen', 'exchange', 'c28_menuOpenBackup', true, 'c28_menuOpenBackupTip'),
     '<hr>',
-    item('png', '🖼', 'c15_menuPng', doc, 'c15_menuPngTip'),
-    item('csv', '📊', 'c15_menuCsv', has, 'c15_menuCsvTip'),
+    item('png', 'image', 'c15_menuPng', doc, 'c15_menuPngTip'),
+    item('csv', 'table', 'c15_menuCsv', has, 'c15_menuCsvTip'),
     '<hr>',
-    item('tpl', '▤', 'tplBtn', true, 'tplTip'),   // v1.4.22：模板（项目级设置）
-    item('learnPack', '🧠', 'c16_menuPack', has, 'c16_menuPackTip')
+    item('tpl', 'template', 'tplBtn', true, 'tplTip'),   // v1.4.22：模板（项目级设置）
+    item('learnPack', 'ai', 'c16_menuPack', has, 'c16_menuPackTip')
   ].join('');
   menu.hidden = false;
   const r = ($('#btnHome') && $('#btnHome').offsetWidth ? $('#btnHome') : anchor).getBoundingClientRect();   // 菜单对齐整个「我的项目 ▾」按钮
@@ -37591,7 +38432,8 @@ async function trainCategory(cat) {
 
 // ✓ 切换时调用（workspace.js toggleDone）
 async function onDoneChanged(e) {
-  if (!learnAllowed() || !e) return;
+  // v1.4.24：「自学」不再显示（用户：没用），点 ✓ 不再在后台学习（只留给隐藏的自学对象与测试）
+  if (!learnAllowed() || !e || aiTarget() !== 'l:') return;
   try {
     const cats = e.done ? await learnEntry(e) : await unlearnEntry(e);
     if (e.done && !cats.length && e.doc.objects.some(o => o.type === 'marker')) toast(t('c17_tooFew'), 5000);
@@ -37755,14 +38597,16 @@ async function countWithBuiltin(key) {
   if (!cat) return;
   const pick = Object.assign({}, prefs.get('lcPick', {}) || {}); pick[cat.name] = m.id; prefs.set('lcPick', pick);
   if (state.currentCat !== cat.id) selectCategory(cat.id);
-  await countCurrent(false);
+  await countCurrent(false, { cat: cat.name, m });
   refreshLearnUI();
 }
 // 「少漏 ↔ 少报」：在模型的最佳阈值上加减
 const lcOffset = () => +(($('#lcSens') && $('#lcSens').value) || prefs.get('lcSens', 0)) || 0;
 // 对当前图片：每个有模型的类别各数一遍
 // v1.4.23：拆成 计算（countCompute，任一张图，可在后台几张同时算）+ 写回（countApply，当前图，一条撤回记录）
-async function countPlans(e) {
+// only = { cat: 类别名, m: 模型 }：v1.4.24 起面板上选了内置模型时只数这一项（不连带其他类别以前学到的模型）
+async function countPlans(e, only) {
+  if (only) { const c = e.doc.categories.find(x => x.name === only.cat); return c ? [{ c, m: only.m }] : []; }
   const plans = [];
   for (const c of e.doc.categories) { const m = await modelForCat(c.name); if (m) plans.push({ c, m }); }
   return plans;
@@ -37772,9 +38616,9 @@ async function countCompute(e, plans, opt) {
   for (const p of plans) results.push(Object.assign({}, p, await (netModel(p.m) ? inferBlobEntry(e, p.m, p.c.id, opt) : inferEntry(e, p.m, p.c.id))));
   return results;
 }
-async function countCurrent(silent) {
+async function countCurrent(silent, only) {
   if (!state.doc || tallyBlocked()) return 0;
-  const plans = await countPlans(state.entry);
+  const plans = await countPlans(state.entry, only);
   if (!plans.length) { if (!silent) toast(t('c17_noModelYet'), 5000); return 0; }
   showBusy(true);
   let results;
@@ -38042,43 +38886,79 @@ async function importModels(files) {
 // ---- 界面 ------------------------------------------------------------------------
 function fmtPct(v) { return v == null ? '–' : Math.round(100 * v) + '%'; }
 function learnHtml() {
-  // v1.4.22（设计稿）：当前类别用的模型 → 只数主中肠（开关）→ 少漏 / 少报 → 自动数这张图 / 选图片一起数（整行）→ 更多
+  // v1.4.22（设计稿）：模型卡片 → 只数主中肠（开关）→ 少漏 / 少报 → 自动数这张图 / 选图片一起数（整行）→ 更多
+  // v1.4.24：同一套界面用于「内置模型」与「自学」两种计数对象（面板顶部选）；只与自学有关的放在 .lc-learnonly
   return `<div class="lc">
+    <label class="check lc-allow lc-learnonly" id="lcAllowRow"><input type="checkbox" id="lcAllow"> <span>${escapeHtml(t('c17_allow'))}</span></label>
     <div id="lcStatus" class="lc-status"></div>
-    <label class="check lc-allow" id="lcAllowRow"><input type="checkbox" id="lcAllow"> <span>${escapeHtml(t('c17_allow'))}</span></label>
     <label class="check small lc-midgut" id="lcMidgutRow" title="${escapeHtml(t('c31_midgutOpt'))}" hidden><input type="checkbox" id="lcMidgut" class="sw"> <span class="lc-mg-full">${escapeHtml(t('c31_midgutOpt'))}</span><span class="lc-mg-short">${escapeHtml(t('c33_midgutShort'))}</span><span class="sp"></span><span class="lc-auto">AUTO</span></label>
-    <div class="lc-row lc-sens"><span class="small">${escapeHtml(t('c17_lessMiss'))}</span><input type="range" id="lcSens" min="-0.3" max="0.3" step="0.05"><span class="small">${escapeHtml(t('c17_lessFalse'))}</span></div>
+    <div class="lc-row lc-sens" id="lcSensRow"><span class="small">${escapeHtml(t('c17_lessMiss'))}</span><input type="range" id="lcSens" min="-0.3" max="0.3" step="0.05"><span class="small">${escapeHtml(t('c17_lessFalse'))}</span></div>
     <div class="lc-row lc-run"><button type="button" class="primary" id="lcRun">${escapeHtml(t('c17_countThis'))}</button><button type="button" id="lcRunFolder">${escapeHtml(t('c26_batch'))}</button></div>
     <details class="lc-sec lc-more"><summary>${escapeHtml(t('c17_more'))}</summary>
-      <div class="small muted">${escapeHtml(t('c17_moreNote'))}</div>
-      <div class="lc-row"><button type="button" class="small" id="lcExportPack">${escapeHtml(t('c16_exportPack'))}</button><button type="button" class="small" id="lcImportPack">${escapeHtml(t('c16_importPack'))}</button></div>
-      <div class="lc-row"><button type="button" class="small" id="lcClear">${escapeHtml(t('c17_clear'))}</button></div>
-      <div class="lc-row"><button type="button" class="small" id="lcMExport">${escapeHtml(t('c16_mExport'))}</button><button type="button" class="small" id="lcMImport">${escapeHtml(t('c16_mImport'))}</button></div>
       <div class="lc-row"><label class="small">${escapeHtml(t('c16_radius'))} <input type="number" id="lcRadius" min="0" step="0.5" placeholder="${escapeHtml(t('c16_auto'))}" style="width:6em"> px</label></div>
       <div class="small muted">${escapeHtml(t('c16_radiusNote'))}</div>
+      <div class="small muted">${escapeHtml(t('c17_moreNote'))}</div>
+      <div class="lc-row"><button type="button" class="small" id="lcExportPack">${escapeHtml(t('c16_exportPack'))}</button><button type="button" class="small" id="lcImportPack">${escapeHtml(t('c16_importPack'))}</button></div>
+      <div class="lc-row lc-learnonly"><button type="button" class="small" id="lcClear">${escapeHtml(t('c17_clear'))}</button></div>
+      <div class="lc-row lc-learnonly"><button type="button" class="small" id="lcMExport">${escapeHtml(t('c16_mExport'))}</button><button type="button" class="small" id="lcMImport">${escapeHtml(t('c16_mImport'))}</button></div>
     </details>
   </div>`;
 }
-// 当前类别的学习状态
+// 计数对象「自学」：这个类别自己的模型（不用指定给它的内置模型）
+async function learnModelFor(name) {
+  const pick = (prefs.get('lcPick', {}) || {})[name];
+  if (pick && !pick.startsWith('builtin:')) { const m = await lmodelGet(pick); if (m) return m; }
+  const local = await idb.get('lmodel:local:' + name);
+  if (local) return local;
+  const low = name.trim().toLowerCase();
+  return BUILTIN_MODELS.find(m => [m.name].concat(m.aliases || []).some(a => String(a).toLowerCase() === low)) || null;
+}
+// 数之前：「自学」去掉以前给当前类别指定的内置模型（之后 modelForCat 与 learnModelFor 相同）
+function learnPickReset() {
+  const cat = state.doc && findCat(state.currentCat);
+  const pick = Object.assign({}, prefs.get('lcPick', {}) || {});
+  if (!cat || !pick[cat.name] || !pick[cat.name].startsWith('builtin:')) return;
+  const next = {};
+  Object.keys(pick).forEach(k => { if (k !== cat.name) next[k] = pick[k]; });
+  prefs.set('lcPick', next);
+}
+// 「自动数这张图」：按面板顶部的计数对象
+async function aiCountThis() {
+  const tg = aiTarget();
+  if (tg.startsWith('m:')) return countWithBuiltin(tg.slice(2));
+  learnPickReset();
+  await countCurrent(false);
+  refreshLearnUI();
+}
+// 结果放进哪个类别（与 countWithBuiltin 相同：当前类别；旧的「待核」不算）
+const lcIntoCat = () => { if (!state.doc) return null; const c = findCat(state.currentCat); return c && !c.review ? c : state.doc.categories.find(x => !x.review) || null; };
+// 卡片：内置模型 → 「◎ → 类别 1   MODEL V3」（说明在悬停提示）；自学 → 学习状态
 async function renderLearnUI() {
   const box = $('#lcStatus');
   if (!box) return;
+  const tg = aiTarget(), learnMode = tg[0] === 'l';
+  const host = $('#lcHost'); if (host) host.classList.toggle('lc-is-learn', learnMode);
   $('#lcAllow').checked = learnAllowed();
-  const cat = state.doc && findCat(state.currentCat);
-  if (!cat) { box.textContent = t('c17_needImage'); return; }
-  const m = await modelForCat(cat.name);
+  const cat = lcIntoCat();
+  const m = !cat ? null : learnMode ? await learnModelFor(cat.name) : BUILTIN_MODELS.find(x => x.key === tg.slice(2)) || null;
+  if (aiTarget() !== tg) return;   // 等待期间换了对象：由新的一次刷新
   if ($('#lcMidgutRow')) $('#lcMidgutRow').hidden = !(m && m.kind === 'spot' && m.ver >= 3);
-  // v1.4.22：用内置模型时不需要「允许学习」（只在需要从本项目学习时显示）
-  if ($('#lcAllowRow')) $('#lcAllowRow').hidden = !!(m && m.builtin) && !learnAllowed();
-  const n = ((await lsIndex())[cat.name] || []).length;
-  const busy = learnQueue.current === cat.name || learnQueue.cats.has(cat.name);
-  box.title = m && m.builtin ? t('c17_builtin', { name: m.title || m.name }) : '';
-  box.classList.toggle('lc-card', !!(m && m.builtin) && !busy);
-  // 内置模型：卡片「◎ 卵囊 MODEL V3」（说明放在悬停提示里）
-  if (m && m.builtin && !busy) { box.innerHTML = `<span class="lc-ic">${pixIcon('ring', 16)}</span><b>${escapeHtml(cat.name)}</b><span class="lc-tag">MODEL${m.ver ? ' V' + m.ver : ''}</span><span class="sr">${escapeHtml(t('c17_builtin', { name: m.title || m.name }))}</span>`; return; }
+  // 少漏 ↔ 少报只对自学的模型有效（内置模型按训练时选好的阈值，卵囊 0.9 精确率优先）
+  if ($('#lcSensRow')) $('#lcSensRow').hidden = !learnMode || !!(m && netModel(m));
+  if (!cat) { box.className = 'lc-status'; box.title = ''; box.textContent = t('c17_needImage'); return; }
+  const n = learnMode ? ((await lsIndex())[cat.name] || []).length : 0;
+  const busy = learnMode && (learnQueue.current === cat.name || learnQueue.cats.has(cat.name));
+  const card = !!(m && m.builtin) && !busy;
+  box.className = 'lc-status' + (card ? ' lc-card' : '');
+  if (card) {
+    const def = AI_TARGETS.find(x => x.id === 'm:' + m.key) || {};
+    box.title = t('c34_cardTip', { model: t(def.short || 'c34_tOocyst'), cat: cat.name });
+    box.innerHTML = `<span class="lc-ic">${pixIcon(def.icon || 'ring', 16)}</span><span class="lc-to" aria-hidden="true">→</span><b>${escapeHtml(cat.name)}</b><span class="lc-tag">MODEL${m.ver ? ' V' + m.ver : ''}</span><span class="sr">${escapeHtml(box.title)}</span>`;
+    return;
+  }
+  box.title = '';
   let html = `<b>${escapeHtml(cat.name)}</b>：`;
   if (busy) html += escapeHtml(t('c17_learning'));
-  else if (m && m.builtin) html += escapeHtml(t('c17_builtin', { name: m.title || m.name }));
   else if (m && m.eval) html += escapeHtml(t('c17_status', { n: m.nImages, m: m.nMarkers, r: fmtPct(m.eval.best.recall), p: fmtPct(1 - m.eval.best.precision) })) + (m.nImages < 3 ? ' ' + escapeHtml(t('c17_fewData')) : '');
   else if (m) html += escapeHtml(t('c17_statusNoEval', { n: m.nImages || 0, m: m.nMarkers || 0 }));
   else html += escapeHtml(t(learnAllowed() ? 'c17_notYet' : 'c17_notAllowed'));
@@ -38089,8 +38969,8 @@ function learnHostInit(host) {
   host.innerHTML = learnHtml();
   $('#lcSens').value = prefs.get('lcSens', 0);
   $('#lcAllow').addEventListener('change', (e) => { setLearnAllowed(e.target.checked); if (e.target.checked && orderedEntries().some(x => x.done)) learnDoneImages(); });
-  $('#lcRun').addEventListener('click', () => countCurrent(false));
-  $('#lcRunFolder').addEventListener('click', () => openBatchCount({ kind: 'learn' }));
+  $('#lcRun').addEventListener('click', () => aiCountThis());
+  $('#lcRunFolder').addEventListener('click', () => openBatchCount());
   $('#lcSens').addEventListener('change', (e) => prefs.set('lcSens', +e.target.value));
   $('#lcMidgut').checked = midgutOn();
   $('#lcMidgut').addEventListener('change', (e) => prefs.set('aiMidgut', !!e.target.checked));
@@ -38099,6 +38979,7 @@ function learnHostInit(host) {
   $('#lcClear').addEventListener('click', () => { const c = state.doc && findCat(state.currentCat); if (c && confirm(t('c17_clearConfirm', { cat: c.name }))) clearLearned(c.name); });
   $('#lcMExport').addEventListener('click', () => { const c = state.doc && findCat(state.currentCat); if (c) exportModelOf(c.name); });
   $('#lcMImport').addEventListener('click', () => pickFile('.json,application/json', importModels, true));
+  $$('input[type=number]', host).forEach(el => el.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) e.stopPropagation(); }));
   renderLearnUI();
 }
 function refreshLearnUI() { if ($('#lcHost') && !$('#lcHost').hidden) renderLearnUI(); }
@@ -38629,6 +39510,7 @@ function applyTheme(th, save) {
   b.classList.toggle('th-dark', th === 'dark');
   b.classList.toggle('th-light', th === 'light');
   document.documentElement.style.colorScheme = th;
+  syncThemeColor();
   const sw = $('#themeSw');
   if (sw) sw.setAttribute('aria-checked', String(th === 'light'));
   // 画布背景色取自图片区域的 CSS 背景（render.js），换主题后重新取
@@ -38638,6 +39520,21 @@ function applyTheme(th, save) {
     view.baseKey = '';   // 底层（图片 + 背景）重画
     if (typeof requestRender === 'function') requestRender();
   }
+}
+
+// v1.4.23.1（用户：上面还是黑的，好割裂）：安装的网页版（PWA）窗口标题栏、手机浏览器地址栏的颜色 = 页面背景色，随主题变
+// （浏览器按 <meta name="theme-color"> 着色；网页版的 HTML 里按系统深浅色预置了两个，这里换成一个不带 media 的）
+function syncThemeColor() {
+  const cs = getComputedStyle(document.body);
+  let bg = cs.backgroundColor;
+  if (!bg || bg === 'transparent' || /rgba\(0, 0, 0, 0\)/.test(bg)) bg = cs.getPropertyValue('--bg').trim();
+  if (!bg) return;
+  const ms = [...document.querySelectorAll('meta[name="theme-color"]')];
+  let m = ms.shift();
+  ms.forEach(x => x.remove());
+  if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+  m.removeAttribute('media');
+  if (m.content !== bg) m.content = bg;
 }
 
 // 椭圆形滑动开关（像旧款 iPhone 的静音拨片）：点一下切换；按住左右拖，松手停在较近的一边；键盘空格 / 回车 / ← → 切换
@@ -38710,11 +39607,40 @@ function applyDock() {
   }
   syncDock();
 }
+// v1.4.24：浮动面板拖到原来停靠的一侧 → 显示虚线框，松手停靠回去
+function dockZone(key, x, y) {
+  if (!DOCKS[key] || isMobile() || x == null) return null;
+  const st = $('#stage'), S = st.getBoundingClientRect();
+  if (y < S.top || y > S.bottom) return null;
+  if (key === 'folders') {
+    if (x > S.left + 56) return null;
+    return { left: S.left, top: S.top, width: Math.min(parseInt(getComputedStyle($('main')).getPropertyValue('--dock-w')) || 276, S.width / 2), height: S.height };
+  }
+  const P = $('#panel'), pr = P && P.getClientRects().length ? P.getBoundingClientRect() : null;
+  if (pr ? x < pr.left - 16 : x < S.right - 56) return null;
+  return pr ? { left: pr.left, top: pr.top, width: pr.width, height: pr.height } : { left: S.right - 280, top: S.top, width: 280, height: S.height };
+}
+function dockHint(key, ev) {
+  const z = ev ? dockZone(key, ev.clientX, ev.clientY) : null;
+  let el = $('#dockHint');
+  if (!z) { if (el) el.hidden = true; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'dockHint'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+  el.hidden = false;
+  Object.assign(el.style, { left: z.left + 'px', top: z.top + 'px', width: z.width + 'px', height: z.height + 'px' });
+}
+function dockDrop(key, ev) {
+  const z = ev ? dockZone(key, ev.clientX, ev.clientY) : null;
+  dockHint(key, null);
+  if (!z) return false;
+  prefs.set('dock.' + key, true);
+  applyDock();
+  return true;
+}
 // 停靠栏里没有显示的面板时收起这一栏
 function syncDock() {
   const d = $('#dockL');
   if (!d) return;
-  const show = !isMobile() && [...d.children].some(c => !c.hidden);
+  const show = !isMobile() && [...d.children].some(c => c.classList.contains('float-panel') && !c.hidden);   // 拖宽度的细条不算
   if (d.hidden === show) { d.hidden = !show; }
   const m = d.parentElement;
   if (m) m.classList.toggle('dock-on', show);
@@ -38745,7 +39671,149 @@ function applyHud() {
     if (v.parentElement !== tb) tb.insertBefore(v, sp);
     if (z.parentElement !== tb) tb.insertBefore(z, v);
   }
+  placeHud(v); placeHud(z);
+  scheduleFitToolbar();
 }
+
+// ---- v1.4.24：左侧停靠栏、右侧栏拖边缘改宽度（用户：侧边调整不了）--------------------------------
+// 左栏：右边缘的细条；右侧栏：图片区与右侧栏之间的 › 细条（点一下仍是隐藏 / 打开，拖动是改宽度）。双击恢复默认。
+// 宽度记在偏好 colW.dock / colW.side，作为 main 的 CSS 变量 --dock-w / --side-w（没有记住时用默认，窄屏另有默认）。
+const COL_MIN = { dock: 200, side: 240 }, COL_MAX = 560;
+function applyColWidths() {
+  const main = $('main');
+  if (!main) return;
+  for (const k of ['dock', 'side']) {
+    const w = prefs.get('colW.' + k, null);
+    if (w) main.style.setProperty('--' + k + '-w', w + 'px'); else main.style.removeProperty('--' + k + '-w');
+  }
+}
+function colResizer(handle, k, host, dir) {
+  let moved = false;
+  handle.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || isMobile() || !host.getClientRects().length) return;
+    moved = false;
+    const sx = e.clientX, w0 = host.getBoundingClientRect().width, S = $('#stage').getBoundingClientRect(), main = $('main');
+    const maxW = Math.max(COL_MIN[k], Math.min(COL_MAX, w0 + S.width - 360));   // 图片区域至少留 360 px
+    handle.setPointerCapture(e.pointerId);
+    const move = (ev) => {
+      const dx = ev.clientX - sx;
+      if (!moved && Math.abs(dx) < 4) return;
+      if (!moved) { moved = true; document.body.classList.add('col-resizing'); }
+      const w = Math.round(clamp(w0 + dir * dx, COL_MIN[k], maxW));
+      main.style.setProperty('--' + k + '-w', w + 'px');
+    };
+    const up = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+      document.body.classList.remove('col-resizing');
+      if (moved) prefs.set('colW.' + k, Math.round(host.getBoundingClientRect().width));
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  });
+  // 拖动后不要再触发点击（右侧栏的细条点一下是隐藏）
+  handle.addEventListener('click', (e) => { if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; } }, true);
+  handle.addEventListener('dblclick', (e) => { e.preventDefault(); prefs.set('colW.' + k, null); applyColWidths(); });
+}
+function initColResize() {
+  const dock = $('#dockL'), side = $('#panel'), tog = $('#panelToggle');
+  if (dock && !$('.col-edge', dock)) {
+    const h = document.createElement('div');
+    h.className = 'col-edge col-edge-r';
+    h.dataset.i18nTitle = 'c34_colTip'; h.title = t('c34_colTip');
+    dock.appendChild(h);
+    colResizer(h, 'dock', dock, 1);
+  }
+  if (tog && side) { tog.dataset.i18nTitle = 'c34_sideTip'; tog.title = t('c34_sideTip'); colResizer(tog, 'side', side, -1); }
+  applyColWidths();
+}
+
+// ---- v1.4.24：图片区域的两条浮动条可拖到任意位置（用户：下面这个想拖动）；双击 ⠿ 回到默认位置 ------------
+// 位置记成在图片区域内可移动范围的比例（hudPos.<id> = {x, y}，0–1），图片区域变大变小时跟着按比例移动。
+function placeHud(bar) {
+  const st = $('#stage');
+  const p = prefs.get('hudPos.' + bar.id, null);
+  if (isMobile() || bar.parentElement !== st || !p) { bar.style.left = bar.style.top = bar.style.right = bar.style.bottom = ''; return; }
+  const sw = st.clientWidth, sh = st.clientHeight, bw = bar.offsetWidth, bh = bar.offsetHeight;
+  bar.style.left = Math.round(clamp(p.x, 0, 1) * Math.max(0, sw - bw)) + 'px';
+  bar.style.top = Math.round(clamp(p.y, 0, 1) * Math.max(0, sh - bh)) + 'px';
+  bar.style.right = bar.style.bottom = 'auto';
+}
+function initHudDrag() {
+  const st = $('#stage');
+  for (const id of ['hudView', 'hudZoom']) {
+    const bar = $('#' + id);
+    if (!bar || bar.dataset.drag) continue;
+    bar.dataset.drag = '1';
+    const grip = document.createElement('span');
+    grip.className = 'hud-grip';
+    grip.textContent = '⠿';
+    grip.dataset.i18nTitle = 'c34_hudGrip'; grip.title = t('c34_hudGrip');
+    if (id === 'hudView') bar.prepend(grip); else bar.appendChild(grip);
+    grip.addEventListener('dblclick', () => { prefs.set('hudPos.' + id, null); placeHud(bar); requestRender(); });
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || isMobile() || bar.parentElement !== st) return;
+      if (e.target.closest('button, input, select, label') && !e.target.closest('.hud-grip')) return;
+      e.preventDefault();
+      const S = st.getBoundingClientRect(), R = bar.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+      // 移动 3 px 后才算拖动、才捕获指针：只是点击 / 双击 ⠿ 时事件仍落在 ⠿ 上（双击复位），也不记位置
+      let moved = false;
+      const move = (ev) => {
+        if (!moved) {
+          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 3) return;
+          moved = true; bar.classList.add('dragging');
+          try { bar.setPointerCapture(e.pointerId); } catch (_) { /* 指针已抬起 */ }
+        }
+        const l = clamp(R.left - S.left + ev.clientX - sx, 0, Math.max(0, st.clientWidth - R.width)), tp = clamp(R.top - S.top + ev.clientY - sy, 0, Math.max(0, st.clientHeight - R.height));
+        bar.style.left = l + 'px'; bar.style.top = tp + 'px'; bar.style.right = bar.style.bottom = 'auto';
+      };
+      const up = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        if (!moved) return;
+        bar.classList.remove('dragging');
+        const sw = Math.max(1, st.clientWidth - bar.offsetWidth), sh = Math.max(1, st.clientHeight - bar.offsetHeight);
+        prefs.set('hudPos.' + id, { x: +(bar.offsetLeft / sw).toFixed(4), y: +(bar.offsetTop / sh).toFixed(4) });
+        requestRender();
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+  }
+  new ResizeObserver(() => { for (const id of ['hudView', 'hudZoom']) { const b = $('#' + id); if (b) placeHud(b); } }).observe(st);
+}
+
+// ---- v1.4.24：工具栏放不下时逐级收起文字（用户：换成英文后右侧栏被挤出屏幕）----------------------------
+// 以前工具栏的最小宽度会把整个页面撑宽（英文 / 西班牙文 / 葡萄牙文在 1440 px 以下都会溢出）。现在页面列宽固定为窗口宽，
+// 工具栏按需要逐级收起：1 右边的面板开关只留图标 → 2 导出 / 图像 / 数据统计只留图标 → 3 语言只显示简称、「我的项目」只留图标
+// → 4「添加图片」只留 ＋ → 5 间隔变窄。名称都在悬停提示里。中间的像素字名称先收（容器查询）。
+const TB_FIT_MAX = 6;   // 1 分段钮文字 2 菜单文字 3 项目文字 + 语言缩写 4 紧凑 5 语言只留图标、收起快捷键提示 6 「添加图片」只留 ＋
+const LANG_SHORT = { en: 'EN', zh: '简中', 'zh-Hant': '繁中', es: 'ES', pt: 'PT', ja: '日本語', ko: '한국어' };
+const LANG_FULL = {};
+function fitToolbar() {
+  const tb = $('#toolbar');
+  if (!tb) return;
+  const sel = $('#langSelect');
+  if (sel && !LANG_FULL.en) Array.from(sel.options).forEach(o => { LANG_FULL[o.value] = o.textContent; });
+  const setLang = (short) => { if (sel) Array.from(sel.options).forEach(o => { const v = short ? LANG_SHORT[o.value] || o.value : LANG_FULL[o.value]; if (v && o.textContent !== v) o.textContent = v; }); };
+  for (let i = 1; i <= TB_FIT_MAX; i++) tb.classList.remove('tb-fit' + i);
+  setLang(false);
+  let lv = 0;
+  if (!document.body.classList.contains('mobile')) {
+    while (tb.scrollWidth > tb.clientWidth + 1 && lv < TB_FIT_MAX) {
+      tb.classList.add('tb-fit' + (++lv));
+      if (lv === 3) setLang(true);
+    }
+  }
+  tb.dataset.fit = lv;
+}
+let tbFitRaf = 0;
+const scheduleFitToolbar = () => { cancelAnimationFrame(tbFitRaf); tbFitRaf = requestAnimationFrame(fitToolbar); };
+window.addEventListener('resize', scheduleFitToolbar);
 
 // ---- 右侧栏顶部读数：本图计数（3 位点阵数字）、当前类别（黄色标签）、本图在项目中的位置、项目合计 ----------
 let roCache = { id: null, n: -1, others: 0 };
@@ -38774,12 +39842,64 @@ function updateReadout() {
   const tag = $('#roCat'), doc = state.doc;
   if (tag && doc) {
     const k = doc.categories.findIndex(x => x.id === state.currentCat), cat = doc.categories[k];
-    const txt = cat ? `${t('c32_now')} · ${cat.name}${k >= 0 && k < 9 ? ' · ' + (k + 1) : ''}` : '';
-    set(tag, txt);
+    const pre = `${t('c32_now')} · `, key = k >= 0 && k < 9 ? ' · ' + (k + 1) : '';
+    const txt = cat ? pre + cat.name + key : '';
+    // 分成三段（「当前 ·」/ 类别名 / 数字键），放不下时 fitRoHead 逐级收起；textContent 仍是整句
+    if (tag.dataset.full !== txt) {
+      tag.dataset.full = txt;
+      tag.dataset.name = cat ? cat.name : '';
+      tag.textContent = '';
+      if (cat) {
+        for (const [cls, s] of [['tg-pre', pre], ['tg-name', cat.name], ['tg-key', key]]) {
+          const sp = document.createElement('span'); sp.className = cls; sp.textContent = s; tag.appendChild(sp);
+        }
+      }
+      scheduleFitRoHead();
+    }
     tag.hidden = !cat;
   }
   $('#readout').hidden = !state.doc;
+  if (document.body.dataset.lang !== roHeadLang) { roHeadLang = document.body.dataset.lang; scheduleFitRoHead(); }
   updateImgInfoMini();
+}
+
+// ---- v1.4.24.1：读数标题一行放不下时（用户：「没居中」——黄色标签里的文字被截断后左右留白不等）------------------
+// 以前标签用 text-overflow: ellipsis 截断：省略号后面剩下不到一个字宽的空白，文字看起来偏左。
+// 现在标签始终按文字收缩（左右留白相等），放不下时依次：1 去掉左边的「COUNT ·」→ 2 字距与间距收紧
+// → 3 类别名截短并加「…」（二分查找能放下的最长前缀）→ 4 左边的标题本身用省略号（只在极窄时）。
+// 「当前 ·」与数字键一直显示（v1.4.24.2，用户：「当前」不能去掉）。不换行：换类别时高度不变，类别列表不会跳。
+// 只在文字、语言或宽度变化时重算（加点时不重排）。
+let roHeadRaf = 0, roHeadLang = null, roHeadRO = null;
+function scheduleFitRoHead() { cancelAnimationFrame(roHeadRaf); roHeadRaf = requestAnimationFrame(fitRoHead); }
+function fitRoHead() {
+  const tag = $('#roCat'), head = tag && tag.parentElement, lbl = head && head.querySelector('.ro-lbl');
+  if (!head || !lbl) return;
+  if (!roHeadRO && typeof ResizeObserver === 'function') {
+    let w0 = -1;
+    roHeadRO = new ResizeObserver(() => { const w = head.clientWidth; if (w !== w0) { w0 = w; scheduleFitRoHead(); } });
+    roHeadRO.observe(head);
+  }
+  const nm = tag.querySelector('.tg-name');
+  if (!nm || tag.hidden || !head.clientWidth) return;
+  const full = Array.from(tag.dataset.name || '');
+  if (nm.textContent !== full.join('')) nm.textContent = full.join('');
+  head.classList.remove('ro-s1', 'ro-s2', 'ro-s4');
+  const fits = () => lbl.getBoundingClientRect().width + tag.getBoundingClientRect().width + 2 * (parseFloat(getComputedStyle(head).columnGap) || 0) <= head.clientWidth + 0.5;
+  let lv = 0;
+  if (!fits()) { head.classList.add('ro-s1'); lv = 1; }
+  if (lv && !fits()) { head.classList.add('ro-s2'); lv = 2; }
+  if (lv === 2 && !fits()) {
+    lv = 3;
+    let lo = 1, hi = full.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      nm.textContent = full.slice(0, mid).join('') + '…';
+      if (fits()) lo = mid; else hi = mid - 1;
+    }
+    nm.textContent = full.slice(0, Math.max(1, lo)).join('') + '…';
+    if (!fits()) { head.classList.add('ro-s4'); lv = 4; }
+  }
+  head.dataset.fit = lv;
 }
 
 // ---- 图片列表的小缩略图：只在行出现在可见范围时才生成（后台解码、缩小），存在内存里 -----------------
@@ -38841,25 +39961,79 @@ function observeThumbs(root) {
   for (const el of root.querySelectorAll('.img-thumb.pending[data-tid]')) thumbIO.observe(el);
 }
 
-// 停靠的文件夹面板底部：本图的组、样本、比例尺（没有填写的显示 —）
+// 停靠的文件夹面板底部：本图的统计分组、样本、比例尺（没有填写的显示 —）
+// v1.4.24（用户：不知道「组」是什么意思）：显示统计时实际用的组；没填时按所在文件夹分组，标出「文件夹」；
+// 悬停有说明，点一下打开图片信息对话框修改
 function updateImgInfoMini() {
   const box = $('#imgInfoMini');
   if (!box) return;
-  const doc = state.doc;
+  const doc = state.doc, e = state.entry;
   if (!doc) { box.innerHTML = ''; return; }
   const info = doc.info || {};
   const sc = typeof scaleOf === 'function' ? scaleOf(doc) : null;
-  const row = (k, v) => `<div class="iim-row"><span class="iim-k">${escapeHtml(t(k))}</span><span class="iim-v">${v ? escapeHtml(v) : '<span class="muted">—</span>'}</span></div>`;
+  const g = String(info.group || '').trim(), gEff = e && typeof groupOf === 'function' ? groupOf(e) : g;
+  const row = (k, v, tip, edit, extra) => `<div class="iim-row${edit ? ' iim-edit' : ''}"${tip ? ` title="${escapeHtml(t(tip))}"` : ''}${edit ? ' data-iim="edit"' : ''}><span class="iim-k">${escapeHtml(t(k))}</span><span class="iim-v">${v ? escapeHtml(v) : extra ? '' : '<span class="muted">—</span>'}${extra || ''}</span></div>`;
   const html = `<div class="iim-h">${escapeHtml(t('c32_thisImage'))}</div>` +
-    row('c32_group', info.group || '') + row('c32_sample', info.sample || '') +
+    (g ? row('c34_group', g, 'c34_groupTip', true) : row('c34_group', '', 'c34_groupTip', true, gEff ? `<span class="iim-auto">${escapeHtml(gEff)}</span><span class="iim-tag">${escapeHtml(t('c34_byFolder'))}</span>` : '')) +
+    row('c32_sample', info.sample || '', 'c34_sampleTip', true, info.sample ? '' : `<span class="iim-auto">${escapeHtml(t('c34_sampleEach'))}</span>`) +
     row('c32_scale', sc ? `${fmtNum(sc.px)} ${sc.unit}/px` : '');
   if (box.innerHTML !== html) box.innerHTML = html;
+}
+function initImgInfoMini() {
+  const box = $('#imgInfoMini');
+  if (box) box.addEventListener('click', (ev) => { if (ev.target.closest('[data-iim="edit"]') && state.entry && typeof openImageDialog === 'function') openImageDialog(state.entry.id); });
+}
+
+// ---- v1.4.24（用户：大小变化要顺滑，不要一下子跳）：高度过渡 ---------------------------------------------
+// smoothHeight(el, mutate)：记下高度 → 改内容 → 量新高度，在下一帧绘制前把高度设回旧值再过渡到新值（FLIP），
+// 结束后清掉内联样式（不影响之后的自然高度、用户调过的大小）。系统设置「减少动态效果」时不做动画
+const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function smoothHeight(el, mutate, ms) {
+  ms = ms || 180;
+  if (el && el._shDone) el._shDone();
+  if (!el || !el.isConnected || reduceMotion() || !el.offsetParent) { mutate(); return; }
+  const h0 = el.getBoundingClientRect().height;
+  mutate();
+  animateHeight(el, h0, el.getBoundingClientRect().height, ms);
+}
+function animateHeight(el, h0, h1, ms, after) {
+  if (Math.abs(h1 - h0) < 3 || reduceMotion()) { if (after) after(); return; }
+  const st = el.style, prev = { height: st.height, overflow: st.overflow, transition: st.transition };
+  st.transition = 'none'; st.overflow = 'hidden'; st.height = h0 + 'px';
+  void el.offsetHeight;
+  st.transition = `height ${ms}ms cubic-bezier(.2,.7,.2,1)`;
+  st.height = h1 + 'px';
+  let tm = 0;
+  const onEnd = (e) => { if (e.target === el && e.propertyName === 'height') done(); };
+  const done = () => { clearTimeout(tm); el.removeEventListener('transitionend', onEnd); Object.assign(st, prev); el._shDone = null; if (after) after(); };
+  tm = setTimeout(done, ms + 100);
+  el.addEventListener('transitionend', onEnd);
+  el._shDone = done;
+}
+// 面板 / 侧栏 / 对话框里的 <details>（「更多」、阈值计数的步骤等）：展开、收起都有过渡
+function initSmoothDetails() {
+  document.addEventListener('click', (ev) => {
+    const sm = ev.target.closest('summary'), d = sm && sm.parentElement;
+    if (!d || d.tagName !== 'DETAILS' || ev.defaultPrevented || reduceMotion() || !d.closest('.float-panel, #panel, dialog')) return;
+    ev.preventDefault();
+    if (d._shDone) d._shDone();
+    const h0 = d.getBoundingClientRect().height;
+    if (!d.open) { d.open = true; animateHeight(d, h0, d.getBoundingClientRect().height, 180); return; }
+    // 收起：先把高度过渡到只剩标题，再真正关上（否则内容先消失、留下一块空白慢慢缩）
+    const cs = getComputedStyle(d), px = (k) => parseFloat(cs[k]) || 0;
+    const h1 = sm.getBoundingClientRect().height + px('paddingTop') + px('paddingBottom') + px('borderTopWidth') + px('borderBottomWidth');
+    animateHeight(d, h0, h1, 160, () => { d.open = false; });
+  });
 }
 
 function initTheme() {
   applyTheme(currentTheme(), false);
   initThemeSwitch();
   initDock();
+  initColResize();   // v1.4.24
+  initHudDrag();     // v1.4.24
+  initImgInfoMini(); // v1.4.24
+  initSmoothDetails(); // v1.4.24
   applyHud();
 }
 
@@ -38940,13 +40114,13 @@ function makeFloating(panel, key, anchor, defPos, defaultOpen) {
     el.setPointerCapture(e.pointerId);
     panel.classList.add('moving');
     const sx = e.clientX, sy = e.clientY;
-    const move = (ev) => onMove(ev.clientX - sx, ev.clientY - sy);
-    const up = () => {
+    const move = (ev) => onMove(ev.clientX - sx, ev.clientY - sy, ev);
+    const up = (ev) => {
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerup', up);
       el.removeEventListener('pointercancel', up);
       panel.classList.remove('moving');
-      onEnd();
+      onEnd(ev);
     };
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerup', up);
@@ -38962,15 +40136,48 @@ function makeFloating(panel, key, anchor, defPos, defaultOpen) {
     }
     prefs.set('pos.' + key, pos);
   };
+  // v1.4.24（用户：文件夹面板拖动的功能没了）：拖停靠面板的标题栏 → 拿出来变成浮动面板，跟着鼠标走；
+  //   浮动面板拖回原来停靠的一侧（显示虚线框）松手 → 停靠回去。点一下不动不会拿出来。
+  const tearOff = (e) => {
+    e.preventDefault();
+    const sx = e.clientX, sy = e.clientY, R0 = panel.getBoundingClientRect();
+    const ox = sx - R0.left, oy = sy - R0.top;
+    let torn = false;
+    const move = (ev) => {
+      if (!torn) {
+        if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 10) return;
+        torn = true;
+        prefs.set('dock.' + key, false);
+        applyDock();
+        panel.classList.add('moving');
+      }
+      const w = panel.offsetWidth, h = panel.offsetHeight;
+      const l = clamp(ev.clientX - Math.min(ox, w - 24), 0, Math.max(0, vw() - w)), t = clamp(ev.clientY - Math.min(oy, 18), 0, Math.max(0, vh() - h));
+      fromRect(l, t, w, h); apply();
+      dockHint(key, ev);
+    };
+    const up = (ev) => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      panel.classList.remove('moving');
+      if (!torn) return;
+      if (!dockDrop(key, ev)) saveShown();
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  };
   head.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || e.target.closest('button, input')) return;
-    if (docked()) return;
+    if (docked()) { if (!isMobile()) tearOff(e); return; }
     if (free()) {
       const R = panel.getBoundingClientRect();   // 从屏幕上看到的位置开始拖
-      drag(head, e, (dx, dy) => {
+      drag(head, e, (dx, dy, ev) => {
         const l = clamp(R.left + dx, 0, Math.max(0, vw() - R.width)), t = clamp(R.top + dy, 0, Math.max(0, vh() - R.height));
         fromRect(l, t, R.width, R.height); apply();
-      }, saveShown);
+        dockHint(key, ev);
+      }, (ev) => { if (!dockDrop(key, ev)) saveShown(); });
       return;
     }
     const sw0 = stage.clientWidth, sh0 = stage.clientHeight;
@@ -39030,7 +40237,11 @@ function makeFloating(panel, key, anchor, defPos, defaultOpen) {
     if (R && R.width) { applySize(); fromRect(R.left, R.top, panel.offsetWidth, panel.offsetHeight); if (prefs.get('pos.' + key, null)) prefs.set('pos.' + key, pos); }
     apply();
   };
-  collapseBtn.addEventListener('click', () => setCollapsed(!panel.classList.contains('collapsed')));
+  collapseBtn.addEventListener('click', () => {
+    const c = !panel.classList.contains('collapsed');
+    if (docked()) smoothHeight(panel, () => setCollapsed(c));   // v1.4.24：停靠时折叠 / 展开有过渡
+    else setCollapsed(c);
+  });
   let inited = false;
   setCollapsed(!!prefs.get('collapsed.' + key, false));
   inited = true;
@@ -39414,7 +40625,7 @@ function initSummaryDialog() {
   initSidePanel();
   initTemplates();
   $('#sumCopy').addEventListener('click', async () => {
-    const text = summaryRows().map(r => r.join('\t')).join('\n');
+    const text = inExportLang(summaryRows).map(r => r.join('\t')).join('\n');
     try { await navigator.clipboard.writeText(text); } catch (e) {
       const ta = document.createElement('textarea');
       ta.value = text; document.body.appendChild(ta); ta.select();
@@ -40068,21 +41279,55 @@ function updateAiButtons() {
 
 // v1.4.15：「目标」里先列各对象专用的算法（训练好的 AI 模型 / 阈值法），再列简单斑点检测（原来的识别方案）
 //   m:<模型 key> → 内置网络模型（egglib.js）；t:<预设> → 阈值 + 分水岭（原「阈值计数」标签页，已合并到这里）
+// v1.4.24：学习计数并入 AI 计数——面板顶部「计数对象」大按钮（不再有 AI 计数 / 学习计数标签页），只有卵囊、蚊卵、菌落、噬斑。
+//   用户：「自学」「自定义」没用，去掉。hidden 的两项界面上不显示、启动时也不会选到，只留给旧代码与自动测试：
+//   l: → 自学（本项目 ✓ 过的图在本机学到的模型）；g: → 自定义（简单斑点检测 / 云端识别，原 AI 计数的界面）
 const AI_TARGETS = [
-  { id: 'm:anopheles-egg-blob', label: 'c25_tEgg' },
-  { id: 'm:mosquito-oocyst-spot', label: 'c25_tOocyst' },
-  { id: 't:colony', label: 'c25_tColony' },
-  { id: 't:plaque', label: 'c25_tPlaque' }
+  { id: 'm:mosquito-oocyst-spot', label: 'c25_tOocyst', short: 'c34_tOocyst', icon: 'ring' },
+  { id: 'm:anopheles-egg-blob', label: 'c25_tEgg', short: 'c34_tEgg', icon: 'egg' },
+  { id: 't:colony', label: 'c25_tColony', short: 'c34_tColony', icon: 'circle' },
+  { id: 't:plaque', label: 'c25_tPlaque', short: 'c34_tPlaque', icon: 'plaque' },
+  { id: 'l:', label: 'c34_tLearnTip', short: 'c34_tLearn', icon: 'check', hidden: true },
+  { id: 'g:', label: 'c34_tCustomTip', short: 'c34_tCustom', icon: 'spots', hidden: true }
 ];
-const aiTarget = () => { const v = prefs.get('ai.target', null); return AI_TARGETS.some(x => x.id === v) ? v : null; };
-function fillProfileSelect() {
-  const tg = aiTarget();
-  $('#aiProfile').innerHTML = `<optgroup label="${escapeHtml(t('c25_grpModels'))}">` +
-    AI_TARGETS.filter(x => !x.id.startsWith('m:') || BUILTIN_MODELS.some(m => 'm:' + m.key === x.id)).map(x => `<option value="${x.id}"${x.id === tg ? ' selected' : ''}>${escapeHtml(t(x.label))}</option>`).join('') +
-    `</optgroup><optgroup label="${escapeHtml(t('c25_grpSimple'))}">` +
-    ai.profiles.map(p => `<option value="${escapeHtml(p.id)}"${!tg && p.id === ai.profileId ? ' selected' : ''}>${escapeHtml(profileName(p))}</option>`).join('') + '</optgroup>';
+const AI_TARGET0 = 'm:mosquito-oocyst-spot';
+const aiTargetOk = (v) => AI_TARGETS.some(x => x.id === v) && (!v.startsWith('m:') || BUILTIN_MODELS.some(m => 'm:' + m.key === v));
+const aiTargets = () => AI_TARGETS.filter(x => !x.hidden && aiTargetOk(x.id));
+function aiTarget() {
+  const v = prefs.get('ai.target', null);
+  if (aiTargetOk(v)) return v;
+  return aiTargetOk(AI_TARGET0) ? AI_TARGET0 : (aiTargets()[0] || AI_TARGETS[2]).id;
 }
-// 选了专用算法时：模型 → 只留「目标」与「开始计数」；阈值 → 显示阈值计数的参数（预设跟着选项）
+// 旧版本的偏好 → 计数对象（只在启动时做一次）：学习计数页 → 当时给类别指定的内置模型；阈值计数页 → 菌落；其他 → 卵囊
+function migrateAiTarget() {
+  const raw = prefs.get('ai.target', undefined), mode = prefs.get('aiMode', null);
+  if (aiTargetOk(raw) && !(AI_TARGETS.find(x => x.id === raw) || {}).hidden) return;
+  let v = AI_TARGET0;
+  if (mode === 'learn') {
+    const picks = Object.values(prefs.get('lcPick', {}) || {});
+    const b = BUILTIN_MODELS.filter(m => picks.includes(m.id));
+    if (b.length) v = 'm:' + (b.find(m => m.kind === 'spot') || b[0]).key;
+  } else if (mode === 'threshold' || (typeof raw === 'string' && raw.startsWith('t:'))) v = 't:colony';
+  if (raw !== undefined || mode !== null) prefs.set('ai.target', aiTargetOk(v) ? v : AI_TARGET0);
+}
+function setAiTarget(id) {
+  if (!aiTargetOk(id)) return;
+  prefs.set('ai.target', id);
+  smoothHeight($('#aiPanel'), applyAiTarget);   // v1.4.24：阈值参数 / 模型卡片高度不同，过渡而不是跳
+}
+// 「自定义」里的识别方案（简单斑点检测）
+function fillProfileSelect() {
+  $('#aiProfile').innerHTML = ai.profiles.map(p => `<option value="${escapeHtml(p.id)}"${p.id === ai.profileId ? ' selected' : ''}>${escapeHtml(profileName(p))}</option>`).join('');
+}
+// 计数对象按钮：两行两列，点阵图标 + 短名称（完整说明在悬停提示）
+function renderAiTargets() {
+  const box = $('#aiTargets');
+  if (!box) return;
+  const tg = aiTarget();
+  const html = aiTargets().map(x => `<button type="button" class="ai-tg${x.id === tg ? ' active' : ''}" data-target="${x.id}" title="${escapeHtml(t(x.label))}" aria-pressed="${x.id === tg}">${pixIcon(x.icon, 18)}<span class="ai-tg-l">${escapeHtml(t(x.short))}</span></button>`).join('');
+  if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
+}
+// 选了计数对象后：模型 / 自学 → 大块界面；阈值 → 阈值计数的参数（预设跟着选项）；自定义 → 斑点检测
 function applyAiTarget() {
   syncAiMode();   // 先显示阈值参数（第一次会建好界面），再切预设
   const tg = aiTarget();
@@ -40144,16 +41389,12 @@ function saveEngineForm() {
 
 function initAiPanel() {
   loadAiProfiles();
+  migrateAiTarget();
   fillProfileSelect();
   fillProfileForm();
   $('#aiEngine').value = prefs.get('ai.engine', 'local');
   fillEngineForm();
-  $('#aiProfile').addEventListener('change', (e) => {
-    const v = e.target.value;
-    if (AI_TARGETS.some(x => x.id === v)) prefs.set('ai.target', v);
-    else { prefs.set('ai.target', null); ai.profileId = v; saveAiProfiles(); fillProfileForm(); }
-    applyAiTarget();
-  });
+  $('#aiProfile').addEventListener('change', (e) => { ai.profileId = e.target.value; saveAiProfiles(); fillProfileForm(); });
   $('#aiProfNew').addEventListener('click', () => {
     const base = clone(currentProfile());
     base.id = 'p-' + Date.now().toString(36);
@@ -40191,7 +41432,7 @@ function initAiPanel() {
   $('#aiEngine').addEventListener('change', (e) => { prefs.set('ai.engine', e.target.value); fillEngineForm(); });
   ['aiKey', 'aiModel', 'aiUrl'].forEach(id => $('#' + id).addEventListener('change', saveEngineForm));
   $('#aiRemember').addEventListener('change', saveEngineForm);
-  $('#aiRun').addEventListener('click', () => { const tg = aiTarget(); if (tg && tg.startsWith('m:')) countWithBuiltin(tg.slice(2)); else aiRun('count'); });
+  $('#aiRun').addEventListener('click', () => aiRun('count'));
   $('#aiVerify').addEventListener('click', () => aiRun('verify'));
   $('#aiBatch').addEventListener('click', () => openBatchCount());
   $('#aiStop').addEventListener('click', () => { if (ai.abort) ai.abort.abort(); });
@@ -40218,6 +41459,7 @@ function refreshAiPanel() {
   if (!$('#aiPanel')) return;
   fillCategorySelects();
   updateAiSuggestBox();
+  if (typeof refreshLearnUI === 'function') refreshLearnUI();   // v1.4.24：模型卡片显示「→ 当前类别」
   $('#aiScope').querySelector('[value="selection"]').disabled = !(state.region && state.region.length >= 3);
 }
 
@@ -40272,12 +41514,15 @@ async function runBatchCount() {
   $('#batchDialog').close();
   if (!ids.length || bc.busy) return;
   const mode = bc.mode, startId = state.activeId;
+  if (mode.kind === 'learn') learnPickReset();   // v1.4.24：计数对象「自学」——当前类别用它自己学到的模型
+  let only;   // v1.4.24：内置模型只数这个模型 → 当前类别（与单张「自动数这张图」相同）
   if (mode.kind === 'model') {   // 记住当前类别用这个内置模型（与单张「AI 计数」相同）
     const m = BUILTIN_MODELS.find(x => x.key === mode.key);
     let cat = findCat(state.currentCat);
     if (!cat || cat.review) cat = state.doc.categories.find(c => !c.review);
     if (!m || !cat) return;
     const pick = Object.assign({}, prefs.get('lcPick', {}) || {}); pick[cat.name] = m.id; prefs.set('lcPick', pick);
+    only = { cat: cat.name, m };
   }
   const P = mode.kind === 'thr' ? clone(acParams()) : null, proc = mode.kind === 'thr' && state.doc.proc ? clone(state.doc.proc) : null;
   bc.busy = true; pk.cancel = false;
@@ -40290,7 +41535,7 @@ async function runBatchCount() {
   const start = async (i) => {
     const e = state.ws.images[ids[i]];
     if (!e || e.doc.stack || isTallyEntry(e)) return null;
-    const plans = await countPlans(e);
+    const plans = await countPlans(e, only);
     return plans.length ? countCompute(e, plans, { batch: true }) : null;
   };
   // 按顺序开始；同时在算的不超过 K 张，内存估计不超过 eggBudget（至少一张）
@@ -40315,7 +41560,7 @@ async function runBatchCount() {
       await activateImage(ids[i]);
       if (mode.kind === 'thr') total += await acCountActive(P, proc);
       else if (res) total += countApply(res, true);
-      else total += await countCurrent(true);
+      else total += await countCurrent(true, only);
       done++;
     }
   } catch (err) { console.error(err); toast(t('c16_runFailed', { msg: err.message || err }), 6000); }
@@ -41162,6 +42407,12 @@ function initUI() {
   window.addEventListener('drop', (e) => {
     e.preventDefault();
     stage.classList.remove('dragging');
+    // v1.4.24：拖进文件夹 → 递归读取，打开导入窗口（有子文件夹时默认按子文件夹分组）。entries 只能在 drop 事件里同步取
+    const ents = e.dataTransfer && e.dataTransfer.items ? Array.from(e.dataTransfer.items).map(it => (it.kind === 'file' && it.webkitGetAsEntry ? it.webkitGetAsEntry() : null)).filter(Boolean) : [];
+    if (ents.some(en => en.isDirectory)) {
+      filesFromEntries(ents).then(fs => { if (!fs.length) { toast(t('c15_dirEmpty')); return; } if ($('#importDialog').open) importerAdd(fs); else openImporter(fs); });
+      return;
+    }
     const files = e.dataTransfer ? Array.from(e.dataTransfer.files) : [];
     if (files.length && $('#importDialog').open) { importerAdd(files); return; }   // 导入窗口打开时：加入待导入列表
     // v1.4.11.4：学习数据包（.learn.zip，可多卷）拖进窗口 → 直接加入学习集
@@ -41350,6 +42601,11 @@ function placeCatEditor() {
   if (!wrap) { wrap = document.createElement('li'); wrap.id = 'catEditWrap'; wrap.className = 'cat-edit'; }
   if (ed.parentElement !== wrap) wrap.append(ed, del);
   if (li.nextElementSibling !== wrap) li.after(wrap);
+  // v1.4.24：当前类别换了 → 编辑器在新位置从 0 展开（列表只是更新计数时不动）
+  const key = state.activeId + ':' + state.currentCat;
+  if (placeCatEditor.last && placeCatEditor.last !== key && placeCatEditor.lastDoc === state.activeId && typeof animateHeight === 'function') animateHeight(wrap, 0, wrap.getBoundingClientRect().height, 180);
+  placeCatEditor.last = key;
+  placeCatEditor.lastDoc = state.activeId;
 }
 
 function updateCategoryList() {
@@ -41447,7 +42703,7 @@ function liveEnd(key) {
 
 // ---- 类别编辑器 -----------------------------------------------------------------
 // v1.4.23（用户：图标做成像素风格）：形状按钮用 11×11 点阵（每个点一格，线条隔一格一个点；实心圆为实心点阵）。只用于按钮，图上标记的画法不变
-const PIX_SHAPES = {"circle": "42526233435363732434445464748425354555657585263646566676863747576777485868", "ring": "95877859382715233251728355", "square": "11315171911939597999131517939597", "triangle": "514363357527871939597999", "diamond": "5173957759371533", "star": "514363248404a43676298957", "cross": "113355779991733719", "plus": "515355575915357595"};
+const PIX_SHAPES = {"circle": "42526233435363732434445464748425354555657585263646566676863747576777485868", "ring": "95877859382715233251728355", "square": "11315171911939597999131517939597", "triangle": "514363357527871939597999", "diamond": "5173957759371533", "star": "514363248404a43676298957", "cross": "113355779991733719", "plus": "515355575915357595", "egg": "71819162a2539344843575266617570848192939", "plaque": "405060213141516171811222324252627282921323337383930414248494a40515258595a50616268696a6172737778797182838485868788898293949596979894a5a6a", "check": "152637485766758493a2", "spots": "1222132371817282556556662838293987978898"};   // egg / plaque / check / spots：v1.4.24 计数对象
 function pixIcon(shape, px) {
   const s = PIX_SHAPES[shape] || '';
   let dots = '';
@@ -41682,6 +42938,7 @@ function setLanguage(lang) {
   updateTallyPanel();   // v1.4.10.1
   if (typeof refreshOpHelp === 'function') refreshOpHelp();   // v1.4.10.4
   if (typeof syncAiMode === 'function') { syncAiMode(); updateAutoCountUI(); }   // v1.4.10.2：自动计数的说明文字、AI 面板切换按钮
+  if (typeof scheduleFitToolbar === 'function') scheduleFitToolbar();   // v1.4.24：换语言后工具栏重新适配宽度
   scheduleLiveUpdate();
   fillProfileSelect();
   fillProfileForm();

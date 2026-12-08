@@ -2,7 +2,7 @@
 // 联网时优先取最新版本（更新会自动生效），离线时用缓存。
 // v1.4.17：取文件时跳过浏览器的 HTTP 缓存（cache: 'no-cache'，用 ETag 向服务器确认），新版本发布后下次打开即生效；
 //   version.json 不经缓存（页面用它判断有没有新版本）。
-const CACHE = 'counting-helper-1.4.23';
+const CACHE = 'counting-helper-2.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
