@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Counting Helper v2.0
+  Counting Helper v2.0.2
   Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
   Free for non-commercial research and teaching; may be shared unmodified.
   Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -1279,18 +1279,7 @@ body.mobile .pk-row { min-height: 38px; font-size: 15px; }
 #taskCard .tc-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 body.mobile #taskCard { bottom: 130px; }
 
-/* v1.4.14：新功能导览 —— 更活泼：渐变边框、弹出动画、彩纸 */
-#tour.tour-wn .tour-card { border: 0; box-shadow: 0 10px 40px rgba(0,0,0,0.35); background: linear-gradient(#fffdf5, #fffdf5) padding-box, linear-gradient(135deg, #ff5252, #ffb300, #43a047, #1e88e5, #8e24aa) border-box; border: 3px solid transparent; }
-#tour.tour-wn .tour-title { font-size: 18px; }
-#tour.tour-wn .tour-step { color: #8e24aa; font-weight: 600; letter-spacing: 0.02em; }
-#tour.tour-wn .tour-ring { border-color: #ff9800; box-shadow: 0 0 0 4px rgba(255,152,0,0.35), 0 0 0 9999px rgba(0,0,0,0.45); animation: wnPulse 1.4s ease-in-out infinite; }
-#tour.tour-wn .tour-body b { color: #d84315; }
-#tour .tour-card.wn-pop { animation: wnPop 0.38s cubic-bezier(.2,1.4,.4,1); }
-@keyframes wnPop { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-@keyframes wnPulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(255,152,0,0.35), 0 0 0 9999px rgba(0,0,0,0.45); } 50% { box-shadow: 0 0 0 10px rgba(255,152,0,0.15), 0 0 0 9999px rgba(0,0,0,0.45); } }
-.wn-confetti { position: fixed; top: -12px; width: 8px; height: 14px; border-radius: 2px; pointer-events: none; z-index: 1; animation-name: wnFall; animation-timing-function: cubic-bezier(.3,.6,.6,1); animation-fill-mode: forwards; }
-@keyframes wnFall { to { top: 105vh; transform: rotate(720deg) translateX(40px); opacity: 0.7; } }
-@media (prefers-reduced-motion: reduce) { #tour .tour-card.wn-pop, #tour.tour-wn .tour-ring { animation: none; } }
+/* v1.4.14 的新功能导览样式（彩虹边框、彩纸）在 v2.0 改为 2.0 界面风格，见 theme.css「v2.0：引导 / 新功能导览 / 更新卡片」 */
 
 /* v1.4.14：状态栏「🎨 图像已调整」+ 恢复原图 */
 #stAdj { display: inline-flex; align-items: center; gap: 2px; background: #fff3e0; color: #e65100; border: 1px solid #ffb74d; border-radius: 12px; padding: 0 4px; white-space: nowrap; }
@@ -1847,6 +1836,7 @@ input.sw:checked { background: var(--strong); border-color: var(--strong); }
 body.th-dark input.sw:checked { background: #E9E9EC; border-color: #E9E9EC; }
 body.th-dark input.sw:checked::after { background: #1A1A1C; }
 input.sw:checked::after { transform: translateX(16px); }
+body.mobile input.sw.sw { width: 36px; height: 20px; }   /* 手机上复选框统一 20 × 20（style.css），开关要保持 36 × 20 */
 input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lc-sens { flex-wrap: nowrap; gap: 10px; color: var(--muted); }
 .lc-sens input[type=range] { flex: 1; min-width: 0; }
@@ -1864,6 +1854,299 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 .shape-btn.active { background: var(--metal); border-color: var(--metal-bd); }
 .shape-btn.active svg.pix { color: var(--metal-tx); }
 .lc-status.lc-card .lc-ic svg.pix { width: 16px; height: 16px; display: block; }
+
+/* ---- v2.0：引导 / 新功能导览 / 更新卡片用 2.0 界面（用户：更新界面最好用 2.0 UI）----------------------------
+   磨砂卡片（--grain + --menu）、细边、金属主按钮、等宽小标题、点阵进度点；高亮框用中性色（黄色只给当前类别标签）。 */
+#tour .tour-card { background: var(--grain) 0 0 / 140px 140px, var(--menu); color: var(--text); border: 1px solid var(--hair2); border-radius: 16px;
+  box-shadow: var(--frost-hi), 0 18px 50px rgba(0,0,0,.42); padding: 16px 18px 14px; }
+#tour .tour-card .muted { color: var(--muted); }
+#tour .tour-card h3 { color: var(--strong); font-weight: 600; }
+#tour .tour-body kbd { background: var(--input); color: var(--text); border-color: var(--hair2); }
+#tour .tour-never { color: var(--muted); }
+#tour .tour-btns button { background: var(--panel-2); color: var(--text); border: 1px solid var(--hair2); border-radius: 999px; padding: 5px 14px; }
+#tour .tour-btns button.primary { background: var(--metal); color: var(--metal-tx); border-color: var(--metal-bd); box-shadow: var(--metal-sh); }
+#tour .tour-arrow.up { border-bottom-color: var(--menu); }
+#tour .tour-arrow.down { border-top-color: var(--menu); }
+#tour .tour-arrow.left { border-right-color: var(--menu); }
+#tour .tour-arrow.right { border-left-color: var(--menu); }
+#tour .tour-ring { border: 1.5px solid var(--strong); border-radius: 12px; box-shadow: 0 0 0 4px rgba(128,128,132,.3), 0 0 0 9999px rgba(0,0,0,.5); animation: tourRing20 1.8s ease-in-out infinite; }
+@keyframes tourRing20 { 50% { box-shadow: 0 0 0 9px rgba(128,128,132,.1), 0 0 0 9999px rgba(0,0,0,.5); } }
+#tour.tour-wn .tour-step { font: 10px ui-monospace, "JetBrains Mono", Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+#tour.tour-wn .tour-title { font-size: 17px; margin: 4px 0 8px; }
+#tour.tour-wn .tour-title.wn-hero { font-family: 'CH Dot', ui-monospace, monospace; font-weight: 400; font-size: 26px; letter-spacing: .06em; line-height: 1.15; margin: 8px 0 12px; }
+#tour.tour-wn .tour-body b { color: var(--strong); }
+#tour .wn-row { display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 8px 0; }
+#tour .wn-row + .wn-row { border-top: 1px dashed var(--hair2); }
+#tour .wn-row > i { font: normal 9.5px/1.9 ui-monospace, "JetBrains Mono", Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+#tour .wn-was > div { color: var(--muted); }
+#tour .wn-now > i { color: var(--strong); }
+#tour .wn-now > i::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; }
+#tour .tour-btns .wn-dots { display: flex; justify-content: center; align-items: center; gap: 5px; min-width: 0; }
+#tour .wn-dots i { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--hair2); transition: background .2s, transform .2s; }
+#tour .wn-dots i.done { background: var(--muted); }
+#tour .wn-dots i.on { background: var(--strong); transform: scale(1.35); }
+#tour .tour-card.wn-pop { animation: wnRise20 .26s cubic-bezier(.2,.8,.2,1); }
+@keyframes wnRise20 { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #tour .tour-card.wn-pop, #tour .tour-ring { animation: none; } }
+/* 右下角提醒卡片（新版本、临时文件、添加到主屏幕……） */
+.temp-warn { background: var(--grain) 0 0 / 140px 140px, var(--menu); color: var(--text); border: 1px solid var(--hair2); border-radius: 14px;
+  box-shadow: var(--frost-hi), 0 12px 32px rgba(0,0,0,.32); padding: 12px 14px; }
+.temp-warn b { color: var(--strong); }
+.temp-warn-btns a.btn, .temp-warn-btns button.primary { background: var(--metal); color: var(--metal-tx); border: 1px solid var(--metal-bd); box-shadow: var(--metal-sh); border-radius: 999px; padding: 4px 12px; }
+.temp-warn-btns button { background: var(--panel-2); color: var(--text); border: 1px solid var(--hair2); border-radius: 999px; padding: 4px 12px; }
+.upd-card .upd-kick { font: 10px ui-monospace, "JetBrains Mono", Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+/* ===========================================================================
+   v2.0.2 手机界面（body.mobile；用户：手机版要用上 2.0 的精简设计，不要左右滑）
+   顶栏（像素字 + ＋ + ⋯）· 信息行（#status）· 图片 · 底栏固定 5 格（#tools）
+   底部面板：工具（#toolGrid）、类别（#panel）、菜单（#mobMenuSheet）；弹出菜单在手机上也从底部升起
+   文字与图标在格子里居中（flex 居中 + text-align: center）；面板位置跟着底栏（--mob-dock-b / --mob-dock-l，mobile.js）
+   底部手势条区域：viewport-fit=cover + env(safe-area-inset-*)（CSS Environment Variables Module Level 1）
+   =========================================================================== */
+.mob-head, #stPos, #stCount, .m-ico, .m-lbl, #mobToolBtn, #mobAiBtn { display: none; }
+body:not(.mobile) .m-sheet, body:not(.mobile) .mob-dim, body:not(.mobile) #toolGrid > .m-sheet-head, body:not(.mobile) #toolGrid > .op-help { display: none !important; }
+#toolGrid { display: contents; }
+#mobMenuSheet svg path { stroke-dasharray: 0 3.05; stroke-width: 2.35; stroke-linecap: round; }
+#mobToolBtn[data-t="marker"] svg path { stroke-dasharray: none; }
+
+/* ---- 整体：竖屏三行（顶栏 / 信息行 / 主区） ---- */
+body.mobile { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); background: var(--bg); }
+body.mobile #toolbar { grid-row: 1; grid-column: 1; }
+body.mobile #status { grid-row: 2; grid-column: 1; }
+body.mobile > main { grid-row: 3; grid-column: 1; }
+
+/* ---- 顶栏：与浏览器顶部同色（theme-color = 页面底色） ---- */
+body.mobile #toolbar, body.mobile.immersive #toolbar { display: flex; flex-wrap: nowrap; overflow: visible; min-height: 0; border: none; box-shadow: none; background: transparent;
+  padding: env(safe-area-inset-top, 0px) calc(10px + env(safe-area-inset-right, 0px)) 0 calc(16px + env(safe-area-inset-left, 0px)); }
+body.mobile #toolbar > :not(.mob-head) { display: none !important; }
+body.mobile .mob-head { display: flex; align-items: center; gap: 8px; width: 100%; height: 54px; }
+body.mobile .mob-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; font-family: 'CH Dot', ui-monospace, monospace; font-size: clamp(12px, 4.2vw, 17px); line-height: 1;
+  letter-spacing: .12em; color: var(--brand); pointer-events: none; user-select: none; }
+body.mobile #toolbar .mob-rb { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; min-height: 0; padding: 0; margin: 0;
+  border-radius: 50%; border: 1px solid var(--hair2); background: var(--input); color: var(--text); box-shadow: none; }
+body.mobile #toolbar .mob-rb svg { display: block; width: 22px; height: 22px; }
+body.mobile #toolbar .mob-rb.mob-metal { background: var(--metal); color: var(--metal-tx); border-color: var(--metal-bd); box-shadow: var(--metal-sh); }
+body.mobile #toolbar .mob-rb.on:not(.mob-metal) { background: var(--metal); color: var(--metal-tx); border-color: var(--metal-bd); }
+
+/* ---- 信息行：第几张 · 图片名 · 本图计数 · 保存状态 ---- */
+body.mobile #status { display: flex; align-items: center; gap: 10px; height: 46px; min-height: 46px; margin: 0 calc(10px + env(safe-area-inset-right, 0px)) 6px calc(10px + env(safe-area-inset-left, 0px));
+  padding: 0 6px 0 12px; border: none; border-radius: 14px; background: var(--card); box-shadow: var(--card-sh); font-size: 13px; white-space: nowrap; overflow: hidden; }
+body.mobile #status > * { flex: none; }
+body.mobile #stTotal, body.mobile #stCats, body.mobile #stPrev, body.mobile #stNext, body.mobile #status > .spacer, body.mobile #stCoords, body.mobile #stTpl, body.mobile #appVersion { display: none !important; }
+body.mobile #stPos { display: flex; flex-direction: column; justify-content: center; gap: 2px; line-height: 1; }
+body.mobile #stPos i, body.mobile #stCount i { font-style: normal; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 9.5px; letter-spacing: .14em; color: var(--muted); }
+body.mobile #stPos b { font-family: 'CH Dot', ui-monospace, monospace; font-weight: 400; font-size: 12px; letter-spacing: .04em; color: var(--text); }
+body.mobile #stImage { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; }
+body.mobile #stCount { display: flex; align-items: center; gap: 6px; }
+body.mobile #stCount b { font-family: 'CH Dot', ui-monospace, monospace; font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: .06em; color: var(--strong); }
+body.mobile #stSaved { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-size: 0; }
+body.mobile #stSaved::before { margin: 0 !important; width: 8px !important; height: 8px !important; }
+body.mobile #stAdj, body.mobile #stMissing, body.mobile #stSel { min-width: 0; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+
+/* ---- 全屏：顶栏、信息行也收起，右上角留一个 ⤢ 退出（返回键 / 手势退出浏览器全屏时同样退出，naming.js） ---- */
+body.mobile.immersive #toolbar, body.mobile.immersive #status { display: none !important; }
+body.mobile.immersive #tools > .mob-full:not(#toolGrid) { display: inline-flex !important; position: fixed; z-index: 42; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px));
+  align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%;
+  border: 1px solid var(--metal-bd); background: var(--metal); color: var(--metal-tx); box-shadow: var(--metal-sh); }
+body.mobile.immersive #tools > .mob-full > span { display: none !important; }
+body.mobile.immersive #tools > .mob-full .mf-ico { font-size: 18px; line-height: 1; }
+
+/* ---- 主区：图片在上、底栏在下 ---- */
+body.mobile main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+body.mobile #stage { grid-row: 1; grid-column: 1; }
+
+/* ---- 底栏：固定 5 格，不滚动；图标与文字在格子里居中 ---- */
+body.mobile #tools { grid-row: 2; grid-column: 1; position: relative; z-index: 45; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; grid-template-rows: auto; gap: 4px;
+  padding: 6px calc(6px + env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) calc(6px + env(safe-area-inset-left, 0px));
+  overflow: visible; border: none; border-top: 1px solid var(--hair2); background: var(--panel); }
+body.mobile #tools > :not(.mob-slot):not(#toolGrid) { display: none !important; }
+body.mobile #tools > .mob-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; box-sizing: border-box;
+  width: auto; min-width: 0; max-width: none; height: 60px; min-height: 0; padding: 4px 3px; margin: 0; border-radius: 14px; border: 1px solid transparent;
+  background: transparent; box-shadow: none; color: var(--text); font-size: 12px; line-height: 1.15; text-align: center; -webkit-tap-highlight-color: transparent; }
+body.mobile #tools > .mob-slot:disabled { opacity: .45; }
+body.mobile #tools > .mob-slot.on { background: var(--input); border-color: var(--hair2); }
+body.mobile #tools > .mob-slot svg { display: block; flex: none; width: 24px; height: 24px; }
+body.mobile #tools > .mob-slot > span, body.mobile #tools > .mob-slot .mf-lbl { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.mobile #tools > .mob-slot.m-up::after { content: '▲'; position: absolute; top: 3px; right: 6px; font-size: 7px; line-height: 1; color: var(--muted); }
+body.mobile #tools > .mob-slot.m-up.on::after { content: '▼'; }
+body.mobile #tools #mobCatBtn > .mc-top { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; min-width: 0; }
+body.mobile #mobCatBtn .sw { flex: none; width: 14px; height: 14px; border-radius: 50%; border: none; box-shadow: inset 0 0 0 1px rgba(128, 128, 128, .45); }
+body.mobile #mobCatBtn .mob-cat-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+body.mobile #tools #mobCatBtn .mob-cat-key { display: inline-block; position: static; padding: 0 5px; border: 1px solid var(--hair2); border-radius: 4px; background: transparent;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 10px; line-height: 14px; color: var(--muted); }
+body.mobile #tools #mobCatBtn .mob-cat-key[hidden] { display: none; }
+body.mobile #mobCatBtn .mob-cat-lbl { display: none !important; }
+body.mobile #tools #mobToolBtn > .mt-ico { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
+body.mobile #tools .mob-files .mf-n { font-weight: 400; color: var(--muted); margin-left: 4px; }
+body.mobile #tools .mob-files .mf-n:empty { display: none; }
+
+/* ---- 底部面板（工具 / 类别 / 菜单）共同的样子 ---- */
+body.mobile .m-sheet:not([hidden]), body.mobile #toolGrid.open, body.mobile main:not(.side-hidden) > #panel {
+  position: fixed; z-index: 44; left: 0; right: 0; top: auto; bottom: var(--mob-dock-b, 76px); width: auto; box-sizing: border-box;
+  max-height: calc(100dvh - var(--mob-dock-b, 76px) - 10px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px calc(12px + env(safe-area-inset-right, 0px)) 14px calc(12px + env(safe-area-inset-left, 0px));
+  background: var(--menu); color: var(--text); border: 1px solid var(--hair2); border-bottom: none; border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 30px rgba(0,0,0,.2); animation: mSheetIn .2s cubic-bezier(.2, .8, .2, 1); }
+body.mobile .m-sheet::before, body.mobile #toolGrid.open::before, body.mobile #panel::before {
+  content: ''; position: absolute; left: 50%; top: 8px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--hair2); }
+body.mobile .mob-dim:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 43; background: rgba(10, 10, 12, .34); animation: mDimIn .2s ease-out; -webkit-tap-highlight-color: transparent; }
+@keyframes mSheetIn { from { transform: translateY(22px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mDimIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body.mobile .m-sheet, body.mobile #toolGrid, body.mobile #panel, body.mobile .mob-dim, body.mobile .ctx-menu { animation: none !important; } }
+/* 面板标题栏：等宽英文小字 + 本地语言粗体；右边是按钮（× 在最右） */
+body.mobile .m-sheet-head { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; min-height: 36px; }
+body.mobile .m-tt { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; }
+body.mobile .m-tt i, body.mobile .m-sec-t { font-style: normal; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: .16em; color: var(--muted); }
+body.mobile :is(.m-tt, .m-sec-t) i { font-style: normal; }
+body.mobile .m-tt b { font-size: 16px; font-weight: 600; color: var(--text); }
+body[data-lang="en"] .m-tt > i, body[data-lang="en"] .m-loc { display: none; }
+body.mobile .m-head-sp { flex: 1 1 auto; }
+body.mobile :is(#tools, #mobMenuSheet) .m-sheet-head button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; min-width: 0; min-height: 0; padding: 0; margin: 0;
+  border-radius: 50%; border: 1px solid var(--hair2); background: transparent; color: var(--text); font-size: 20px; line-height: 1; box-shadow: none; }
+body.mobile :is(#tools, #mobMenuSheet) .m-sheet-head button svg { display: block; width: 20px; height: 20px; }
+body.mobile .m-sheet-head .m-x { order: 9; }
+body.mobile .m-sheet-head .op-help-btn { font-size: 15px; }
+body.mobile .m-sheet .op-help, body.mobile #toolGrid > .op-help { grid-column: 1 / -1; margin: -4px 2px 10px; font-size: 12.5px; color: var(--muted); }
+
+/* ---- 工具面板：4 列格子 ---- */
+body.mobile #toolGrid:not(.open) { display: none; }
+body.mobile #toolGrid.open { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; align-content: start; }
+body.mobile #toolGrid > .m-sheet-head { grid-column: 1 / -1; margin-bottom: 4px; }
+body.mobile #toolGrid > .nav-sep { display: none; }
+body.mobile #tools #toolGrid > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; position: relative; box-sizing: border-box;
+  width: auto; min-width: 0; height: auto; min-height: 68px; padding: 7px 4px; margin: 0; border-radius: 14px; border: 1px solid var(--hair); background: var(--input);
+  color: var(--text); font-size: 12px; line-height: 1.15; text-align: center; box-shadow: none; }
+body.mobile #tools #toolGrid > button.active { background: var(--metal); color: var(--metal-tx); border-color: var(--metal-bd); box-shadow: var(--metal-sh); }
+body.mobile #tools #toolGrid > button svg, body.mobile #toolGrid .tool-icon svg { display: block; width: 24px; height: 24px; }
+body.mobile #tools #toolGrid > button > span:not(.tool-icon) { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; overflow: hidden; white-space: normal; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; line-height: 1.15; font-size: 12px; }
+body.mobile #tools #toolGrid > button .tool-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
+body.mobile #tools #toolGrid > button kbd { display: none; }
+body.mobile #tools #toolGrid > button .fly-tri { position: absolute; right: 6px; bottom: 4px; font-size: 8px; font-style: normal; line-height: 1; color: var(--muted); }
+body.mobile #tools #toolGrid > button.active .fly-tri { color: inherit; opacity: .6; }
+
+/* ---- ⋯ 菜单：5 组，每组 4 格 ---- */
+body.mobile .m-sheet:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+body.mobile .m-sheet .m-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -2px; padding: 0 2px 2px; }
+body.mobile .m-sec-t { margin: 14px 4px 7px; font-size: 10px; }
+body.mobile .m-sec:first-child .m-sec-t { margin-top: 0; }
+body.mobile .m-sec-t .m-loc { letter-spacing: .04em; }
+body.mobile .m-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+body.mobile .m-tiles:empty, body.mobile .m-sec:has(> .m-tiles:empty) { display: none; }
+body.mobile #mobMenuSheet .m-tiles > button, body.mobile #mobMenuSheet .m-tiles > .lang-select, body.mobile #mobMenuSheet .m-tiles > #themeSw, body.mobile #mobMenuSheet #hudView > button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; position: relative; box-sizing: border-box;
+  width: auto; min-width: 0; max-width: none; height: auto; min-height: 68px; padding: 7px 4px; margin: 0; border-radius: 14px; border: 1px solid var(--hair);
+  background: var(--input); color: var(--text); box-shadow: none; font-size: 0; line-height: 1.15; text-align: center; overflow: hidden; }
+body.mobile #mobMenuSheet .m-tiles > button.active, body.mobile #mobMenuSheet #hudView > button.active { background: var(--metal); color: var(--metal-tx); border-color: var(--metal-bd); box-shadow: var(--metal-sh); }
+body.mobile #mobMenuSheet .m-tiles svg { display: block; flex: none; width: 24px; height: 24px; }
+body.mobile #mobMenuSheet .m-tiles button > span, body.mobile #mobMenuSheet .m-tiles button > .m-lbl, body.mobile #mobMenuSheet #hudView .hud-lbl {
+  display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; overflow: hidden; white-space: normal; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; line-height: 1.15; font-size: 12px; }
+body.mobile #mobMenuSheet .m-ico { display: block; font-style: normal; }
+body.mobile #mobMenuSheet .m-tiles button > span.io-mob, body.mobile #mobMenuSheet #btnGrid .caret { display: none !important; }
+body.mobile #mobMenuSheet .io-full { display: block !important; }
+body.mobile #mobMenuSheet .m-sub::after { content: '▸'; position: absolute; right: 7px; bottom: 5px; font-size: 10px; line-height: 1; color: var(--muted); }
+body.mobile #mobMenuSheet .m-sub.active::after { color: inherit; opacity: .6; }
+/* 语言：下拉框就是格子里的文字（点开系统选择器） */
+body.mobile #mobMenuSheet .lang-select select { width: 100%; min-height: 0; height: auto; padding: 0 2px; margin: 0; border: none; background: transparent; color: var(--text);
+  font-size: 12px; text-align: center; text-align-last: center; -webkit-appearance: none; appearance: none; box-shadow: none; }
+/* 深色 / 浅色开关 */
+body.mobile #mobMenuSheet #themeSw { flex-direction: column; gap: 6px; cursor: pointer; }
+body.mobile #mobMenuSheet #themeSw .ts-lbl { font-size: 12px; color: var(--text); }
+/* 显示组：4 个开关 + 透明度 + 缩放 */
+body.mobile #mobMenuSheet #hudView { display: contents; }
+body.mobile #mobMenuSheet #hudView > .slider-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 12px; background: var(--input); border: 1px solid var(--hair); font-size: 12.5px; color: var(--muted); }
+body.mobile #mobMenuSheet #hudView > .slider-label > span { display: inline !important; }
+body.mobile #mobMenuSheet #hudView > .slider-label input { flex: 1 1 auto; min-width: 0; width: auto; }
+body.mobile #mobMenuSheet #hudZoom { order: 1; grid-column: 1 / span 3; display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 44px; padding: 0 4px; border-radius: 12px; background: var(--input); border: 1px solid var(--hair); }
+body.mobile #mobMenuSheet #hudZoom button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; height: 36px; min-height: 0; padding: 0; border: none; border-radius: 10px; background: transparent; color: var(--text); font-size: 12.5px; box-shadow: none; }
+body.mobile #mobMenuSheet #hudZoom svg { width: 20px; height: 20px; }
+body.mobile #mobMenuSheet .m-tiles > .mob-full-tb { order: 2; flex-direction: row; gap: 4px; height: 44px; min-height: 0; padding: 0 4px; border-radius: 12px; }
+body.mobile #mobMenuSheet .m-tiles > .mob-full-tb > .m-lbl { font-size: 11.5px; line-height: 1.1; text-align: left; }
+body.mobile #mobMenuSheet .m-tiles > .mob-full-tb svg { width: 20px; height: 20px; }
+body.mobile #mobMenuSheet #hudZoom .zoom-label { display: inline-block !important; flex: 1 1 0; min-width: 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+/* ---- 类别面板（#panel） ---- */
+body.mobile #panelToggle, body.mobile #readout { display: none !important; }
+body.mobile main:not(.side-hidden) > #panel { max-height: min(74dvh, calc(100dvh - var(--mob-dock-b, 76px) - 10px)); }
+body.mobile #panel #catSection { margin-top: 0; padding-top: 0; border-top: none; }
+body.mobile #catSection .panel-head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; min-height: 38px; }
+body.mobile #catSection .panel-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text); }
+body.mobile #catSection .panel-head h2::before { content: 'CATEGORIES'; margin-right: 8px; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: .16em; color: var(--muted); }
+body[data-lang="en"].mobile #catSection .panel-head h2 { font-size: 0; }
+body[data-lang="en"].mobile #catSection .panel-head h2::before { font-size: 11px; }
+body.mobile #catSection .panel-head #addCat { flex: none; height: 36px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--hair2); background: transparent; color: var(--text); font-size: 13.5px; box-shadow: none; }
+body.mobile #catSection .panel-head #panelClose { order: 9; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid var(--hair2); background: transparent; color: var(--text); font-size: 20px; }
+body.mobile #catList { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; }
+body.mobile #catList > .cat-item { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 6px 4px 12px; border-radius: 12px; border: 1px solid transparent; font-size: 15px; }
+body.mobile #catList > .cat-item.active { background: var(--input); border-color: var(--hair2); }
+body.mobile #catList > .cat-item.active:has(+ .cat-edit) { border-radius: 12px 12px 0 0; border-bottom-color: transparent; }
+body.mobile #catList .cat-key { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 10px; min-width: 16px; text-align: center; border: 1px solid var(--hair2); border-radius: 4px; color: var(--muted); }
+body.mobile #catList .cat-key:empty { visibility: hidden; }
+body.mobile #catList .cat-icon { width: 22px; height: 22px; flex: none; }
+body.mobile #catList .cat-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.mobile #catList .cat-count { font-family: 'CH Dot', ui-monospace, monospace; font-weight: 400; font-size: 17px; letter-spacing: .04em; }
+body.mobile #catList > .cat-edit { list-style: none; margin: 0 0 6px; padding: 6px 12px 12px; background: var(--input); border: 1px solid var(--hair2); border-top: none; border-radius: 0 0 12px 12px; }
+body.mobile .cat-edit #catEditor .field { margin: 6px 0 4px; }
+body.mobile .cat-edit #catEditor .field > .label { display: none; }
+body.mobile .cat-edit #catEditor .field:last-child > .label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+body.mobile .cat-edit .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+body.mobile .cat-edit .swatch { width: 30px; height: 30px; min-width: 30px; padding: 0; border-radius: 50%; }
+body.mobile .cat-edit .shapes { display: flex; flex-wrap: wrap; gap: 6px; }
+body.mobile .cat-edit .shape-btn { width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+body.mobile .cat-edit .shape-btn.active { background: var(--metal); border-color: var(--metal-bd); }
+body.mobile .cat-edit #catSize { width: 100%; }
+body.mobile .cat-edit #delCat { display: block; width: auto; margin: 8px 0 0 auto; padding: 4px 10px; min-height: 32px; background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); font-size: 12.5px; }
+body.mobile .cat-edit #delCat[hidden] { display: none; }
+body.mobile #panel #styleSection { margin-top: 12px; }
+
+/* ---- AI、图片等浮动面板：从底栏上沿升起，占满宽度 ---- */
+body.mobile .float-panel { left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 18px 18px 0 0; border-bottom: none; box-shadow: 0 -10px 30px rgba(0,0,0,.22); }
+
+/* ---- 弹出菜单（导出、统计、图像、模板、网格、添加、项目）：手机上从底部升起 ---- */
+body.mobile :is(#statsMenu, #imageMenu, #tplMenu, #guideMenu, #interopMenu, #addMenu, #projMenu, #catPickMenu) {
+  position: fixed !important; z-index: 46; left: calc(8px + env(safe-area-inset-left, 0px)) !important; right: calc(8px + env(safe-area-inset-right, 0px)) !important;
+  top: auto !important; bottom: calc(var(--mob-dock-b, 76px) + 8px) !important; width: auto !important; min-width: 0 !important; max-width: none !important;
+  max-height: calc(100dvh - var(--mob-dock-b, 76px) - 24px) !important; overflow-y: auto; border-radius: 16px; padding: 8px; animation: mSheetIn .18s cubic-bezier(.2, .8, .2, 1); }
+body.mobile :is(#statsMenu, #imageMenu, #tplMenu, #guideMenu, #interopMenu, #addMenu, #projMenu, #catPickMenu) button { min-height: 44px; }
+body.mobile .flyout { z-index: 46; }
+body.mobile #ctxMenu { z-index: 46; }
+
+/* ---- 提示、进度卡片跟着底栏 ---- */
+body.mobile #toast { bottom: calc(var(--mob-dock-b, 76px) + 14px); }
+body.mobile #taskCard, body.mobile #saveNudge { bottom: calc(var(--mob-dock-b, 76px) + 12px); }
+
+/* ---- 手机横屏：顶栏与信息行并排；底栏改为左侧竖列；面板贴着竖列 ---- */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.mobile { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  body.mobile #toolbar, body.mobile.immersive #toolbar { grid-row: 1; grid-column: 1; padding: 0 6px 0 calc(12px + env(safe-area-inset-left, 0px)); }
+  body.mobile .mob-head { width: auto; height: 46px; gap: 6px; }
+  body.mobile .mob-brand { flex: none; font-size: 13px; margin-right: 6px; }
+  body.mobile #toolbar .mob-rb { width: 36px; height: 36px; }
+  body.mobile #toolbar .mob-rb svg { width: 20px; height: 20px; }
+  body.mobile #status { grid-row: 1; grid-column: 2; height: 36px; min-height: 36px; margin: 5px calc(8px + env(safe-area-inset-right, 0px)) 5px 4px; }
+  body.mobile #stCount b { font-size: 20px; }
+  body.mobile > main { grid-row: 2; grid-column: 1 / -1; }
+  body.mobile main { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  body.mobile #stage { grid-row: 1; grid-column: 2; }
+  body.mobile #tools { grid-row: 1; grid-column: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, minmax(0, 1fr)); width: calc(84px + env(safe-area-inset-left, 0px));
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px)) calc(4px + env(safe-area-inset-left, 0px)); border-top: none; border-right: 1px solid var(--hair2); }
+  body.mobile #tools > .mob-slot { height: auto; gap: 3px; font-size: 11px; }
+  body.mobile #tools > .mob-slot svg { width: 22px; height: 22px; }
+  body.mobile #tools #mobCatBtn > .mc-top { flex-direction: column; gap: 4px; width: 100%; }
+  body.mobile #mobCatBtn .mob-cat-name { font-size: 12px; max-width: 100%; }
+  body.mobile #tools > .mob-slot.mob-slot > span:not(.tool-icon) { display: block; }
+  body.mobile #tools > .mob-slot.mob-slot .mf-lbl > span { display: inline; }
+  body.mobile #tools > #mobCatBtn.mob-slot > .mob-cat-lbl { display: none !important; }
+  body.mobile .m-sheet:not([hidden]), body.mobile #toolGrid.open, body.mobile main:not(.side-hidden) > #panel {
+    left: calc(var(--mob-dock-l, 90px) + 8px); right: auto; bottom: 8px; width: min(560px, calc(100vw - var(--mob-dock-l, 90px) - 16px));
+    max-height: calc(100dvh - var(--mob-top, 46px) - 14px); border-bottom: 1px solid var(--hair2); border-radius: 18px; }
+  body.mobile #toolGrid.open { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  body.mobile #tools #toolGrid > button { min-height: 60px; }
+  body.mobile :is(#statsMenu, #imageMenu, #tplMenu, #guideMenu, #interopMenu, #addMenu, #projMenu, #catPickMenu) {
+    left: calc(var(--mob-dock-l, 90px) + 8px) !important; right: auto !important; width: min(440px, calc(100vw - var(--mob-dock-l, 90px) - 16px)) !important; bottom: 8px !important; max-height: calc(100dvh - var(--mob-top, 46px) - 14px) !important; }
+  body.mobile .float-panel { left: auto !important; right: 0 !important; top: 0 !important; bottom: 0 !important; width: min(400px, 56vw) !important; border-radius: 18px 0 0 18px; }
+  body.mobile #toast { bottom: 14px; }
+  body.mobile #taskCard, body.mobile #saveNudge { bottom: 12px; }
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1877,6 +2160,8 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 </head>
 <body>
 <header id="toolbar">
+  <!-- v2.0.2：手机顶栏（像素字名称 + 添加 + 菜单）；电脑上不显示。工具栏其余按钮在手机上移进 ⋯ 菜单（mobile.js） -->
+  <div class="mob-head"><span class="mob-brand" aria-hidden="true">COUNTING HELPER</span><button id="mobAdd" class="mob-rb mob-metal" data-act="addMenu" data-icon="plus" data-i18n-title="m202_addTip"></button><button id="mobMenuBtn" class="mob-rb" data-icon="more" data-i18n-title="m202_menuTip"></button></div>
   <div class="group">
     <button id="btnHome" class="home-btn" data-cmd="home" data-i18n-title="c28_homeTip">📁 <span data-i18n="c28_myProj"></span></button><button id="btnProj" class="proj-caret" data-i18n-title="c28_projMoreTip">▾</button>
     <button id="btnAddImages" class="primary add-img" data-act="importImages" data-i18n-title="addImagesTip"><span data-i18n="addImagesBtn"></span></button><button id="btnAddMenu" class="primary add-caret" data-act="addMenu" data-i18n-title="c12_addMenuTip">▾</button>
@@ -1937,10 +2222,16 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 
 <main>
   <nav id="tools">
-    <button id="mobCatBtn" class="mob-cat" data-i18n-title="mobCatTip"><i class="sw"></i><span class="mob-cat-name"></span><span class="mob-cat-lbl" data-i18n="mobCatLbl"></span></button>
-    <button class="mob-files" data-cmd="toggleFolders" data-i18n-title="toggleFoldersTip"><b class="mf-ico">📁</b><span data-i18n="folders"></span></button>
+    <!-- v2.0.2：手机底栏固定 5 格（不滚动）：当前类别 · 当前工具 · 撤回 · AI · 图片；带 ▲ 的点开是底部面板 -->
+    <button id="mobCatBtn" class="mob-cat mob-slot m-up" data-i18n-title="mobCatTip"><span class="mc-top"><i class="sw"></i><span class="mob-cat-name"></span></span><kbd class="mob-cat-key"></kbd><span class="mob-cat-lbl" data-i18n="mobCatLbl"></span></button>
+    <button id="mobToolBtn" class="mob-slot mob-tool m-up" data-i18n-title="m202_toolsTip"><span class="mt-ico"></span><span class="mt-lbl"></span></button>
+    <button class="mob-undo mob-slot" data-cmd="undo" data-icon="undo" data-i18n-title="undoTip"><span data-i18n="undo"></span></button>
+    <button id="mobAiBtn" class="mob-slot mob-ai m-up" data-cmd="toggleAi" data-icon="ai" data-i18n-title="toggleAiTip"><span data-i18n="aiShort"></span></button>
+    <button class="mob-files mob-slot m-up" data-cmd="toggleFolders" data-icon="image" data-i18n-title="toggleFoldersTip"><span class="mf-lbl"><span data-i18n="m202_images"></span><b class="mf-n"></b></span></button>
     <button class="mob-full" data-cmd="toggleImmersive" data-i18n-title="c14_immersiveTip"><b class="mf-ico">⤢</b><span data-i18n="c14_immersive"></span></button>
-    <button class="mob-undo" data-cmd="undo" data-icon="undo" data-i18n-title="undoTip"><span data-i18n="undo"></span></button>
+    <!-- v2.0.2：工具按钮包在 #toolGrid 里：电脑上 display: contents（与以前一样排在左侧工具列）；手机上是「工具」底部面板 -->
+    <div id="toolGrid" class="tool-grid">
+    <div class="m-sheet-head"><span class="m-tt"><i>TOOLS</i><b data-i18n="m202_tools"></b></span><button class="m-redo icon-only" data-cmd="redo" data-icon="redo" data-i18n-title="redoTip"></button><button class="m-x icon-only" type="button" data-i18n-title="close">×</button></div>
     <button data-tool="marker" data-icon="marker"><span data-i18n="toolMarker"></span><kbd>M</kbd></button>
     <button data-tool="shape" class="has-flyout"><span class="tool-icon"></span><span data-i18n="toolShape"></span><kbd>R</kbd><i class="fly-tri">◢</i></button>
     <button data-tool="arrow" class="has-flyout"><span class="tool-icon"></span><span data-i18n="toolLine"></span><kbd>A</kbd><i class="fly-tri">◢</i></button>
@@ -1953,6 +2244,7 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
     <div class="nav-sep"></div>
     <button data-tool="crop" data-icon="crop"><span data-i18n="toolCrop"></span><kbd>C</kbd></button>
     <button data-tool="inset" data-icon="inset"><span data-i18n="toolInset"></span><kbd>X</kbd></button>
+    </div>
     <div class="rail-sp"></div>
     <!-- v1.4.22：深色 / 浅色开关（椭圆形滑动开关，可点、可左右拖；theme.js） -->
     <div id="themeSw" class="theme-sw" role="switch" tabindex="0" aria-checked="false" data-i18n-title="c32_themeTip">
@@ -2196,6 +2488,7 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 </main>
 
 <footer id="status">
+  <span id="stPos" class="st-pos"><i>IMG</i><b class="dotnum"></b></span>
   <span id="stTotal"></span>
   <span id="stCats"></span>
   <span id="stAdj" class="adj-chip" hidden><button id="stAdjOpen" type="button"></button><button id="stAdjReset" type="button" data-i18n-title="c23_restoreTip">↺</button></span>
@@ -2207,9 +2500,22 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   <button id="stPrev" class="st-nav" data-i18n-title="c7_prevImg" aria-label="‹">‹</button>
   <span id="stImage"></span>
   <button id="stNext" class="st-nav" data-i18n-title="c7_nextImg" aria-label="›">›</button>
+  <span id="stCount" class="st-count"><i>COUNT</i><b class="dotnum">000</b></span>
   <span id="stSaved"></span>
   <span id="appVersion" class="muted"></span>
 </footer>
+<!-- v2.0.2：手机「⋯」菜单（底部面板）。工具栏上的按钮在手机布局时移进来，回到电脑布局时放回原处（mobile.js） -->
+<div id="mobDim" class="mob-dim" hidden></div>
+<section id="mobMenuSheet" class="m-sheet" hidden>
+  <div class="m-sheet-head"><span class="m-tt"><i>MENU</i><b data-i18n="m202_menu"></b></span><span class="m-head-sp"></span><button class="m-x icon-only" type="button" data-i18n-title="close">×</button></div>
+  <div class="m-body">
+    <div class="m-sec"><div class="m-sec-t"><i>PROJECT</i><span class="m-loc"> · <span data-i18n="m202_secProject"></span></span></div><div class="m-tiles" data-sec="project"></div></div>
+    <div class="m-sec"><div class="m-sec-t"><i>RESULTS</i><span class="m-loc"> · <span data-i18n="m202_secResults"></span></span></div><div class="m-tiles" data-sec="results"></div></div>
+    <div class="m-sec"><div class="m-sec-t"><i>IMAGE</i><span class="m-loc"> · <span data-i18n="m202_secImage"></span></span></div><div class="m-tiles" data-sec="image"></div></div>
+    <div class="m-sec"><div class="m-sec-t"><i>VIEW</i><span class="m-loc"> · <span data-i18n="m202_secView"></span></span></div><div class="m-tiles" data-sec="view"></div></div>
+    <div class="m-sec"><div class="m-sec-t"><i>SETTINGS</i><span class="m-loc"> · <span data-i18n="settings"></span></span></div><div class="m-tiles" data-sec="settings"></div></div>
+  </div>
+</section>
 
 <div id="countPopup" hidden></div>
 <div id="ctxMenu" class="ctx-menu" hidden></div>
@@ -2441,7 +2747,7 @@ input.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 
 <script>
 /*!
- * Counting Helper v2.0
+ * Counting Helper v2.0.2
  * Copyright (c) 2026 Sida Li. All rights reserved. 保留所有权利。
  * Free for non-commercial research and teaching; may be shared unmodified.
  * Modifying, decompiling or reusing this code, removing this notice, or commercial use
@@ -18967,67 +19273,680 @@ I18N.ko = {
 (function () {
   const add = {
  "zh": {
-  "wn_v20_t": "Counting Helper 2.0",
-  "wn_v20": "这是一次大版本更新。接下来 4 步介绍主要变化：AI 计数先选对象、按子文件夹自动分组、导出更方便、界面更顺手。<br>你的项目和进度会自动接上，不需要做任何事。",
-  "wn_export20_t": "导出：按组、可选语言",
-  "wn_export20": "「数据统计 → 导出」可以选导出语言（与界面语言分开），Excel、CSV、图表、PDF 报告都用这个语言；汇总 CSV 按组排列。图表上的数据点不再跑进相邻的组，点的大小和颜色可以改。",
-  "wn_ui20_t": "界面更顺手",
-  "wn_ui20": "面板可以拖出来浮动、拖回两边停靠、拖边调宽；图片下方的浮动条也能拖（双击回原位）。对话框右上角 × 关闭。当前类别和它的颜色、形状设置合成一块磨砂板；窗口较窄时工具栏自动收起文字。安装的网页版标题栏颜色跟随深色 / 浅色主题。",
-  "wn_ui20_m": "对话框右上角 × 关闭。当前类别和它的颜色、形状设置合成一块磨砂板。浏览器顶部的颜色跟随深色 / 浅色主题。"
+  "wn_stepN": "v{v} 新功能 · {n}/{m}",
+  "wn_done": "开始使用",
+  "wn_was": "以前",
+  "wn_now": "现在",
+  "wn_v20_t": "COUNTING HELPER 2.0",
+  "wn_v20": "全新界面：外观、菜单、面板都重新设计了。接下来 {n} 步逐一对比<b>以前</b>和<b>现在</b>。<br>你的项目、标记和设置会自动接上；标记的画法与以前完全一样。",
+  "wn_look20_t": "全新外观",
+  "wn_look20_was": "深蓝灰底色、蓝色高亮按钮；面板里常驻大段说明文字。",
+  "wn_look20": "深色「金属深灰」/ 浅色「银铝」两套主题，左下角开关切换（没选过时跟随系统）；点阵数字、点阵图标、点阵背景；说明收进各处标题旁的 ?。安装的网页版标题栏颜色也跟着主题。",
+  "wn_look20_m": "深色「金属深灰」/ 浅色「银铝」两套主题，底部工具行的开关切换（没选过时跟随系统）；点阵数字与点阵图标；浏览器顶部颜色跟着主题。",
+  "wn_menu20_t": "顶部一行菜单",
+  "wn_menu20_was": "工具栏三排按钮：目镜计数、快速录入、打开、保存、模板、缩放、显示标注……全部摊开。",
+  "wn_menu20": "合成一行：我的项目 ▾、＋ 添加图片 ▾、导出 ▾、图像编辑 ▾、数据统计 ▾（保存、打开、模板在「我的项目」里，目镜计数、快速录入在「添加图片」里）；右边一组点阵图标打开文件夹、AI、调整、小结。窗口变窄时自动收起文字，语言切换一直可见。",
+  "wn_hud20_t": "图片上的浮动条",
+  "wn_hud20_was": "缩放、100%、显示标注、序号、透明度挤在工具栏第二排。",
+  "wn_hud20": "贴在图片上：右上角是缩放与适应窗口，下方是显示标注、序号、网格、放大镜、透明度。拖 ⠿ 可以移到别处，双击 ⠿ 回原位。",
+  "wn_hud20_m": "手机上缩放和显示开关在顶部工具栏。",
+  "wn_dock20_t": "文件夹停靠在左栏",
+  "wn_dock20_was": "文件夹是浮在图片上的窗口，会挡住图片，里面常驻一大段说明。",
+  "wn_dock20": "停靠在左栏，不挡图片：图片有编号和缩略图，底部是本图信息（统计分组、样本、比例尺）。▾ 折叠；拖标题栏变成浮动窗口、拖回两边重新停靠；拖边缘调宽（双击恢复）。AI 计数同样停靠在右栏。",
+  "wn_dock20_m": "手机上点「📁 文件夹」打开大号面板，拖 ⠿ 改顺序。",
+  "wn_readout20_t": "本图读数",
+  "wn_readout20_was": "计数只显示在底部状态栏和类别列表里。",
+  "wn_readout20": "右栏顶部：点阵大数字是本图计数；黄色标签是当前类别（在图片上点的点算到它上面）及其数字键；右边是第几张图和项目合计。",
+  "wn_cat20_t": "类别：一块磨砂板",
+  "wn_cat20_was": "颜色、形状、大小一直摊在类别列表下面，形状是彩色图标。",
+  "wn_cat20": "颜色、形状、大小在当前类别下面展开，和它合成一块磨砂板；形状换成点阵图标；换当前类别时平滑地移到新位置。",
+  "wn_ai20_t": "AI 计数：先选要数什么",
+  "wn_ai20_was": "AI 是单独的浮动窗口；学习计数、阈值计数分在不同标签页，还有 Learned / Customize 选项。",
+  "wn_ai20": "停靠在右栏。最上面选计数对象（卵囊、蚊卵、菌落、噬斑），下面只显示它的设置和「自动数这张图」「选图片一起数…」；只数所选的对象。",
+  "wn_data20_t": "分组与导出",
+  "wn_data20_was": "导入文件夹只读最外层的图片，分组要手动填；导出的表格跟着界面语言。",
+  "wn_data20": "带子文件夹的文件夹按子文件夹自动分组（在本图信息的「统计分组」里可改）；「数据统计 → 导出」可单独选导出语言，汇总 CSV 按组排列；图表的点不再跑进相邻的组，大小、颜色可调。",
+  "wn_more20_t": "还有这些",
+  "wn_more20_was": "对话框用底部的「关闭」按钮关闭；面板展开、收起时高度一下子跳变。",
+  "wn_more20": "对话框右上角 × 关闭，标题旁 ? 看说明；展开、收起、切换时高度平滑过渡（系统开了「减少动态效果」时不做动画）；提醒都在右下角，不打断操作。"
  },
  "zh-Hant": {
-  "wn_v20_t": "Counting Helper 2.0",
-  "wn_v20": "這是一次大版本更新。接下來 4 步介紹主要變化：AI 計數先選物件、按子資料夾自動分組、匯出更方便、介面更順手。<br>你的專案和進度會自動接上，不需要做任何事。",
-  "wn_export20_t": "匯出：按組、可選語言",
-  "wn_export20": "「資料統計 → 匯出」可以選匯出語言（與介面語言分開），Excel、CSV、圖表、PDF 報告都用這個語言；彙總 CSV 按組排列。圖表上的資料點不再跑進相鄰的組，點的大小和顏色可以改。",
-  "wn_ui20_t": "介面更順手",
-  "wn_ui20": "面板可以拖出來浮動、拖回兩邊停靠、拖邊調寬；圖片下方的浮動條也能拖（雙擊回原位）。對話方塊右上角 × 關閉。當前類別和它的顏色、形狀設定合成一塊磨砂板；視窗較窄時工具欄自動收起文字。安裝的網頁版標題欄顏色跟隨深色 / 淺色主題。",
-  "wn_ui20_m": "對話方塊右上角 × 關閉。當前類別和它的顏色、形狀設定合成一塊磨砂板。瀏覽器頂部的顏色跟隨深色 / 淺色主題。"
+  "wn_stepN": "v{v} 新功能 · {n}/{m}",
+  "wn_done": "開始使用",
+  "wn_was": "以前",
+  "wn_now": "現在",
+  "wn_v20_t": "COUNTING HELPER 2.0",
+  "wn_v20": "全新介面：外觀、選單、面板都重新設計了。接下來 {n} 步逐一對比<b>以前</b>和<b>現在</b>。<br>你的專案、標記和設定會自動接上；標記的畫法與以前完全一樣。",
+  "wn_look20_t": "全新外觀",
+  "wn_look20_was": "深藍灰底色、藍色高亮按鈕；面板裡常駐大段說明文字。",
+  "wn_look20": "深色「金屬深灰」/ 淺色「銀鋁」兩套主題，左下角開關切換（沒選過時跟隨系統）；點陣數字、點陣圖示、點陣背景；說明收進各處標題旁的 ?。安裝的網頁版標題欄顏色也跟著主題。",
+  "wn_look20_m": "深色「金屬深灰」/ 淺色「銀鋁」兩套主題，底部工具行的開關切換（沒選過時跟隨系統）；點陣數字與點陣圖示；瀏覽器頂部顏色跟著主題。",
+  "wn_menu20_t": "頂部一行選單",
+  "wn_menu20_was": "工具欄三排按鈕：目鏡計數、快速錄入、開啟、儲存、模板、縮放、顯示標註……全部攤開。",
+  "wn_menu20": "合成一行：我的專案 ▾、＋ 新增圖片 ▾、匯出 ▾、影像編輯 ▾、資料統計 ▾（儲存、開啟、模板在「我的專案」裡，目鏡計數、快速錄入在「新增圖片」裡）；右邊一組點陣圖示開啟資料夾、AI、調整、小結。視窗變窄時自動收起文字，語言切換一直可見。",
+  "wn_hud20_t": "圖片上的浮動條",
+  "wn_hud20_was": "縮放、100%、顯示標註、序號、透明度擠在工具欄第二排。",
+  "wn_hud20": "貼在圖片上：右上角是縮放與適應視窗，下方是顯示標註、序號、網格、放大鏡、透明度。拖 ⠿ 可以移到別處，雙擊 ⠿ 回原位。",
+  "wn_hud20_m": "手機上縮放和顯示開關在頂部工具欄。",
+  "wn_dock20_t": "資料夾停靠在左欄",
+  "wn_dock20_was": "資料夾是浮在圖片上的視窗，會擋住圖片，裡面常駐一大段說明。",
+  "wn_dock20": "停靠在左欄，不擋圖片：圖片有編號和縮圖，底部是本圖資訊（統計分組、樣本、比例尺）。▾ 摺疊；拖標題欄變成浮動視窗、拖回兩邊重新停靠；拖邊緣調寬（雙擊恢復）。AI 計數同樣停靠在右欄。",
+  "wn_dock20_m": "手機上點「📁 資料夾」開啟大號面板，拖 ⠿ 改順序。",
+  "wn_readout20_t": "本圖讀數",
+  "wn_readout20_was": "計數只顯示在底部狀態列和類別列表裡。",
+  "wn_readout20": "右欄頂部：點陣大數字是本圖計數；黃色標籤是當前類別（在圖片上點的點算到它上面）及其數字鍵；右邊是第幾張圖和專案合計。",
+  "wn_cat20_t": "類別：一塊磨砂板",
+  "wn_cat20_was": "顏色、形狀、大小一直攤在類別列表下面，形狀是彩色圖示。",
+  "wn_cat20": "顏色、形狀、大小在當前類別下面展開，和它合成一塊磨砂板；形狀換成點陣圖示；換當前類別時平滑地移到新位置。",
+  "wn_ai20_t": "AI 計數：先選要數什麼",
+  "wn_ai20_was": "AI 是單獨的浮動視窗；學習計數、閾值計數分在不同標籤頁，還有 Learned / Customize 選項。",
+  "wn_ai20": "停靠在右欄。最上面選計數物件（卵囊、蚊卵、菌落、噬斑），下面只顯示它的設定和「自動數這張圖」「選圖片一起數…」；只數所選的物件。",
+  "wn_data20_t": "分組與匯出",
+  "wn_data20_was": "匯入資料夾只讀最外層的圖片，分組要手動填；匯出的表格跟著介面語言。",
+  "wn_data20": "帶子資料夾的資料夾按子資料夾自動分組（在本圖資訊的「統計分組」裡可改）；「資料統計 → 匯出」可單獨選匯出語言，彙總 CSV 按組排列；圖表的點不再跑進相鄰的組，大小、顏色可調。",
+  "wn_more20_t": "還有這些",
+  "wn_more20_was": "對話方塊用底部的「關閉」按鈕關閉；面板展開、收起時高度一下子跳變。",
+  "wn_more20": "對話方塊右上角 × 關閉，標題旁 ? 看說明；展開、收起、切換時高度平滑過渡（系統開了「減少動態效果」時不做動畫）；提醒都在右下角，不打斷操作。"
  },
  "en": {
-  "wn_v20_t": "Counting Helper 2.0",
-  "wn_v20": "This is a major update. The next 4 steps show what changed: AI counting starts by choosing what to count, folders with subfolders are grouped automatically, exporting is easier, and the interface is smoother.<br>Your projects and progress carry over automatically — nothing to do.",
-  "wn_export20_t": "Export by group, in your chosen language",
-  "wn_export20": "Statistics → Export lets you choose the export language, separate from the interface language; Excel, CSV, charts and the PDF report all use it. The summary CSV is sorted by group. Chart points no longer spill into the neighbouring group, and their size and colour can be changed.",
-  "wn_ui20_t": "A smoother interface",
-  "wn_ui20": "Panels can be dragged out to float, dropped back at either side to dock, and resized by their edge; the bar under the image can be moved too (double-click to reset). Dialogs close with × at the top right. The current category and its colour / shape settings form one frosted panel, and the toolbar folds its labels in narrow windows. The installed web app’s title bar follows the dark / light theme.",
-  "wn_ui20_m": "Dialogs close with × at the top right. The current category and its colour / shape settings form one frosted panel. The top of the browser follows the dark / light theme."
+  "wn_stepN": "New in v{v} · {n}/{m}",
+  "wn_done": "Start using it",
+  "wn_was": "Before",
+  "wn_now": "Now",
+  "wn_v20_t": "COUNTING HELPER 2.0",
+  "wn_v20": "A completely redesigned interface: look, menus and panels. The next {n} steps compare <b>before</b> and <b>now</b>.<br>Your projects, marks and settings carry over automatically; marks are drawn exactly as before.",
+  "wn_look20_t": "A whole new look",
+  "wn_look20_was": "A dark navy background with blue highlighted buttons; long help texts always shown inside panels.",
+  "wn_look20": "Two themes, dark “metal grey” and light “aluminium”, switched with the toggle at the bottom left (it follows the system until you choose); dot-matrix digits, icons and background; help moved behind the ? next to each title. The installed web app’s title bar follows the theme too.",
+  "wn_look20_m": "Two themes, dark “metal grey” and light “aluminium”, switched with the toggle in the bottom tool row (it follows the system until you choose); dot-matrix digits and icons; the top of the browser follows the theme.",
+  "wn_menu20_t": "One row of menus at the top",
+  "wn_menu20_was": "Three rows of toolbar buttons: eyepiece tally, quick entry, open, save, templates, zoom, annotations… all laid out.",
+  "wn_menu20": "One row: My projects ▾, ＋ Add images ▾, Export ▾, Edit image ▾, Statistics ▾ (save, open and templates are under My projects; eyepiece tally and quick entry under Add images). A group of dot icons on the right opens Folder, AI, Adjust and Summary. In narrow windows the labels fold away; the language switch always stays visible.",
+  "wn_hud20_t": "Floating bars on the image",
+  "wn_hud20_was": "Zoom, 100%, annotations, numbers and opacity were squeezed into the second toolbar row.",
+  "wn_hud20": "They now sit on the image: zoom and fit-to-window at the top right; annotations, numbers, grid, loupe and opacity below. Drag ⠿ to move a bar; double-click ⠿ to put it back.",
+  "wn_hud20_m": "On phones, zoom and the display toggles are in the top toolbar.",
+  "wn_dock20_t": "Folders docked on the left",
+  "wn_dock20_was": "The folder panel floated over the image, covering it, with a long help text always inside.",
+  "wn_dock20": "Docked in the left column, clear of the image: images have numbers and thumbnails, and this image’s info (group, sample, scale) is at the bottom. ▾ collapses; drag the title bar to float it, drop it at either side to dock it again; drag the edge to resize (double-click to reset). AI count is docked in the right column the same way.",
+  "wn_dock20_m": "On phones, tap “📁 Folder” for a large panel; drag ⠿ to reorder.",
+  "wn_readout20_t": "This-image readout",
+  "wn_readout20_was": "Counts appeared only in the status bar and the category list.",
+  "wn_readout20": "At the top of the right column: big dot-matrix digits show this image’s count; the yellow tag is the current category (points you click go to it) with its number key; on the right, which image you are on and the project total.",
+  "wn_cat20_t": "Categories: one frosted panel",
+  "wn_cat20_was": "Colour, shape and size were always spread out below the category list, with coloured shape icons.",
+  "wn_cat20": "Colour, shape and size open right under the current category and join it in one frosted panel; shapes use dot-matrix icons; switching the current category moves the panel smoothly to its new place.",
+  "wn_ai20_t": "AI count: first choose what to count",
+  "wn_ai20_was": "AI was a separate floating window; learned counting and threshold counting were on different tabs, plus “Learned” / “Customize” options.",
+  "wn_ai20": "Docked in the right column. Choose what to count at the top (oocysts, mosquito eggs, colonies, plaques); below are only its settings and “Count this image” / “Count several images…”. Only the chosen object is counted.",
+  "wn_data20_t": "Groups and export",
+  "wn_data20_was": "Importing a folder read only its top-level images, and groups had to be typed in; exported tables followed the interface language.",
+  "wn_data20": "Folders with subfolders are grouped by subfolder automatically (change it under “Group” in this image’s info); Statistics → Export lets you pick the export language, and the summary CSV is sorted by group; chart points stay inside their group, with adjustable size and colour.",
+  "wn_more20_t": "And also",
+  "wn_more20_was": "Dialogs closed with a “Close” button at the bottom; panels jumped in height when opening or closing.",
+  "wn_more20": "Dialogs close with × at the top right, and ? next to the title shows help; heights change smoothly when things open, close or switch (no animation if your system has “reduce motion” on); notices appear at the bottom right without interrupting you."
  },
  "es": {
-  "wn_v20_t": "Counting Helper 2.0",
-  "wn_v20": "Esta es una actualización importante. Los 4 pasos siguientes muestran los cambios: el conteo con IA empieza eligiendo qué contar, las carpetas con subcarpetas se agrupan automáticamente, exportar es más fácil y la interfaz es más cómoda.<br>Sus proyectos y su progreso se conservan automáticamente; no tiene que hacer nada.",
-  "wn_export20_t": "Exportar por grupo y en el idioma que elija",
-  "wn_export20": "En Estadísticas → Exportar puede elegir el idioma de exportación, independiente del idioma de la interfaz; Excel, CSV, gráficos y el informe PDF lo usan. El CSV resumen se ordena por grupo. Los puntos del gráfico ya no invaden el grupo vecino, y su tamaño y color se pueden cambiar.",
-  "wn_ui20_t": "Una interfaz más cómoda",
-  "wn_ui20": "Los paneles se pueden sacar para que floten, volver a acoplar a cualquier lado y ensanchar desde el borde; la barra bajo la imagen también se mueve (doble clic para restablecerla). Los diálogos se cierran con × arriba a la derecha. La categoría actual y sus ajustes de color y forma forman un solo panel esmerilado, y la barra de herramientas pliega sus etiquetas en ventanas estrechas. La barra de título de la aplicación web instalada sigue el tema oscuro / claro.",
-  "wn_ui20_m": "Los diálogos se cierran con × arriba a la derecha. La categoría actual y sus ajustes de color y forma forman un solo panel esmerilado. La parte superior del navegador sigue el tema oscuro / claro."
+  "wn_stepN": "Novedades v{v} · {n}/{m}",
+  "wn_done": "Empezar",
+  "wn_was": "Antes",
+  "wn_now": "Ahora",
+  "wn_v20_t": "COUNTING HELPER 2.0",
+  "wn_v20": "Una interfaz completamente rediseñada: aspecto, menús y paneles. Los {n} pasos siguientes comparan <b>antes</b> y <b>ahora</b>.<br>Sus proyectos, marcas y ajustes se conservan automáticamente; las marcas se dibujan exactamente igual que antes.",
+  "wn_look20_t": "Un aspecto totalmente nuevo",
+  "wn_look20_was": "Fondo azul marino oscuro y botones resaltados en azul; textos de ayuda largos siempre visibles en los paneles.",
+  "wn_look20": "Dos temas, oscuro “gris metálico” y claro “aluminio”, que se cambian con el interruptor abajo a la izquierda (sigue al sistema hasta que elija); dígitos, iconos y fondo de puntos; la ayuda pasa al ? junto a cada título. La barra de título de la app web instalada también sigue el tema.",
+  "wn_look20_m": "Dos temas, oscuro “gris metálico” y claro “aluminio”, que se cambian con el interruptor de la fila inferior de herramientas (sigue al sistema hasta que elija); dígitos e iconos de puntos; la parte superior del navegador sigue el tema.",
+  "wn_menu20_t": "Una sola fila de menús arriba",
+  "wn_menu20_was": "Tres filas de botones: conteo en ocular, entrada rápida, abrir, guardar, plantillas, zoom, anotaciones… todo a la vista.",
+  "wn_menu20": "Una sola fila: Mis proyectos ▾, ＋ Añadir imágenes ▾, Exportar ▾, Editar imagen ▾, Estadísticas ▾ (guardar, abrir y plantillas están en Mis proyectos; conteo en ocular y entrada rápida en Añadir imágenes). Un grupo de iconos de puntos a la derecha abre Carpeta, IA, Ajustar y Resumen. En ventanas estrechas las etiquetas se pliegan; el selector de idioma siempre queda visible.",
+  "wn_hud20_t": "Barras flotantes sobre la imagen",
+  "wn_hud20_was": "Zoom, 100 %, anotaciones, números y opacidad iban apretados en la segunda fila de la barra.",
+  "wn_hud20": "Ahora están sobre la imagen: zoom y ajustar a la ventana arriba a la derecha; anotaciones, números, cuadrícula, lupa y opacidad abajo. Arrastre ⠿ para mover una barra; doble clic en ⠿ para devolverla a su sitio.",
+  "wn_hud20_m": "En el móvil, el zoom y los interruptores de visualización están en la barra superior.",
+  "wn_dock20_t": "Carpetas acopladas a la izquierda",
+  "wn_dock20_was": "La carpeta flotaba sobre la imagen, tapándola, con un largo texto de ayuda siempre dentro.",
+  "wn_dock20": "Acoplada en la columna izquierda, sin tapar la imagen: las imágenes tienen número y miniatura, y abajo está la información de esta imagen (grupo, muestra, escala). ▾ la pliega; arrastre la barra de título para que flote y suéltela en cualquier lado para acoplarla de nuevo; arrastre el borde para ensancharla (doble clic para restablecer). El conteo con IA se acopla igual en la columna derecha.",
+  "wn_dock20_m": "En el móvil, toque “📁 Carpeta” para abrir el panel grande; arrastre ⠿ para cambiar el orden.",
+  "wn_readout20_t": "Lectura de esta imagen",
+  "wn_readout20_was": "Los conteos solo aparecían en la barra de estado y en la lista de categorías.",
+  "wn_readout20": "Arriba en la columna derecha: los dígitos grandes de puntos muestran el conteo de esta imagen; la etiqueta amarilla es la categoría actual (los puntos que marque van a ella) con su tecla numérica; a la derecha, en qué imagen está y el total del proyecto.",
+  "wn_cat20_t": "Categorías: un panel esmerilado",
+  "wn_cat20_was": "Color, forma y tamaño estaban siempre extendidos bajo la lista de categorías, con iconos de forma en color.",
+  "wn_cat20": "Color, forma y tamaño se abren justo debajo de la categoría actual y forman con ella un solo panel esmerilado; las formas usan iconos de puntos; al cambiar de categoría, el panel se desplaza suavemente a su nuevo lugar.",
+  "wn_ai20_t": "Conteo con IA: primero elija qué contar",
+  "wn_ai20_was": "La IA era una ventana flotante aparte; el conteo aprendido y el conteo por umbral estaban en pestañas distintas, además de las opciones “Learned” / “Customize”.",
+  "wn_ai20": "Acoplado en la columna derecha. Elija arriba qué contar (ooquistes, huevos de mosquito, colonias, placas); debajo solo aparecen sus ajustes y “Contar esta imagen” / “Contar varias imágenes…”. Solo se cuenta el objeto elegido.",
+  "wn_data20_t": "Grupos y exportación",
+  "wn_data20_was": "Al importar una carpeta solo se leían las imágenes del primer nivel y los grupos había que escribirlos a mano; las tablas exportadas seguían el idioma de la interfaz.",
+  "wn_data20": "Las carpetas con subcarpetas se agrupan automáticamente por subcarpeta (se cambia en “Grupo” de la información de esta imagen); en Estadísticas → Exportar puede elegir el idioma de exportación, y el CSV resumen se ordena por grupo; los puntos del gráfico quedan dentro de su grupo, con tamaño y color ajustables.",
+  "wn_more20_t": "Y además",
+  "wn_more20_was": "Los diálogos se cerraban con un botón “Cerrar” abajo; los paneles saltaban de altura al abrirse o cerrarse.",
+  "wn_more20": "Los diálogos se cierran con × arriba a la derecha y ? junto al título muestra la ayuda; las alturas cambian con suavidad al abrir, cerrar o cambiar (sin animación si su sistema tiene activado “reducir movimiento”); los avisos aparecen abajo a la derecha sin interrumpir."
  },
  "pt": {
-  "wn_v20_t": "Counting Helper 2.0",
-  "wn_v20": "Esta é uma atualização importante. Os 4 passos seguintes mostram o que mudou: a contagem com IA começa por escolher o que contar, as pastas com subpastas são agrupadas automaticamente, exportar ficou mais fácil e a interface mais cómoda.<br>Os seus projetos e o seu progresso continuam automaticamente; não precisa de fazer nada.",
-  "wn_export20_t": "Exportar por grupo, no idioma que escolher",
-  "wn_export20": "Em Estatísticas → Exportar pode escolher o idioma de exportação, independente do idioma da interface; Excel, CSV, gráficos e o relatório PDF usam-no. O CSV de resumo é ordenado por grupo. Os pontos do gráfico já não invadem o grupo vizinho, e o tamanho e a cor podem ser alterados.",
-  "wn_ui20_t": "Uma interface mais cómoda",
-  "wn_ui20": "Os painéis podem ser arrastados para flutuar, voltar a encaixar em qualquer lado e alargados pela borda; a barra por baixo da imagem também se move (duplo clique para repor). Os diálogos fecham com × no canto superior direito. A categoria atual e as definições de cor e forma formam um só painel fosco, e a barra de ferramentas recolhe as etiquetas em janelas estreitas. A barra de título da aplicação web instalada segue o tema escuro / claro.",
-  "wn_ui20_m": "Os diálogos fecham com × no canto superior direito. A categoria atual e as definições de cor e forma formam um só painel fosco. O topo do navegador segue o tema escuro / claro."
+  "wn_stepN": "Novidades v{v} · {n}/{m}",
+  "wn_done": "Começar",
+  "wn_was": "Antes",
+  "wn_now": "Agora",
+  "wn_v20_t": "COUNTING HELPER 2.0",
+  "wn_v20": "Uma interface totalmente redesenhada: visual, menus e painéis. Os {n} passos a seguir comparam <b>antes</b> e <b>agora</b>.<br>Seus projetos, marcações e configurações continuam automaticamente; as marcações são desenhadas exatamente como antes.",
+  "wn_look20_t": "Um visual totalmente novo",
+  "wn_look20_was": "Fundo azul-marinho escuro e botões destacados em azul; textos de ajuda longos sempre visíveis nos painéis.",
+  "wn_look20": "Dois temas, escuro “cinza metálico” e claro “alumínio”, trocados pelo botão no canto inferior esquerdo (segue o sistema até você escolher); dígitos, ícones e fundo pontilhados; a ajuda foi para o ? ao lado de cada título. A barra de título do app web instalado também segue o tema.",
+  "wn_look20_m": "Dois temas, escuro “cinza metálico” e claro “alumínio”, trocados pelo botão na fileira de ferramentas inferior (segue o sistema até você escolher); dígitos e ícones pontilhados; o topo do navegador segue o tema.",
+  "wn_menu20_t": "Uma só fileira de menus no topo",
+  "wn_menu20_was": "Três fileiras de botões: contagem na ocular, entrada rápida, abrir, salvar, modelos, zoom, anotações… tudo à mostra.",
+  "wn_menu20": "Uma só fileira: Meus projetos ▾, ＋ Adicionar imagens ▾, Exportar ▾, Editar imagem ▾, Estatísticas ▾ (salvar, abrir e modelos ficam em Meus projetos; contagem na ocular e entrada rápida em Adicionar imagens). Um grupo de ícones pontilhados à direita abre Pasta, IA, Ajustar e Resumo. Em janelas estreitas os rótulos se recolhem; o seletor de idioma fica sempre visível.",
+  "wn_hud20_t": "Barras flutuantes sobre a imagem",
+  "wn_hud20_was": "Zoom, 100%, anotações, números e opacidade ficavam apertados na segunda fileira da barra.",
+  "wn_hud20": "Agora ficam sobre a imagem: zoom e ajustar à janela no canto superior direito; anotações, números, grade, lupa e opacidade embaixo. Arraste ⠿ para mover uma barra; dê duplo clique em ⠿ para devolvê-la ao lugar.",
+  "wn_hud20_m": "No celular, o zoom e as opções de exibição ficam na barra superior.",
+  "wn_dock20_t": "Pastas encaixadas à esquerda",
+  "wn_dock20_was": "A pasta flutuava sobre a imagem, cobrindo-a, com um longo texto de ajuda sempre dentro.",
+  "wn_dock20": "Encaixada na coluna esquerda, sem cobrir a imagem: as imagens têm número e miniatura, e embaixo ficam as informações desta imagem (grupo, amostra, escala). ▾ recolhe; arraste a barra de título para deixá-la flutuante e solte-a em qualquer lado para encaixar de novo; arraste a borda para alargar (duplo clique para restaurar). A contagem com IA fica encaixada na coluna direita do mesmo jeito.",
+  "wn_dock20_m": "No celular, toque em “📁 Pasta” para abrir o painel grande; arraste ⠿ para reordenar.",
+  "wn_readout20_t": "Leitura desta imagem",
+  "wn_readout20_was": "As contagens apareciam só na barra de status e na lista de categorias.",
+  "wn_readout20": "No topo da coluna direita: dígitos grandes pontilhados mostram a contagem desta imagem; a etiqueta amarela é a categoria atual (os pontos que você marca vão para ela) com sua tecla numérica; à direita, em qual imagem você está e o total do projeto.",
+  "wn_cat20_t": "Categorias: um painel fosco",
+  "wn_cat20_was": "Cor, forma e tamanho ficavam sempre abertos abaixo da lista de categorias, com ícones de forma coloridos.",
+  "wn_cat20": "Cor, forma e tamanho se abrem logo abaixo da categoria atual e formam com ela um só painel fosco; as formas usam ícones pontilhados; ao trocar a categoria atual, o painel desliza suavemente para o novo lugar.",
+  "wn_ai20_t": "Contagem com IA: escolha primeiro o que contar",
+  "wn_ai20_was": "A IA era uma janela flutuante separada; a contagem aprendida e a contagem por limiar ficavam em abas diferentes, além das opções “Learned” / “Customize”.",
+  "wn_ai20": "Encaixada na coluna direita. Escolha no topo o que contar (oocistos, ovos de mosquito, colónias, placas); abaixo aparecem só as configurações dele e “Contar esta imagem” / “Contar várias imagens…”. Só o objeto escolhido é contado.",
+  "wn_data20_t": "Grupos e exportação",
+  "wn_data20_was": "Ao importar uma pasta só eram lidas as imagens do primeiro nível, e os grupos tinham de ser digitados; as tabelas exportadas seguiam o idioma da interface.",
+  "wn_data20": "Pastas com subpastas são agrupadas automaticamente por subpasta (altere em “Grupo” nas informações desta imagem); em Estatísticas → Exportar você escolhe o idioma de exportação, e o CSV de resumo é ordenado por grupo; os pontos do gráfico ficam dentro do seu grupo, com tamanho e cor ajustáveis.",
+  "wn_more20_t": "E ainda",
+  "wn_more20_was": "Os diálogos fechavam com um botão “Fechar” embaixo; os painéis pulavam de altura ao abrir ou fechar.",
+  "wn_more20": "Os diálogos fecham com × no canto superior direito, e ? ao lado do título mostra a ajuda; as alturas mudam suavemente ao abrir, fechar ou alternar (sem animação se o sistema estiver com “reduzir movimento”); os avisos aparecem no canto inferior direito sem interromper."
  },
  "ja": {
-  "wn_v20_t": "Counting Helper 2.0",
-  "wn_v20": "大きなアップデートです。次の 4 ステップで主な変更を紹介します：AI カウントはまず数える対象を選ぶ、サブフォルダーのあるフォルダーは自動でグループ分け、エクスポートがより簡単に、操作がより快適に。<br>プロジェクトと進捗は自動で引き継がれます。何もする必要はありません。",
-  "wn_export20_t": "エクスポート：グループ別、言語も選べる",
-  "wn_export20": "「統計 → エクスポート」で画面の言語とは別にエクスポートの言語を選べます。Excel、CSV、グラフ、PDF レポートはこの言語になります。サマリー CSV はグループ順に並びます。グラフの点は隣のグループにはみ出さなくなり、点の大きさと色も変えられます。",
-  "wn_ui20_t": "操作がより快適に",
-  "wn_ui20": "パネルはドラッグして浮かせたり、左右に戻してドッキングしたり、端をドラッグして幅を変えたりできます。画像の下のバーも移動できます（ダブルクリックで元の位置）。ダイアログは右上の × で閉じます。現在のカテゴリーと色・形の設定は 1 枚のすりガラス風パネルになり、狭いウィンドウではツールバーの文字が自動で省略されます。インストールした Web 版のタイトルバーの色はダーク / ライトのテーマに合わせて変わります。",
-  "wn_ui20_m": "ダイアログは右上の × で閉じます。現在のカテゴリーと色・形の設定は 1 枚のすりガラス風パネルになりました。ブラウザー上部の色はダーク / ライトのテーマに合わせて変わります。"
+  "wn_stepN": "v{v} の新機能 · {n}/{m}",
+  "wn_done": "使い始める",
+  "wn_was": "以前",
+  "wn_now": "現在",
+  "wn_v20_t": "COUNTING HELPER 2.0",
+  "wn_v20": "外観・メニュー・パネルを全面的に作り直しました。次の {n} ステップで<b>以前</b>と<b>現在</b>を比べます。<br>プロジェクト、マーク、設定は自動で引き継がれ、マークの描き方は以前とまったく同じです。",
+  "wn_look20_t": "まったく新しい外観",
+  "wn_look20_was": "濃い紺色の背景と青く光るボタン。パネルには長い説明が常に表示されていました。",
+  "wn_look20": "ダーク「メタルグレー」とライト「アルミ」の 2 テーマ。左下のスイッチで切り替えます（選ぶまではシステムに合わせます）。ドット数字・ドットアイコン・ドット背景。説明は各タイトル横の ? へ。インストールした Web 版のタイトルバーもテーマに合わせて変わります。",
+  "wn_look20_m": "ダーク「メタルグレー」とライト「アルミ」の 2 テーマ。下のツール列のスイッチで切り替えます（選ぶまではシステムに合わせます）。ドット数字とドットアイコン。ブラウザー上部の色もテーマに合わせます。",
+  "wn_menu20_t": "上部は 1 行のメニューに",
+  "wn_menu20_was": "ツールバーは 3 段：接眼計数、クイック入力、開く、保存、テンプレート、ズーム、注釈…すべて並んでいました。",
+  "wn_menu20": "1 行に：マイプロジェクト ▾、＋ 画像を追加 ▾、書き出し ▾、画像編集 ▾、データ集計 ▾（保存・開く・テンプレートは「マイプロジェクト」、接眼計数・クイック入力は「画像を追加」の中）。右側のドットアイコンでフォルダー、AI、調整、集計を開きます。ウィンドウが狭いと文字は自動で省略され、言語の切り替えは常に表示されます。",
+  "wn_hud20_t": "画像の上のフローティングバー",
+  "wn_hud20_was": "ズーム、100%、注釈、番号、不透明度はツールバーの 2 段目に詰め込まれていました。",
+  "wn_hud20": "画像の上に表示：右上にズームとウィンドウに合わせる、下に注釈・番号・グリッド・ルーペ・不透明度。⠿ をドラッグで移動、⠿ をダブルクリックで元の位置へ。",
+  "wn_hud20_m": "スマートフォンではズームと表示の切り替えは上部ツールバーにあります。",
+  "wn_dock20_t": "フォルダーは左の列にドッキング",
+  "wn_dock20_was": "フォルダーは画像の上に浮かぶウィンドウで画像を隠し、長い説明が常に表示されていました。",
+  "wn_dock20": "左の列にドッキングし、画像を隠しません。画像には番号とサムネイル、下にはこの画像の情報（統計グループ・サンプル・スケール）。▾ で折りたたみ、タイトルバーをドラッグすると浮動ウィンドウに、左右に戻すと再ドッキング。端をドラッグで幅を変更（ダブルクリックで元に戻す）。AI カウントも同じように右の列にドッキングします。",
+  "wn_dock20_m": "スマートフォンでは「📁 フォルダー」で大きなパネルを開き、⠿ をドラッグで並べ替えます。",
+  "wn_readout20_t": "この画像のカウント表示",
+  "wn_readout20_was": "カウントは下のステータスバーとカテゴリー一覧にしか表示されませんでした。",
+  "wn_readout20": "右の列の上部：大きなドット数字がこの画像のカウント、黄色のタグが現在のカテゴリー（画像上でクリックした点が入る）とその数字キー、右側に何枚目かとプロジェクト合計。",
+  "wn_cat20_t": "カテゴリー：1 枚のすりガラス風パネル",
+  "wn_cat20_was": "色・形・大きさはカテゴリー一覧の下に常に広がり、形はカラーのアイコンでした。",
+  "wn_cat20": "色・形・大きさは現在のカテゴリーのすぐ下に開き、1 枚のすりガラス風パネルになります。形はドットアイコンに。現在のカテゴリーを変えると新しい位置へなめらかに移ります。",
+  "wn_ai20_t": "AI カウント：まず何を数えるか選ぶ",
+  "wn_ai20_was": "AI は別の浮動ウィンドウで、学習カウントとしきい値カウントは別のタブ、さらに Learned / Customize の選択肢もありました。",
+  "wn_ai20": "右の列にドッキング。上で数える対象（オーシスト、蚊の卵、コロニー、プラーク）を選ぶと、下にはその設定と「この画像を自動で数える」「複数の画像をまとめてカウント…」だけが表示され、選んだ対象だけを数えます。",
+  "wn_data20_t": "グループとエクスポート",
+  "wn_data20_was": "フォルダーの読み込みは一番上の階層の画像だけで、グループは手入力。書き出した表は画面の言語のままでした。",
+  "wn_data20": "サブフォルダーのあるフォルダーはサブフォルダーごとに自動でグループ分け（この画像の情報の「統計グループ」で変更可）。「データ集計 → 書き出し」で書き出しの言語を選べ、サマリー CSV はグループ順。グラフの点は自分のグループからはみ出さず、大きさと色も変えられます。",
+  "wn_more20_t": "そのほか",
+  "wn_more20_was": "ダイアログは下の「閉じる」ボタンで閉じ、パネルの開閉で高さが急に変わっていました。",
+  "wn_more20": "ダイアログは右上の × で閉じ、タイトル横の ? で説明。開く・閉じる・切り替えるときは高さがなめらかに変わります（システムで「動きを減らす」がオンならアニメーションなし）。お知らせは右下に出て、作業を妨げません。"
  },
  "ko": {
-  "wn_v20_t": "Counting Helper 2.0",
-  "wn_v20": "큰 업데이트입니다. 다음 4단계에서 주요 변경 사항을 소개합니다: AI 계수는 먼저 셀 대상을 고르고, 하위 폴더가 있는 폴더는 자동으로 그룹이 나뉘며, 내보내기가 쉬워지고, 화면 조작이 더 편해졌습니다.<br>프로젝트와 진행 상황은 자동으로 이어집니다. 따로 할 일은 없습니다.",
-  "wn_export20_t": "내보내기: 그룹별, 원하는 언어로",
-  "wn_export20": "「통계 → 내보내기」에서 화면 언어와 별도로 내보내기 언어를 고를 수 있습니다. Excel, CSV, 그래프, PDF 보고서가 이 언어를 씁니다. 요약 CSV는 그룹 순으로 정렬됩니다. 그래프의 점이 이웃 그룹으로 넘어가지 않으며, 점의 크기와 색을 바꿀 수 있습니다.",
-  "wn_ui20_t": "더 편해진 화면",
-  "wn_ui20": "패널을 끌어내 띄우거나 양쪽으로 다시 붙이고, 가장자리를 끌어 너비를 바꿀 수 있습니다. 이미지 아래 막대도 옮길 수 있습니다(더블클릭하면 원위치). 대화상자는 오른쪽 위 × 로 닫습니다. 현재 범주와 색·모양 설정이 하나의 반투명 유리 패널로 합쳐졌고, 창이 좁으면 도구 모음의 글자가 자동으로 접힙니다. 설치한 웹 앱의 제목 표시줄 색이 어두운 / 밝은 테마를 따릅니다.",
-  "wn_ui20_m": "대화상자는 오른쪽 위 × 로 닫습니다. 현재 범주와 색·모양 설정이 하나의 반투명 유리 패널로 합쳐졌습니다. 브라우저 위쪽 색이 어두운 / 밝은 테마를 따릅니다."
+  "wn_stepN": "v{v} 새 기능 · {n}/{m}",
+  "wn_done": "시작하기",
+  "wn_was": "이전",
+  "wn_now": "지금",
+  "wn_v20_t": "COUNTING HELPER 2.0",
+  "wn_v20": "외관, 메뉴, 패널을 모두 새로 디자인했습니다. 다음 {n}단계에서 <b>이전</b>과 <b>지금</b>을 비교합니다.<br>프로젝트, 표시, 설정은 자동으로 이어지며 표시가 그려지는 방식은 이전과 똑같습니다.",
+  "wn_look20_t": "완전히 새로운 모습",
+  "wn_look20_was": "짙은 남색 배경에 파란색으로 강조된 버튼, 패널 안에는 긴 설명이 늘 표시되었습니다.",
+  "wn_look20": "어두운 ‘메탈 그레이’와 밝은 ‘알루미늄’ 두 테마를 왼쪽 아래 스위치로 바꿉니다(고르기 전에는 시스템을 따름). 도트 숫자·도트 아이콘·도트 배경, 설명은 각 제목 옆 ? 로 옮겼습니다. 설치한 웹 앱의 제목 표시줄도 테마를 따릅니다.",
+  "wn_look20_m": "어두운 ‘메탈 그레이’와 밝은 ‘알루미늄’ 두 테마를 아래쪽 도구 줄의 스위치로 바꿉니다(고르기 전에는 시스템을 따름). 도트 숫자와 도트 아이콘, 브라우저 위쪽 색도 테마를 따릅니다.",
+  "wn_menu20_t": "위쪽은 한 줄 메뉴로",
+  "wn_menu20_was": "도구 모음 3줄에 접안 계수, 빠른 입력, 열기, 저장, 템플릿, 확대/축소, 주석… 모두 펼쳐져 있었습니다.",
+  "wn_menu20": "한 줄로: 내 프로젝트 ▾, ＋ 이미지 추가 ▾, 내보내기 ▾, 이미지 편집 ▾, 데이터 통계 ▾ (저장·열기·템플릿은 ‘내 프로젝트’, 접안 계수·빠른 입력은 ‘이미지 추가’ 안에). 오른쪽 도트 아이콘으로 폴더, AI, 조정, 요약을 엽니다. 창이 좁으면 글자가 자동으로 접히고 언어 전환은 항상 보입니다.",
+  "wn_hud20_t": "이미지 위 떠 있는 막대",
+  "wn_hud20_was": "확대/축소, 100%, 주석, 번호, 불투명도가 도구 모음 둘째 줄에 몰려 있었습니다.",
+  "wn_hud20": "이미지 위에 표시: 오른쪽 위에 확대/축소와 창에 맞추기, 아래에 주석·번호·격자·돋보기·불투명도. ⠿ 를 끌어 옮기고, ⠿ 를 더블클릭하면 제자리로 돌아갑니다.",
+  "wn_hud20_m": "휴대폰에서는 확대/축소와 표시 전환이 위쪽 도구 모음에 있습니다.",
+  "wn_dock20_t": "폴더는 왼쪽 열에 고정",
+  "wn_dock20_was": "폴더는 이미지 위에 떠 있는 창이라 이미지를 가렸고, 안에는 긴 설명이 늘 있었습니다.",
+  "wn_dock20": "왼쪽 열에 고정되어 이미지를 가리지 않습니다. 이미지마다 번호와 미리보기가 있고, 아래에는 이 이미지 정보(통계 그룹·샘플·축척)가 있습니다. ▾ 로 접고, 제목 표시줄을 끌면 떠 있는 창이 되며 양쪽으로 다시 끌어 놓으면 고정됩니다. 가장자리를 끌어 너비를 바꿉니다(더블클릭하면 원래대로). AI 계수도 같은 방식으로 오른쪽 열에 고정됩니다.",
+  "wn_dock20_m": "휴대폰에서는 ‘📁 폴더’를 눌러 큰 패널을 열고 ⠿ 를 끌어 순서를 바꿉니다.",
+  "wn_readout20_t": "이 이미지 판독",
+  "wn_readout20_was": "계수는 아래 상태 표시줄과 범주 목록에만 나왔습니다.",
+  "wn_readout20": "오른쪽 열 위쪽: 큰 도트 숫자가 이 이미지의 계수, 노란 태그가 현재 범주(이미지에서 찍는 점이 들어감)와 그 숫자 키, 오른쪽은 몇 번째 이미지인지와 프로젝트 합계입니다.",
+  "wn_cat20_t": "범주: 하나의 반투명 패널",
+  "wn_cat20_was": "색·모양·크기가 범주 목록 아래에 늘 펼쳐져 있었고, 모양은 컬러 아이콘이었습니다.",
+  "wn_cat20": "색·모양·크기가 현재 범주 바로 아래에 펼쳐져 하나의 반투명 유리 패널이 됩니다. 모양은 도트 아이콘으로 바뀌었고, 현재 범주를 바꾸면 새 위치로 부드럽게 옮겨 갑니다.",
+  "wn_ai20_t": "AI 계수: 먼저 무엇을 셀지 선택",
+  "wn_ai20_was": "AI는 따로 떠 있는 창이었고, 학습 계수와 임계값 계수는 다른 탭에 있었으며 Learned / Customize 옵션도 있었습니다.",
+  "wn_ai20": "오른쪽 열에 고정됩니다. 위에서 셀 대상(오시스트, 모기 알, 집락, 플라크)을 고르면 아래에는 그 설정과 ‘이 이미지 자동 계수’ ‘여러 이미지 한꺼번에 계수…’만 보이고, 고른 대상만 셉니다.",
+  "wn_data20_t": "그룹과 내보내기",
+  "wn_data20_was": "폴더를 가져오면 맨 위 단계의 이미지만 읽었고 그룹은 직접 입력해야 했으며, 내보낸 표는 화면 언어를 따랐습니다.",
+  "wn_data20": "하위 폴더가 있는 폴더는 하위 폴더별로 자동 그룹이 됩니다(이 이미지 정보의 ‘통계 그룹’에서 변경). ‘데이터 통계 → 내보내기’에서 내보내기 언어를 고를 수 있고 요약 CSV는 그룹 순으로 정렬됩니다. 그래프의 점은 자기 그룹 밖으로 나가지 않으며 크기와 색을 바꿀 수 있습니다.",
+  "wn_more20_t": "그 밖에",
+  "wn_more20_was": "대화상자는 아래쪽 ‘닫기’ 버튼으로 닫았고, 패널을 열고 닫을 때 높이가 갑자기 바뀌었습니다.",
+  "wn_more20": "대화상자는 오른쪽 위 × 로 닫고 제목 옆 ? 로 설명을 봅니다. 열고 닫거나 바꿀 때 높이가 부드럽게 변합니다(시스템에서 ‘동작 줄이기’를 켜면 애니메이션 없음). 알림은 오른쪽 아래에 떠서 작업을 방해하지 않습니다."
+ }
+};
+  for (const [lang, m] of Object.entries(add)) Object.assign(I18N[lang] || (I18N[lang] = {}), m);
+})();
+
+// ===== i18n-v202.js =====
+// ---------------------------------------------------------------------------
+// i18n-v202.js — v2.0.2：手机界面精简（顶栏、⋯ 菜单、底栏 5 格、底部面板）与手机的新功能导览
+// （由脚本生成；繁體中文由简体经 OpenCC s2twp 转换）
+// ---------------------------------------------------------------------------
+(function () {
+  const add = {
+ "zh": {
+  "m202_addTip": "添加：图片、目镜计数、快速录入、给目镜计数加照片",
+  "m202_menuTip": "菜单：项目、导出与统计、图像、显示、设置",
+  "m202_menu": "菜单",
+  "m202_tools": "工具",
+  "m202_toolsTip": "当前工具（点开选择其他工具）",
+  "m202_images": "图片",
+  "m202_secProject": "项目",
+  "m202_secResults": "结果",
+  "m202_secImage": "图像",
+  "m202_secView": "显示",
+  "m202_proj": "项目操作",
+  "m202_full": "全屏",
+  "c13_h_mobmenu": [
+   "工具栏的全部功能都在这里，分 5 组：项目、结果、图像、显示、设置",
+   "带 ▸ 的打开子菜单（同样从底部升起）",
+   "「显示」组的开关可以连续点；其他按钮点了以后菜单自动收起",
+   "收起：点暗处、再点 ⋯，或按手机的返回键"
+  ],
+  "c13_h_mobtools": [
+   "点一个工具就选中并收起；底栏的「当前工具」格显示正在用的工具",
+   "带 ◢ 的工具（图形、线条、计数区域、测量）收起后在底栏上方选样式",
+   "右上角是重做（撤回在底栏）",
+   "收起：点暗处、再点「当前工具」格，或按手机的返回键"
+  ],
+  "wn_m202_t": "COUNTING HELPER 2.0",
+  "wn_m202": "手机界面按 2.0 重新精简：上下都不用左右滑，所有功能都在顶栏的 ⋯ 和底部 5 格里。接下来 {n} 步逐一对比<b>以前</b>和<b>现在</b>。<br>你的项目、标记和设置会自动接上；标记的画法与以前完全一样。",
+  "wn_mhead_t": "顶栏",
+  "wn_mhead_was": "顶部一长条按钮，要左右滑才找得到；状态栏下面还空着一块。",
+  "wn_mhead": "只留像素字 COUNTING HELPER、＋（添加图片、目镜计数、快速录入）和 ⋯ 菜单。",
+  "wn_mmenu_t": "⋯ 菜单",
+  "wn_mmenu_was": "保存、导出、统计、模板、语言等都挤在顶部那一长条里。",
+  "wn_mmenu": "按电脑版的菜单分 5 组（项目、结果、图像、显示、设置），一屏放下；带 ▸ 的打开子菜单。语言、深浅色、全屏在「设置」组。",
+  "wn_mdock_t": "底栏 5 格",
+  "wn_mdock_was": "底部工具行也要左右滑，工具、撤回、文件夹混在一起。",
+  "wn_mdock": "固定 5 格，不滚动：当前类别 · 当前工具 · 撤回 · AI · 图片。带 ▲ 的点开是从底部升起的面板。",
+  "wn_mtools_t": "工具面板",
+  "wn_mtools_was": "工具一个个排在底部那一行里，要滑过去找。",
+  "wn_mtools": "点「当前工具」格：所有工具一屏排开，点一个就选中并收起；图形、线条等收起后在上方选样式。右上角是重做。",
+  "wn_mcat_t": "类别面板",
+  "wn_mcat_was": "当前类别是一个小菜单；改颜色、形状要另外打开右侧抽屉。",
+  "wn_mcat": "点类别格：所有类别和数量一目了然，点一行换当前类别；当前类别下面直接改颜色、形状、大小。数字键 1–9 照旧。",
+  "wn_minfo_t": "信息行",
+  "wn_minfo_was": "底部状态栏挤满各类别的数字，也要左右滑。",
+  "wn_minfo": "顶栏下面一行：第几张、图片名（点一下改名）、本图计数（点阵数字）和保存状态（绿点 = 已保存）。",
+  "wn_mback_t": "收起面板",
+  "wn_mback_was": "有的面板点外面收不起来；按手机的返回键会直接离开页面。",
+  "wn_mback": "点面板外的暗处、再点一次同一格，或按手机的返回键 / 返回手势，都能收起最上面的一层；都收起后返回键照常。",
+  "wn_look20_m": "深色「金属深灰」/ 浅色「银铝」两套主题，在 ⋯ 菜单的「设置」组切换（没选过时跟随系统）；点阵数字与点阵图标；浏览器顶部颜色跟着主题。",
+  "wn_ai20_m": "点底栏的「AI」格，从底部升起。最上面选计数对象（卵囊、蚊卵、菌落、噬斑），下面只显示它的设置和「自动数这张图」「选图片一起数…」；只数所选的对象。",
+  "folderCreated_m": "已自动新建文件夹“{name}”；点底栏的「图片」格打开列表，点 ✎ 可改名",
+  "tour_folders_m": "<p>把图片按样品 / 组放进文件夹，自动命名 A-01、A-02…</p><p>点底栏的「图片」格打开列表，点图片名切换，或点图片两侧的 ‹ › 换上一张 / 下一张；数完点 ✓ 标记已完成。</p>",
+  "tour_cats_m": "<p>底栏最左边一格显示<b>当前类别</b>（颜色 + 名称）。点一下打开类别面板：点一行换类别，＋ 添加新类别，当前类别下面直接改颜色、形状。</p><p>点在图片上的点会记到当前类别里。</p>",
+  "tour_mark_m": "<p>选「标记点」工具后：</p><ul><li><b>单指点按</b>图片 = 加一个点</li><li>双指捏合 = 缩放，双指拖动 = 移动画面</li><li>长按点 = 改类别 / 删除；底栏的 ↶ 撤回</li></ul>",
+  "c14_immersiveOn_m": "全屏：点右上角的 ⤢ 或按返回键退出",
+  "c14_immersiveTip_m": "全屏：收起顶栏、信息行和浏览器地址栏，图片区域更大；点右上角的 ⤢ 退出"
+ },
+ "zh-Hant": {
+  "m202_addTip": "新增：圖片、目鏡計數、快速錄入、給目鏡計數加照片",
+  "m202_menuTip": "選單：專案、匯出與統計、影像、顯示、設定",
+  "m202_menu": "選單",
+  "m202_tools": "工具",
+  "m202_toolsTip": "當前工具（點開選擇其他工具）",
+  "m202_images": "圖片",
+  "m202_secProject": "專案",
+  "m202_secResults": "結果",
+  "m202_secImage": "影像",
+  "m202_secView": "顯示",
+  "m202_proj": "專案操作",
+  "m202_full": "全屏",
+  "c13_h_mobmenu": [
+   "工具欄的全部功能都在這裡，分 5 組：專案、結果、影像、顯示、設定",
+   "帶 ▸ 的開啟子選單（同樣從底部升起）",
+   "「顯示」組的開關可以連續點；其他按鈕點了以後選單自動收起",
+   "收起：點暗處、再點 ⋯，或按手機的返回鍵"
+  ],
+  "c13_h_mobtools": [
+   "點一個工具就選中並收起；底欄的「當前工具」格顯示正在用的工具",
+   "帶 ◢ 的工具（圖形、線條、計數區域、測量）收起後在底欄上方選樣式",
+   "右上角是重做（撤回在底欄）",
+   "收起：點暗處、再點「當前工具」格，或按手機的返回鍵"
+  ],
+  "wn_m202_t": "COUNTING HELPER 2.0",
+  "wn_m202": "手機介面按 2.0 重新精簡：上下都不用左右滑，所有功能都在頂欄的 ⋯ 和底部 5 格里。接下來 {n} 步逐一對比<b>以前</b>和<b>現在</b>。<br>你的專案、標記和設定會自動接上；標記的畫法與以前完全一樣。",
+  "wn_mhead_t": "頂欄",
+  "wn_mhead_was": "頂部一長條按鈕，要左右滑才找得到；狀態列下面還空著一塊。",
+  "wn_mhead": "只留畫素字 COUNTING HELPER、＋（新增圖片、目鏡計數、快速錄入）和 ⋯ 選單。",
+  "wn_mmenu_t": "⋯ 選單",
+  "wn_mmenu_was": "儲存、匯出、統計、模板、語言等都擠在頂部那一長條裡。",
+  "wn_mmenu": "按電腦版的選單分 5 組（專案、結果、影像、顯示、設定），一屏放下；帶 ▸ 的開啟子選單。語言、深淺色、全屏在「設定」組。",
+  "wn_mdock_t": "底欄 5 格",
+  "wn_mdock_was": "底部工具行也要左右滑，工具、撤回、資料夾混在一起。",
+  "wn_mdock": "固定 5 格，不滾動：當前類別 · 當前工具 · 撤回 · AI · 圖片。帶 ▲ 的點開是從底部升起的面板。",
+  "wn_mtools_t": "工具面板",
+  "wn_mtools_was": "工具一個個排在底部那一行裡，要滑過去找。",
+  "wn_mtools": "點「當前工具」格：所有工具一屏排開，點一個就選中並收起；圖形、線條等收起後在上方選樣式。右上角是重做。",
+  "wn_mcat_t": "類別面板",
+  "wn_mcat_was": "當前類別是一個小選單；改顏色、形狀要另外開啟右側抽屜。",
+  "wn_mcat": "點類別格：所有類別和數量一目瞭然，點一行換當前類別；當前類別下面直接改顏色、形狀、大小。數字鍵 1–9 照舊。",
+  "wn_minfo_t": "資訊行",
+  "wn_minfo_was": "底部狀態列擠滿各類別的數字，也要左右滑。",
+  "wn_minfo": "頂欄下面一行：第幾張、圖片名（點一下改名）、本圖計數（點陣數字）和儲存狀態（綠點 = 已儲存）。",
+  "wn_mback_t": "收起面板",
+  "wn_mback_was": "有的面板點外面收不起來；按手機的返回鍵會直接離開頁面。",
+  "wn_mback": "點面板外的暗處、再點一次同一格，或按手機的返回鍵 / 返回手勢，都能收起最上面的一層；都收起後返回鍵照常。",
+  "wn_look20_m": "深色「金屬深灰」/ 淺色「銀鋁」兩套主題，在 ⋯ 選單的「設定」組切換（沒選過時跟隨系統）；點陣數字與點陣圖示；瀏覽器頂部顏色跟著主題。",
+  "wn_ai20_m": "點底欄的「AI」格，從底部升起。最上面選計數物件（卵囊、蚊卵、菌落、噬斑），下面只顯示它的設定和「自動數這張圖」「選圖片一起數…」；只數所選的物件。",
+  "folderCreated_m": "已自動新建資料夾“{name}”；點底欄的「圖片」格開啟列表，點 ✎ 可改名",
+  "tour_folders_m": "<p>把圖片按樣品 / 組放進資料夾，自動命名 A-01、A-02…</p><p>點底欄的「圖片」格開啟列表，點圖片名切換，或點圖片兩側的 ‹ › 換上一張 / 下一張；數完點 ✓ 標記已完成。</p>",
+  "tour_cats_m": "<p>底欄最左邊一格顯示<b>當前類別</b>（顏色 + 名稱）。點一下開啟類別面板：點一行換類別，＋ 新增新類別，當前類別下面直接改顏色、形狀。</p><p>點在圖片上的點會記到當前類別裡。</p>",
+  "tour_mark_m": "<p>選「標記點」工具後：</p><ul><li><b>單指點按</b>圖片 = 加一個點</li><li>雙指捏合 = 縮放，雙指拖動 = 移動畫面</li><li>長按點 = 改類別 / 刪除；底欄的 ↶ 撤回</li></ul>",
+  "c14_immersiveOn_m": "全屏：點右上角的 ⤢ 或按返回鍵退出",
+  "c14_immersiveTip_m": "全屏：收起頂欄、資訊行和瀏覽器位址列，圖片區域更大；點右上角的 ⤢ 退出"
+ },
+ "en": {
+  "m202_addTip": "Add: images, eyepiece tally, quick entry, photo for a tally",
+  "m202_menuTip": "Menu: project, export and statistics, image, view, settings",
+  "m202_menu": "Menu",
+  "m202_tools": "Tools",
+  "m202_toolsTip": "Current tool (tap to choose another)",
+  "m202_images": "Images",
+  "m202_secProject": "Project",
+  "m202_secResults": "Results",
+  "m202_secImage": "Image",
+  "m202_secView": "View",
+  "m202_proj": "Project menu",
+  "m202_full": "Full screen",
+  "c13_h_mobmenu": [
+   "Everything from the toolbar is here, in 5 groups: project, results, image, view, settings",
+   "Items with ▸ open a submenu (it also rises from the bottom)",
+   "The View switches can be tapped one after another; other items close the menu",
+   "To close: tap the dimmed area, tap ⋯ again, or press the phone’s Back button"
+  ],
+  "c13_h_mobtools": [
+   "Tap a tool to select it and close the panel; the “current tool” slot in the bottom bar shows the tool in use",
+   "Tools with ◢ (shape, line, count area, measure) show their styles above the bottom bar",
+   "Redo is at the top right (Undo is in the bottom bar)",
+   "To close: tap the dimmed area, tap the “current tool” slot again, or press the phone’s Back button"
+  ],
+  "wn_m202_t": "COUNTING HELPER 2.0",
+  "wn_m202": "The phone layout is now simplified in the 2.0 style: no more sideways scrolling; everything is in ⋯ at the top and the 5 slots at the bottom. The next {n} steps compare <b>before</b> and <b>now</b>.<br>Your projects, marks and settings carry over; marks are drawn exactly as before.",
+  "wn_mhead_t": "Top bar",
+  "wn_mhead_was": "A long row of buttons at the top that had to be scrolled sideways; an empty strip below the status bar.",
+  "wn_mhead": "Only the dot-matrix COUNTING HELPER, ＋ (add images, eyepiece tally, quick entry) and the ⋯ menu.",
+  "wn_mmenu_t": "⋯ menu",
+  "wn_mmenu_was": "Save, export, statistics, templates, language and more were packed into that long top row.",
+  "wn_mmenu": "5 groups like the desktop menus (project, results, image, view, settings), all on one screen; items with ▸ open a submenu. Language, dark / light and full screen are under Settings.",
+  "wn_mdock_t": "Bottom bar: 5 slots",
+  "wn_mdock_was": "The bottom tool row also scrolled sideways, with tools, undo and folders mixed together.",
+  "wn_mdock": "5 fixed slots, no scrolling: current category · current tool · undo · AI · images. Slots with ▲ open a panel that rises from the bottom.",
+  "wn_mtools_t": "Tools panel",
+  "wn_mtools_was": "Tools were lined up one by one in the bottom row; you scrolled to find them.",
+  "wn_mtools": "Tap the “current tool” slot: all tools on one screen; tap one to select it and close the panel. Shape, line and similar tools then show their styles above. Redo is at the top right.",
+  "wn_mcat_t": "Categories panel",
+  "wn_mcat_was": "The current category was a small menu; colour and shape were in a separate side drawer.",
+  "wn_mcat": "Tap the category slot: all categories with their counts; tap a row to make it current. Colour, shape and size open right under the current category. Number keys 1–9 work as before.",
+  "wn_minfo_t": "Info row",
+  "wn_minfo_was": "The bottom status bar was crowded with per-category counts and scrolled sideways.",
+  "wn_minfo": "One row under the top bar: image number, image name (tap to rename), count for this image (dot-matrix digits) and save status (green dot = saved).",
+  "wn_mback_t": "Closing panels",
+  "wn_mback_was": "Some panels did not close when you tapped outside; the phone’s Back button left the page.",
+  "wn_mback": "Tap the dimmed area outside, tap the same slot again, or use the phone’s Back button / gesture to close the top layer; with nothing open, Back works as usual.",
+  "wn_look20_m": "Two themes, dark “metal grey” and light “aluminium”, switched under Settings in the ⋯ menu (it follows the system until you choose); dot-matrix digits and icons; the top of the browser follows the theme.",
+  "wn_ai20_m": "Tap the AI slot in the bottom bar; the panel rises from the bottom. Choose what to count at the top (oocysts, mosquito eggs, colonies, plaques); below are only its settings and “Count this image” / “Count selected images…”. Only the chosen object is counted.",
+  "folderCreated_m": "Folder “{name}” was created automatically; open the list with “Images” in the bottom bar and tap ✎ to rename",
+  "tour_folders_m": "<p>Put images into folders by sample / group; they are named A-01, A-02… automatically.</p><p>Open the list with “Images” in the bottom bar and tap a name to switch, or use ‹ › beside the image; tick ✓ when it’s done.</p>",
+  "tour_cats_m": "<p>The leftmost slot in the bottom bar shows the <b>current category</b> (colour + name). Tap it to open the category panel: tap a row to switch, ＋ to add one, and change colour and shape right under the current category.</p><p>Marks you place are counted in the current category.</p>",
+  "tour_mark_m": "<p>With the Marker tool:</p><ul><li><b>Tap</b> the image = add a mark</li><li>Pinch = zoom, two-finger drag = pan</li><li>Long-press a mark = change category / delete; ↶ in the bottom bar undoes</li></ul>",
+  "c14_immersiveOn_m": "Full screen: tap ⤢ at the top right or press Back to exit",
+  "c14_immersiveTip_m": "Full screen: hide the top bar, the info row and the browser address bar for a larger image; tap ⤢ at the top right to exit"
+ },
+ "es": {
+  "m202_addTip": "Añadir: imágenes, conteo en ocular, entrada rápida, foto para un conteo",
+  "m202_menuTip": "Menú: proyecto, exportar y estadísticas, imagen, vista, ajustes",
+  "m202_menu": "Menú",
+  "m202_tools": "Herramientas",
+  "m202_toolsTip": "Herramienta actual (toque para elegir otra)",
+  "m202_images": "Imágenes",
+  "m202_secProject": "Proyecto",
+  "m202_secResults": "Resultados",
+  "m202_secImage": "Imagen",
+  "m202_secView": "Vista",
+  "m202_proj": "Menú del proyecto",
+  "m202_full": "Pantalla completa",
+  "c13_h_mobmenu": [
+   "Todo lo de la barra de herramientas está aquí, en 5 grupos: proyecto, resultados, imagen, vista, ajustes",
+   "Los elementos con ▸ abren un submenú (también sube desde abajo)",
+   "Los interruptores de Vista se pueden tocar seguidos; los demás elementos cierran el menú",
+   "Para cerrar: toque la zona oscurecida, toque ⋯ otra vez o pulse el botón Atrás del teléfono"
+  ],
+  "c13_h_mobtools": [
+   "Toque una herramienta para elegirla y cerrar el panel; la casilla «herramienta actual» de la barra inferior muestra la que está en uso",
+   "Las herramientas con ◢ (forma, línea, área de conteo, medida) muestran sus estilos sobre la barra inferior",
+   "Rehacer está arriba a la derecha (Deshacer está en la barra inferior)",
+   "Para cerrar: toque la zona oscurecida, toque otra vez la casilla «herramienta actual» o pulse el botón Atrás"
+  ],
+  "wn_m202_t": "COUNTING HELPER 2.0",
+  "wn_m202": "La versión para teléfono ahora es más sencilla, al estilo 2.0: ya no hay que deslizar de lado; todo está en ⋯ arriba y en las 5 casillas de abajo. Los próximos {n} pasos comparan <b>antes</b> y <b>ahora</b>.<br>Sus proyectos, marcas y ajustes se conservan; las marcas se dibujan exactamente igual que antes.",
+  "wn_mhead_t": "Barra superior",
+  "wn_mhead_was": "Una fila larga de botones arriba que había que deslizar de lado; una franja vacía bajo la barra de estado.",
+  "wn_mhead": "Solo el nombre en puntos COUNTING HELPER, ＋ (añadir imágenes, conteo en ocular, entrada rápida) y el menú ⋯.",
+  "wn_mmenu_t": "Menú ⋯",
+  "wn_mmenu_was": "Guardar, exportar, estadísticas, plantillas, idioma y más estaban apretados en esa fila superior.",
+  "wn_mmenu": "5 grupos como los menús del ordenador (proyecto, resultados, imagen, vista, ajustes), todo en una pantalla; los elementos con ▸ abren un submenú. Idioma, oscuro / claro y pantalla completa están en Ajustes.",
+  "wn_mdock_t": "Barra inferior: 5 casillas",
+  "wn_mdock_was": "La fila inferior de herramientas también se deslizaba de lado, con herramientas, deshacer y carpetas mezclados.",
+  "wn_mdock": "5 casillas fijas, sin deslizar: categoría actual · herramienta actual · deshacer · IA · imágenes. Las casillas con ▲ abren un panel que sube desde abajo.",
+  "wn_mtools_t": "Panel de herramientas",
+  "wn_mtools_was": "Las herramientas estaban en fila en la parte inferior; había que deslizar para encontrarlas.",
+  "wn_mtools": "Toque la casilla «herramienta actual»: todas las herramientas en una pantalla; toque una para elegirla y cerrar el panel. Forma, línea y similares muestran luego sus estilos arriba. Rehacer está arriba a la derecha.",
+  "wn_mcat_t": "Panel de categorías",
+  "wn_mcat_was": "La categoría actual era un menú pequeño; el color y la forma estaban en un cajón lateral aparte.",
+  "wn_mcat": "Toque la casilla de categoría: todas las categorías con sus recuentos; toque una fila para hacerla actual. Color, forma y tamaño se abren justo debajo de la categoría actual. Las teclas 1–9 funcionan como antes.",
+  "wn_minfo_t": "Fila de información",
+  "wn_minfo_was": "La barra de estado inferior estaba llena de recuentos por categoría y se deslizaba de lado.",
+  "wn_minfo": "Una fila bajo la barra superior: número de imagen, nombre (toque para renombrar), recuento de esta imagen (dígitos de puntos) y estado de guardado (punto verde = guardado).",
+  "wn_mback_t": "Cerrar paneles",
+  "wn_mback_was": "Algunos paneles no se cerraban al tocar fuera; el botón Atrás del teléfono salía de la página.",
+  "wn_mback": "Toque la zona oscurecida, toque otra vez la misma casilla o use el botón / gesto Atrás del teléfono para cerrar la capa superior; sin nada abierto, Atrás funciona como siempre.",
+  "wn_look20_m": "Dos temas, oscuro “gris metálico” y claro “aluminio”, que se cambian en Ajustes del menú ⋯ (sigue al sistema hasta que elija); dígitos e iconos de puntos; la parte superior del navegador sigue el tema.",
+  "wn_ai20_m": "Toque la casilla IA de la barra inferior; el panel sube desde abajo. Arriba elija qué contar (ooquistes, huevos de mosquito, colonias, placas); debajo solo están sus ajustes y «Contar esta imagen» / «Contar imágenes seleccionadas…». Solo se cuenta el objeto elegido.",
+  "folderCreated_m": "Se creó la carpeta “{name}”; ábrala con «Imágenes» en la barra inferior y toque ✎ para renombrarla",
+  "tour_folders_m": "<p>Organiza las imágenes en carpetas por muestra / grupo (A-01, A-02…).</p><p>Abre la lista con «Imágenes» en la barra inferior y toca un nombre para cambiar, o usa ‹ › junto a la imagen; marca ✓ al terminar.</p>",
+  "tour_cats_m": "<p>La casilla de la izquierda en la barra inferior muestra la <b>categoría actual</b>. Tócala para abrir el panel de categorías: toca una fila para cambiar, ＋ para añadir, y cambia color y forma bajo la categoría actual.</p>",
+  "tour_mark_m": "<p>Con la herramienta Marca:</p><ul><li><b>Toca</b> la imagen = añadir marca</li><li>Pellizcar = zoom, dos dedos = mover</li><li>Pulsación larga en una marca = categoría / borrar; ↶ en la barra inferior deshace</li></ul>",
+  "c14_immersiveOn_m": "Pantalla completa: toque ⤢ arriba a la derecha o Atrás para salir",
+  "c14_immersiveTip_m": "Pantalla completa: oculta la barra superior, la fila de información y la barra de direcciones; toque ⤢ arriba a la derecha para salir"
+ },
+ "pt": {
+  "m202_addTip": "Adicionar: imagens, contagem na ocular, entrada rápida, foto para uma contagem",
+  "m202_menuTip": "Menu: projeto, exportar e estatísticas, imagem, visualização, configurações",
+  "m202_menu": "Menu",
+  "m202_tools": "Ferramentas",
+  "m202_toolsTip": "Ferramenta atual (toque para escolher outra)",
+  "m202_images": "Imagens",
+  "m202_secProject": "Projeto",
+  "m202_secResults": "Resultados",
+  "m202_secImage": "Imagem",
+  "m202_secView": "Visualização",
+  "m202_proj": "Menu do projeto",
+  "m202_full": "Ecrã inteiro",
+  "c13_h_mobmenu": [
+   "Tudo o que estava na barra de ferramentas está aqui, em 5 grupos: projeto, resultados, imagem, visualização, configurações",
+   "Os itens com ▸ abrem um submenu (também sobe a partir de baixo)",
+   "Os interruptores de Visualização podem ser tocados seguidos; os outros itens fecham o menu",
+   "Para fechar: toque na área escurecida, toque ⋯ de novo ou prima o botão Voltar do telemóvel"
+  ],
+  "c13_h_mobtools": [
+   "Toque numa ferramenta para a escolher e fechar o painel; a casa «ferramenta atual» na barra inferior mostra a que está em uso",
+   "As ferramentas com ◢ (forma, linha, área de contagem, medida) mostram os estilos acima da barra inferior",
+   "Refazer fica no canto superior direito (Desfazer está na barra inferior)",
+   "Para fechar: toque na área escurecida, toque de novo na casa «ferramenta atual» ou prima o botão Voltar"
+  ],
+  "wn_m202_t": "COUNTING HELPER 2.0",
+  "wn_m202": "A versão para telemóvel está mais simples, ao estilo 2.0: já não é preciso deslizar para os lados; tudo está em ⋯ no topo e nas 5 casas em baixo. Os próximos {n} passos comparam <b>antes</b> e <b>agora</b>.<br>Os seus projetos, marcações e configurações continuam; as marcações são desenhadas exatamente como antes.",
+  "wn_mhead_t": "Barra superior",
+  "wn_mhead_was": "Uma longa fila de botões no topo que tinha de ser deslizada para os lados; uma faixa vazia por baixo da barra de estado.",
+  "wn_mhead": "Só o nome pontilhado COUNTING HELPER, ＋ (adicionar imagens, contagem na ocular, entrada rápida) e o menu ⋯.",
+  "wn_mmenu_t": "Menu ⋯",
+  "wn_mmenu_was": "Guardar, exportar, estatísticas, modelos, idioma e mais estavam apertados nessa fila do topo.",
+  "wn_mmenu": "5 grupos como os menus do computador (projeto, resultados, imagem, visualização, configurações), tudo num ecrã; os itens com ▸ abrem um submenu. Idioma, escuro / claro e ecrã inteiro estão em Configurações.",
+  "wn_mdock_t": "Barra inferior: 5 casas",
+  "wn_mdock_was": "A fila de ferramentas em baixo também deslizava para os lados, com ferramentas, desfazer e pastas misturados.",
+  "wn_mdock": "5 casas fixas, sem deslizar: categoria atual · ferramenta atual · desfazer · IA · imagens. As casas com ▲ abrem um painel que sobe a partir de baixo.",
+  "wn_mtools_t": "Painel de ferramentas",
+  "wn_mtools_was": "As ferramentas estavam em fila na parte de baixo; era preciso deslizar para as encontrar.",
+  "wn_mtools": "Toque na casa «ferramenta atual»: todas as ferramentas num ecrã; toque numa para a escolher e fechar o painel. Forma, linha e semelhantes mostram depois os estilos acima. Refazer fica no canto superior direito.",
+  "wn_mcat_t": "Painel de categorias",
+  "wn_mcat_was": "A categoria atual era um pequeno menu; a cor e a forma ficavam numa gaveta lateral à parte.",
+  "wn_mcat": "Toque na casa da categoria: todas as categorias com as contagens; toque numa linha para a tornar atual. Cor, forma e tamanho abrem logo abaixo da categoria atual. As teclas 1–9 funcionam como antes.",
+  "wn_minfo_t": "Linha de informação",
+  "wn_minfo_was": "A barra de estado em baixo estava cheia de contagens por categoria e deslizava para os lados.",
+  "wn_minfo": "Uma linha por baixo da barra superior: número da imagem, nome (toque para mudar o nome), contagem desta imagem (dígitos pontilhados) e estado de gravação (ponto verde = guardado).",
+  "wn_mback_t": "Fechar painéis",
+  "wn_mback_was": "Alguns painéis não fechavam ao tocar fora; o botão Voltar do telemóvel saía da página.",
+  "wn_mback": "Toque na área escurecida, toque de novo na mesma casa ou use o botão / gesto Voltar do telemóvel para fechar a camada de cima; sem nada aberto, Voltar funciona como sempre.",
+  "wn_look20_m": "Dois temas, escuro “cinza metálico” e claro “alumínio”, trocados em Configurações no menu ⋯ (segue o sistema até você escolher); dígitos e ícones pontilhados; o topo do navegador segue o tema.",
+  "wn_ai20_m": "Toque na casa IA da barra inferior; o painel sobe a partir de baixo. No topo escolha o que contar (oocistos, ovos de mosquito, colónias, placas); em baixo ficam só as configurações e «Contar esta imagem» / «Contar imagens selecionadas…». Só o objeto escolhido é contado.",
+  "folderCreated_m": "A pasta “{name}” foi criada; abra a lista com “Imagens” na barra inferior e toque em ✎ para renomear",
+  "tour_folders_m": "<p>Organize as imagens em pastas por amostra / grupo (A-01, A-02…).</p><p>Abra a lista com “Imagens” na barra inferior e toque num nome para trocar, ou use ‹ › ao lado da imagem; marque ✓ ao terminar.</p>",
+  "tour_cats_m": "<p>A casa à esquerda na barra inferior mostra a <b>categoria atual</b>. Toque para abrir o painel de categorias: toque numa linha para trocar, ＋ para adicionar, e mude cor e forma sob a categoria atual.</p>",
+  "tour_mark_m": "<p>Com a ferramenta Marcador:</p><ul><li><b>Toque</b> na imagem = adicionar marca</li><li>Pinça = zoom, dois dedos = mover</li><li>Toque longo numa marca = categoria / apagar; ↶ na barra inferior desfaz</li></ul>",
+  "c14_immersiveOn_m": "Ecrã inteiro: toque em ⤢ no canto superior direito ou em Voltar para sair",
+  "c14_immersiveTip_m": "Ecrã inteiro: oculta a barra superior, a linha de informação e a barra de endereço; toque em ⤢ no canto superior direito para sair"
+ },
+ "ja": {
+  "m202_addTip": "追加：画像、接眼計数、クイック入力、接眼計数に写真",
+  "m202_menuTip": "メニュー：プロジェクト、書き出しと集計、画像、表示、設定",
+  "m202_menu": "メニュー",
+  "m202_tools": "ツール",
+  "m202_toolsTip": "現在のツール（タップして別のツールを選択）",
+  "m202_images": "画像",
+  "m202_secProject": "プロジェクト",
+  "m202_secResults": "結果",
+  "m202_secImage": "画像",
+  "m202_secView": "表示",
+  "m202_proj": "プロジェクト操作",
+  "m202_full": "全画面",
+  "c13_h_mobmenu": [
+   "ツールバーの機能はすべてここにあります。5 つのグループ：プロジェクト、結果、画像、表示、設定",
+   "▸ の付いた項目はサブメニューを開きます（これも下から出ます）",
+   "「表示」のスイッチは続けてタップできます。ほかの項目はタップするとメニューが閉じます",
+   "閉じる：暗い部分をタップ、⋯ をもう一度タップ、またはスマートフォンの戻るボタン"
+  ],
+  "c13_h_mobtools": [
+   "ツールをタップすると選択してパネルが閉じます。下のバーの「現在のツール」に使用中のツールが表示されます",
+   "◢ の付いたツール（図形、線、計数範囲、計測）は閉じたあと下のバーの上でスタイルを選びます",
+   "右上はやり直し（元に戻すは下のバー）",
+   "閉じる：暗い部分をタップ、「現在のツール」をもう一度タップ、または戻るボタン"
+  ],
+  "wn_m202_t": "COUNTING HELPER 2.0",
+  "wn_m202": "スマートフォンの画面を 2.0 のスタイルで簡潔にしました。左右にスクロールする必要はなく、すべて上の ⋯ と下の 5 つの枠にあります。次の {n} ステップで<b>以前</b>と<b>現在</b>を比べます。<br>プロジェクト・マーク・設定はそのまま引き継がれ、マークの描き方も以前とまったく同じです。",
+  "wn_mhead_t": "上部バー",
+  "wn_mhead_was": "上に長いボタン列があり、左右にスクロールしないと見つかりませんでした。ステータスバーの下が空いていました。",
+  "wn_mhead": "ドット文字の COUNTING HELPER、＋（画像の追加、接眼計数、クイック入力）、⋯ メニューだけです。",
+  "wn_mmenu_t": "⋯ メニュー",
+  "wn_mmenu_was": "保存・書き出し・集計・テンプレート・言語などが上の長い列に詰め込まれていました。",
+  "wn_mmenu": "パソコン版のメニューと同じ 5 グループ（プロジェクト、結果、画像、表示、設定）で 1 画面に収まります。▸ の付いた項目はサブメニューを開きます。言語・ダーク / ライト・全画面は「設定」にあります。",
+  "wn_mdock_t": "下のバー：5 つの枠",
+  "wn_mdock_was": "下のツール列も左右にスクロールし、ツール・元に戻す・フォルダーが混ざっていました。",
+  "wn_mdock": "スクロールしない固定の 5 枠：現在のカテゴリ · 現在のツール · 元に戻す · AI · 画像。▲ の付いた枠は下から出るパネルを開きます。",
+  "wn_mtools_t": "ツールパネル",
+  "wn_mtools_was": "ツールは下の列に 1 つずつ並び、スクロールして探していました。",
+  "wn_mtools": "「現在のツール」をタップ：すべてのツールが 1 画面に並び、タップすると選択して閉じます。図形・線などは閉じたあと上でスタイルを選びます。右上はやり直しです。",
+  "wn_mcat_t": "カテゴリパネル",
+  "wn_mcat_was": "現在のカテゴリは小さなメニューで、色や形は別の横の引き出しにありました。",
+  "wn_mcat": "カテゴリの枠をタップ：すべてのカテゴリと数が一覧でき、行をタップすると現在のカテゴリになります。色・形・大きさは現在のカテゴリのすぐ下に開きます。数字キー 1–9 は以前と同じです。",
+  "wn_minfo_t": "情報行",
+  "wn_minfo_was": "下のステータスバーはカテゴリごとの数でいっぱいで、左右にスクロールしていました。",
+  "wn_minfo": "上部バーの下の 1 行：何枚目か、画像名（タップで名前変更）、この画像の数（ドット数字）、保存状態（緑の点 = 保存済み）。",
+  "wn_mback_t": "パネルを閉じる",
+  "wn_mback_was": "外側をタップしても閉じないパネルがあり、スマートフォンの戻るボタンを押すとページから出てしまいました。",
+  "wn_mback": "暗い部分をタップ、同じ枠をもう一度タップ、またはスマートフォンの戻るボタン / ジェスチャーで一番上の層を閉じます。何も開いていなければ戻るはいつもどおりです。",
+  "wn_look20_m": "ダーク「メタルグレー」とライト「アルミ」の 2 テーマ。⋯ メニューの「設定」で切り替えます（選ぶまではシステムに合わせます）。ドット数字とドットアイコン。ブラウザー上部の色もテーマに合わせます。",
+  "wn_ai20_m": "下のバーの「AI」をタップすると下からパネルが出ます。いちばん上で数える対象（オーシスト、蚊の卵、コロニー、プラーク）を選び、その下はその設定と「この画像を数える」「画像を選んでまとめて数える…」だけ。選んだ対象だけを数えます。",
+  "folderCreated_m": "フォルダ「{name}」を自動作成しました。下段の「画像」で一覧を開き、✎ で名前を変更できます",
+  "tour_folders_m": "<p>サンプル / 群ごとにフォルダへ（A-01、A-02…と自動命名）。</p><p>下段の「画像」で一覧を開いて名前をタップ、または画像の両側の ‹ › で切り替え。終わったら ✓。</p>",
+  "tour_cats_m": "<p>下段いちばん左の枠が<b>現在のカテゴリ</b>です。タップするとカテゴリパネルが開き、行をタップで切り替え、＋ で追加、現在のカテゴリのすぐ下で色や形を変更できます。</p>",
+  "tour_mark_m": "<p>マーカーツールで：</p><ul><li>画像を<b>タップ</b> = 点を追加</li><li>ピンチ = ズーム、2 本指ドラッグ = 移動</li><li>点を長押し = カテゴリ変更 / 削除、下段の ↶ で元に戻す</li></ul>",
+  "c14_immersiveOn_m": "全画面：右上の ⤢ または戻るで終了",
+  "c14_immersiveTip_m": "全画面：上部バー・情報行・アドレスバーを隠して画像を広く表示。右上の ⤢ で戻る"
+ },
+ "ko": {
+  "m202_addTip": "추가: 이미지, 접안 계수, 빠른 입력, 접안 계수에 사진",
+  "m202_menuTip": "메뉴: 프로젝트, 내보내기와 통계, 이미지, 보기, 설정",
+  "m202_menu": "메뉴",
+  "m202_tools": "도구",
+  "m202_toolsTip": "현재 도구 (눌러서 다른 도구 선택)",
+  "m202_images": "이미지",
+  "m202_secProject": "프로젝트",
+  "m202_secResults": "결과",
+  "m202_secImage": "이미지",
+  "m202_secView": "보기",
+  "m202_proj": "프로젝트 메뉴",
+  "m202_full": "전체 화면",
+  "c13_h_mobmenu": [
+   "도구 모음의 모든 기능이 여기에 5개 그룹으로 있습니다: 프로젝트, 결과, 이미지, 보기, 설정",
+   "▸ 가 있는 항목은 하위 메뉴를 엽니다(역시 아래에서 올라옵니다)",
+   "‘보기’의 스위치는 이어서 누를 수 있고, 다른 항목을 누르면 메뉴가 닫힙니다",
+   "닫기: 어두운 곳을 누르거나 ⋯ 를 다시 누르거나 휴대폰의 뒤로 버튼"
+  ],
+  "c13_h_mobtools": [
+   "도구를 누르면 선택되고 패널이 닫힙니다. 아래 막대의 ‘현재 도구’ 칸에 쓰는 도구가 보입니다",
+   "◢ 가 있는 도구(도형, 선, 계수 영역, 측정)는 닫은 뒤 아래 막대 위에서 스타일을 고릅니다",
+   "오른쪽 위는 다시 실행(실행 취소는 아래 막대)",
+   "닫기: 어두운 곳을 누르거나 ‘현재 도구’ 칸을 다시 누르거나 뒤로 버튼"
+  ],
+  "wn_m202_t": "COUNTING HELPER 2.0",
+  "wn_m202": "휴대폰 화면을 2.0 스타일로 간결하게 바꿨습니다. 이제 옆으로 밀 필요 없이 모든 기능이 위의 ⋯ 와 아래 5칸에 있습니다. 다음 {n}단계에서 <b>이전</b>과 <b>지금</b>을 비교합니다.<br>프로젝트·표시·설정은 그대로 이어지며 표시를 그리는 방식도 이전과 똑같습니다.",
+  "wn_mhead_t": "위쪽 막대",
+  "wn_mhead_was": "위쪽에 긴 버튼 줄이 있어 옆으로 밀어야 찾을 수 있었고, 상태 표시줄 아래가 비어 있었습니다.",
+  "wn_mhead": "점 글꼴 COUNTING HELPER, ＋(이미지 추가, 접안 계수, 빠른 입력)와 ⋯ 메뉴만 남겼습니다.",
+  "wn_mmenu_t": "⋯ 메뉴",
+  "wn_mmenu_was": "저장, 내보내기, 통계, 템플릿, 언어 등이 위쪽 긴 줄에 몰려 있었습니다.",
+  "wn_mmenu": "컴퓨터 메뉴처럼 5개 그룹(프로젝트, 결과, 이미지, 보기, 설정)으로 한 화면에 들어갑니다. ▸ 가 있는 항목은 하위 메뉴를 엽니다. 언어, 어둡게 / 밝게, 전체 화면은 ‘설정’에 있습니다.",
+  "wn_mdock_t": "아래 막대: 5칸",
+  "wn_mdock_was": "아래 도구 줄도 옆으로 밀어야 했고 도구, 실행 취소, 폴더가 섞여 있었습니다.",
+  "wn_mdock": "밀지 않는 고정 5칸: 현재 범주 · 현재 도구 · 실행 취소 · AI · 이미지. ▲ 가 있는 칸은 아래에서 올라오는 패널을 엽니다.",
+  "wn_mtools_t": "도구 패널",
+  "wn_mtools_was": "도구가 아래 줄에 하나씩 늘어서 있어 밀어서 찾아야 했습니다.",
+  "wn_mtools": "‘현재 도구’ 칸을 누르면 모든 도구가 한 화면에 펼쳐지고, 하나를 누르면 선택되고 닫힙니다. 도형·선 등은 닫은 뒤 위에서 스타일을 고릅니다. 오른쪽 위는 다시 실행입니다.",
+  "wn_mcat_t": "범주 패널",
+  "wn_mcat_was": "현재 범주는 작은 메뉴였고, 색과 모양은 별도의 옆 서랍에 있었습니다.",
+  "wn_mcat": "범주 칸을 누르면 모든 범주와 개수가 보이고, 줄을 누르면 현재 범주가 됩니다. 색·모양·크기는 현재 범주 바로 아래에 펼쳐집니다. 숫자 키 1–9는 그대로입니다.",
+  "wn_minfo_t": "정보 줄",
+  "wn_minfo_was": "아래 상태 막대가 범주별 숫자로 가득 차 옆으로 밀어야 했습니다.",
+  "wn_minfo": "위쪽 막대 아래 한 줄: 몇 번째 이미지, 이미지 이름(눌러서 이름 바꾸기), 이 이미지의 수(점 숫자), 저장 상태(초록 점 = 저장됨).",
+  "wn_mback_t": "패널 닫기",
+  "wn_mback_was": "바깥을 눌러도 닫히지 않는 패널이 있었고, 휴대폰의 뒤로 버튼을 누르면 페이지를 떠났습니다.",
+  "wn_mback": "어두운 곳을 누르거나 같은 칸을 다시 누르거나 휴대폰의 뒤로 버튼 / 제스처로 맨 위 층을 닫습니다. 열린 것이 없으면 뒤로는 평소대로 동작합니다.",
+  "wn_look20_m": "어두운 ‘메탈 그레이’와 밝은 ‘알루미늄’ 두 테마를 ⋯ 메뉴의 ‘설정’에서 전환합니다(고르기 전에는 시스템을 따름). 점 숫자와 점 아이콘, 브라우저 위쪽 색도 테마를 따릅니다.",
+  "wn_ai20_m": "아래 막대의 ‘AI’ 칸을 누르면 아래에서 패널이 올라옵니다. 맨 위에서 셀 대상(오시스트, 모기 알, 집락, 플라크)을 고르면 그 아래에는 그 설정과 ‘이 이미지 세기’ ‘이미지 골라 한꺼번에 세기…’만 보입니다. 고른 대상만 셉니다.",
+  "folderCreated_m": "폴더 “{name}”이(가) 자동으로 만들어졌습니다. 아래 막대의 ‘이미지’로 목록을 열고 ✎ 을 누르면 이름을 바꿀 수 있습니다",
+  "tour_folders_m": "<p>시료 / 그룹별로 폴더에 넣으면 A-01, A-02…로 자동 이름이 붙습니다.</p><p>아래 막대의 ‘이미지’로 목록을 열어 이름을 누르거나 이미지 양옆의 ‹ › 로 바꿉니다. 다 세면 ✓.</p>",
+  "tour_cats_m": "<p>아래 막대 맨 왼쪽 칸이 <b>현재 범주</b>입니다. 누르면 범주 패널이 열립니다. 행을 눌러 바꾸고, ＋ 로 추가하고, 현재 범주 바로 아래에서 색과 모양을 바꿉니다.</p>",
+  "tour_mark_m": "<p>점 도구로:</p><ul><li>이미지 <b>탭</b> = 점 추가</li><li>핀치 = 확대·축소, 두 손가락 드래그 = 이동</li><li>점 길게 누르기 = 범주 변경 / 삭제, 아래 막대의 ↶ 로 되돌리기</li></ul>",
+  "c14_immersiveOn_m": "전체 화면: 오른쪽 위 ⤢ 또는 뒤로 버튼으로 종료",
+  "c14_immersiveTip_m": "전체 화면: 위쪽 막대, 정보 줄, 주소 표시줄을 숨겨 이미지를 크게 표시합니다. 오른쪽 위 ⤢ 로 종료"
  }
 };
   for (const [lang, m] of Object.entries(add)) Object.assign(I18N[lang] || (I18N[lang] = {}), m);
@@ -19372,29 +20291,58 @@ function updateCopyright() {
 // ---------------------------------------------------------------------------
 const TOUR_STEPS = [
   { key: 'welcome' },
-  { key: 'open', target: ['#btnAddImages', '[data-cmd="open"]'] },
-  { key: 'mark', target: ['[data-tool="marker"]'] },
+  { key: 'open', target: ['#btnAddImages', '[data-cmd="open"]', '#mobAdd'] },
+  { key: 'mark', target: ['[data-tool="marker"]', '#mobToolBtn'] },
   { key: 'cats', target: ['#mobCatBtn', '#catSection', '#btnSidePanel'] },
-  { key: 'folders', target: ['[data-cmd="toggleFolders"]'] },
-  { key: 'grid', target: ['[data-cmd="toggleTools"]', '#btnImageMenu'] },   // v1.4.22：电脑上「调整与辅助」在「图像 ▾」里
-  { key: 'guides', target: ['#btnGrid'] },
-  { key: 'image', target: ['#btnImageMenu'] },
-  { key: 'stats', target: ['#btnStats'] },
-  { key: 'tpl', target: ['#btnTpl', '#btnProj'] },   // v1.4.22：电脑上模板在「我的项目 ▾」里
-  { key: 'help', target: ['[data-cmd="help"]'] }
+  { key: 'folders', target: ['[data-cmd="toggleFolders"]', '#tools .mob-files'] },
+  { key: 'grid', target: ['[data-cmd="toggleTools"]', '#btnImageMenu', '#mobMenuBtn'] },   // v1.4.22：电脑上「调整与辅助」在「图像 ▾」里
+  { key: 'guides', target: ['#btnGrid', '#mobMenuBtn'] },
+  { key: 'image', target: ['#btnImageMenu', '#mobMenuBtn'] },
+  { key: 'stats', target: ['#btnStats', '#mobMenuBtn'] },
+  { key: 'tpl', target: ['#btnTpl', '#btnProj', '#mobMenuBtn'] },   // v1.4.22：电脑上模板在「我的项目 ▾」里
+  { key: 'help', target: ['[data-cmd="help"]', '#mobMenuBtn'] }   // v2.0.2：手机上这些都在 ⋯ 菜单里
 ];
 
 // v1.4.14：版本更新后第一次打开时，用同样的箭头引导展示新功能（「新功能导览」）；新用户先看普通教程
-// v2.0（公开发布，用户：要有更新提示）：给从公开网页版 1.4.23 升级的用户，先一步总览，再逐项介绍 1.4.23.1–1.4.24.2 的变化
+// v2.0（公开发布。用户：要有更新提示；用 2.0 的界面；写清楚从旧界面到新界面的视觉与功能变化）：
+// 第一步总览（点阵字标题），之后每步「以前 → 现在」两行（<key>_was / <key>），并圈出新界面上对应的位置
 const WHATSNEW_VER = '2.0';
 const WHATSNEW_STEPS = [
-  { key: 'v20', emoji: '🎉' },
-  { key: 'ai24', emoji: '✨', target: ['#aiTargets', '#aiPanel'] },
-  { key: 'group24', emoji: '📁', target: ['#imgInfoMini', '#folderPanel'] },
-  { key: 'export20', emoji: '📊', target: ['#btnStats'] },
-  { key: 'ui20', emoji: '↔' }
+  { key: 'v20', hero: true },
+  { key: 'look20', target: ['#themeSw'] },
+  { key: 'menu20', target: ['#toolbar'] },
+  { key: 'hud20', target: ['#hudView', '#hudZoom'] },
+  { key: 'dock20', target: ['#folderPanel'], desk: true },   // 手机没有左栏，跳过
+  { key: 'readout20', target: ['#readout'] },
+  { key: 'cat20', target: ['#catList .cat-item.active', '#catSection'] },
+  { key: 'ai20', target: ['#aiTargets', '#aiPanel'] },
+  { key: 'data20', target: ['#btnStats'] },
+  { key: 'more20' }
 ];
-const tour = { i: -1, el: null, ring: null, card: null, target: null, steps: TOUR_STEPS, wn: false };
+// v2.0.2（用户：手机版只换了风格，没有用上 2.0 的精简设计）：手机界面重新精简后，手机上另有一套导览（版本 2.0.2）；
+// 电脑仍是 2.0 那套。看过的版本记在 seenVersion，按版本号比较（看过 2.0.2 的不再看 2.0，看过 2.0 的手机用户再看一次 2.0.2）
+const WHATSNEW_VER_M = '2.0.2';
+const WHATSNEW_STEPS_M = [
+  { key: 'm202', hero: true },
+  { key: 'mhead', target: ['#toolbar .mob-head'] },
+  { key: 'mmenu', target: ['#mobMenuBtn'] },
+  { key: 'mdock', target: ['#tools'] },
+  { key: 'mtools', target: ['#mobToolBtn'] },
+  { key: 'mcat', target: ['#mobCatBtn'] },
+  { key: 'minfo', target: ['#status'] },
+  { key: 'mback' },
+  { key: 'look20', target: ['#mobMenuBtn'] },
+  { key: 'ai20', target: ['#mobAiBtn'] },
+  { key: 'data20', target: ['#mobMenuBtn'] }
+];
+const wnVer = () => (isMobile() ? WHATSNEW_VER_M : WHATSNEW_VER);
+// 版本号逐段比较：'2.0' < '2.0.2' < '2.1'
+function verLess(a, b) {
+  const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0; }
+  return false;
+}
+const tour = { i: -1, el: null, ring: null, card: null, target: null, steps: TOUR_STEPS, wn: false, ver: WHATSNEW_VER };
 
 function tourVisible(el) {
   if (!el) return false;
@@ -19415,7 +20363,8 @@ function tourTarget(step) {
 function startWhatsNew() { startTour(true); }
 function startTour(wn) {
   if (tour.el) endTour();
-  tour.wn = !!wn; tour.steps = wn ? WHATSNEW_STEPS : TOUR_STEPS;
+  tour.wn = !!wn; tour.ver = wnVer();
+  tour.steps = wn ? (isMobile() ? WHATSNEW_STEPS_M : WHATSNEW_STEPS.filter(s => !s.desk || !isMobile())) : TOUR_STEPS;
   closeOpenDialogs();
   const el = document.createElement('div');
   el.id = 'tour';
@@ -19460,9 +20409,19 @@ function showTourStep(i) {
   const step = steps[tour.i];
   const last = tour.i === steps.length - 1;
   const k = (tour.wn ? 'wn_' : 'tour_') + step.key;
-  $('.tour-step', tour.el).textContent = tour.wn ? t('wn_stepN', { n: tour.i + 1, m: steps.length, v: WHATSNEW_VER }) : t('tourStepN', { n: tour.i + 1, m: steps.length });
+  $('.tour-step', tour.el).textContent = tour.wn ? t('wn_stepN', { n: tour.i + 1, m: steps.length, v: tour.ver }) : t('tourStepN', { n: tour.i + 1, m: steps.length });
   $('.tour-title', tour.el).textContent = (step.emoji ? step.emoji + ' ' : '') + t(k + '_t');
-  $('.tour-body', tour.el).innerHTML = t(k + (isMobile() && I18N.en[k + '_m'] ? '_m' : ''));
+  $('.tour-title', tour.el).classList.toggle('wn-hero', !!step.hero);
+  const now = t(k + (isMobile() && I18N.en[k + '_m'] ? '_m' : ''), { n: steps.length - 1 });
+  // v2.0：新功能导览每步「以前 → 现在」两行
+  const was = tour.wn && I18N.en[k + '_was'] ? t(k + '_was') : '';
+  $('.tour-body', tour.el).innerHTML = was
+    ? `<div class="wn-row wn-was"><i>${escapeHtml(t('wn_was'))}</i><div>${was}</div></div><div class="wn-row wn-now"><i>${escapeHtml(t('wn_now'))}</i><div>${now}</div></div>`
+    : now;
+  // 进度点（点阵风格）放在按钮行中间
+  const sp = $('.tour-btns .spacer', tour.el);
+  sp.classList.toggle('wn-dots', tour.wn);
+  sp.innerHTML = tour.wn ? steps.map((s, j) => `<i class="${j === tour.i ? 'on' : j < tour.i ? 'done' : ''}"></i>`).join('') : '';
   $('.tour-never span', tour.el).textContent = t('tourNever');
   $('.tour-skip', tour.el).textContent = t('tourSkip');
   $('.tour-back', tour.el).textContent = t('tourBack');
@@ -19470,24 +20429,9 @@ function showTourStep(i) {
   $('.tour-next', tour.el).textContent = last ? (tour.wn ? t('wn_done') : t('tourDone')) : tour.i === 0 ? (tour.wn ? t('wn_start') : t('tourStart')) : t('tourNext');
   tour.target = tourTarget(step);
   placeTour();
-  // 新功能导览：每一步卡片弹一下；第一步撒彩纸
-  if (tour.wn) { tour.card.classList.remove('wn-pop'); void tour.card.offsetWidth; tour.card.classList.add('wn-pop'); if (tour.i === 0) confetti(); }
+  // 新功能导览：每一步卡片轻轻浮现（v2.0 起不撒彩纸，与 2.0 界面一致）
+  if (tour.wn) { tour.card.classList.remove('wn-pop'); void tour.card.offsetWidth; tour.card.classList.add('wn-pop'); }
   $('.tour-next', tour.el).focus();
-}
-function confetti() {
-  if (!tour.el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#ff5252', '#ffb300', '#43a047', '#1e88e5', '#8e24aa', '#ff9800'];
-  for (let i = 0; i < 60; i++) {
-    const c = document.createElement('i');
-    c.className = 'wn-confetti';
-    c.style.left = (Math.random() * 100) + 'vw';
-    c.style.background = colors[i % colors.length];
-    c.style.animationDelay = (Math.random() * 0.6) + 's';
-    c.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
-    c.style.transform = `rotate(${Math.random() * 360}deg)`;
-    tour.el.appendChild(c);
-    setTimeout(() => c.remove(), 3800);
-  }
 }
 
 // 高亮框套住目标；卡片放在目标下方 / 上方 / 左侧 / 右侧中有足够空间的一侧，箭头指向目标
@@ -19495,7 +20439,7 @@ function placeTour() {
   if (!tour.el) return;
   const card = tour.card, ring = tour.ring, arrow = $('.tour-arrow', card);
   const M = 10, vw = innerWidth, vh = innerHeight;
-  card.style.maxWidth = Math.min(380, vw - 2 * M) + 'px';
+  card.style.maxWidth = Math.min(tour.wn ? 440 : 380, vw - 2 * M) + 'px';
   const cw = card.offsetWidth, ch = card.offsetHeight;
   const tg = tour.target && tourVisible(tour.target) ? tour.target.getBoundingClientRect() : null;
   tour.el.classList.toggle('tour-center', !tg);
@@ -19534,7 +20478,7 @@ function placeTour() {
 function endTour(done) {
   if (!tour.el) return;
   if (done && !tour.wn) prefs.set('tourNever', true);
-  if (tour.wn) prefs.set('seenVersion', WHATSNEW_VER);   // 新功能导览看过（走完或跳过）就不再自动出现
+  if (tour.wn && verLess(prefs.get('seenVersion', null), tour.ver)) prefs.set('seenVersion', tour.ver);   // 新功能导览看过（走完或跳过）就不再自动出现
   tour.el.remove();
   tour.el = null;
   tour.i = -1;
@@ -19551,8 +20495,8 @@ function initTour() {
   if (kb) kb.addEventListener('click', () => { $('#helpDialog').close(); openKeysDialog(); });
   // 新用户：普通教程（看完即算看过本版新功能）；老用户（看过 / 关掉过教程）升级后：新功能导览
   const seen = prefs.get('seenVersion', null), old = prefs.get('tourNever', false);
-  if (!old) { prefs.set('seenVersion', WHATSNEW_VER); setTimeout(() => { if (!tour.el && !document.querySelector('dialog[open]')) startTour(); }, 500); }
-  else if (seen !== WHATSNEW_VER && !prefs.get('wnNever', false)) setTimeout(() => { if (!tour.el && !document.querySelector('dialog[open]')) startWhatsNew(); }, 700);
+  if (!old) { prefs.set('seenVersion', wnVer()); setTimeout(() => { if (!tour.el && !document.querySelector('dialog[open]')) startTour(); }, 500); }
+  else if ((seen == null || verLess(seen, wnVer())) && !prefs.get('wnNever', false)) setTimeout(() => { if (!tour.el && !document.querySelector('dialog[open]')) startWhatsNew(); }, 700);
 }
 
 // ===== importer.js =====
@@ -21743,7 +22687,7 @@ function initStackBar() {
 // 命令是纯数据（可序列化为 JSON），随项目文件一起保存，重新打开项目后仍可撤回。
 // 坐标单位：图片原始像素。尺寸单位："u" = max(图宽, 图高)/1000 像素。
 // ---------------------------------------------------------------------------
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.0.2';
 const FORMAT_ID = 'counting-tool-project';          // v1.0：单张图片的 .mark.json
 const WS_FORMAT_ID = 'counting-tool-workspace';     // v1.1 起：多图项目 .mark.zip
 const WS_FORMAT_VERSION = 5;   // v1.3：图形对象 shape、标记单独大小 mw/mh、图层顺序、锁定
@@ -29273,6 +30217,7 @@ function onKeyDown(e) {
   // v1.4.9.8：堆栈换层（与 ImageJ 相同的 , . < > 键）
   if ((key === ',' || key === '<' || key === '.' || key === '>') && stackZ(state.doc) != null) { e.preventDefault(); setStackZ(stackZ(state.doc) + (key === ',' || key === '<' ? -1 : 1)); return; }
   if (state.tool === 'crop' && key === 'enter') { e.preventDefault(); applyCrop(); return; }
+  if (key === 'escape' && typeof mobBackArmed === 'function' && mobBackArmed()) return;   // v2.0.2：手机上有面板打开时 Esc 交给返回监听（关最上面一层）
   if (state.tool === 'crop' && key === 'escape' && !input.gesture) { cancelCrop(); return; }
   if (key === 'escape' && state.plateMode) { setPlateMode(state.plateMode); return; }   // 先退出平板分区的移动 / 选扇区
   if (key === 'escape') {
@@ -32609,6 +33554,44 @@ function chartLayout(A, cc) {
   return { key, R, groups, errOf, log, lo, hi, ticks, seg, warn };
 }
 
+// ---- v2.0.1：数据点的横向位置（点图 / 柱图 / 箱线图上的散点） ---------------------------------------------
+// ys：各点的纵坐标（像素，已按从上到下排好）；r：点半径；maxOff：离中线最多多远（点不越出本组的列）。返回各点的横向偏移。
+// 1. 不重叠的蜂群（beeswarm）：按顺序逐个放，取离中线最近、且与已放的点不相交的位置
+//    （候选位置 = 中线，以及与纵向相邻的每个已放点相切的左右两处）。所有点都在 maxOff 内就用它——点少时与以前一样整齐。
+// 2. 放不下时允许重叠，按密度散布（思路同 sina plot：Sidiropoulos N et al. 2018, J Comput Graph Stat 27:673–676；
+//    与拟随机散布 quasirandom 的做法相同）：散布宽度 ∝ 该高度的核密度（高斯核，Silverman 1986 经验带宽
+//    h = 0.9·min(SD, IQR/1.34)·n^(−1/5)，至少一个点半径），横向位置用 van der Corput 二进制低差异序列
+//    （van der Corput 1935）——按高度相邻的点左右分开、结果确定（同样的数据每次导出一样），不用随机数。
+//    点多处宽、点少处窄，云的形状反映数据分布；以前「分行 + 行内压缩」会把点多的部分压成一个方块、每行斜着排。
+//    蜂群图的贪心放置思路见 R 包 beeswarm（Eklund A）。以上按文献描述的方法独立实现，未移植任何软件的代码。
+function chartPointOffsets(ys, r, maxOff) {
+  const n = ys.length, d = 2 * r + 0.5, out = new Array(n);
+  // 1. 蜂群；有点放不到 maxOff 以内就提前停下
+  let fits = true;
+  for (let i = 0; i < n && fits; i++) {
+    const near = [];
+    for (let j = i - 1; j >= 0 && ys[i] - ys[j] < d; j--) near.push(j);
+    const cand = [0];
+    for (const j of near) { const w = Math.sqrt(d * d - (ys[i] - ys[j]) ** 2); cand.push(out[j] + w, out[j] - w); }
+    cand.sort((a, b) => Math.abs(a) - Math.abs(b) || a - b);
+    let best = null;
+    for (const xx of cand) if (near.every(j => (out[j] - xx) ** 2 + (ys[i] - ys[j]) ** 2 >= d * d - 1e-6)) { best = xx; break; }
+    if (best === null || Math.abs(best) > maxOff + 1e-9) fits = false; else out[i] = best;
+  }
+  if (fits) return out;
+  // 2. 按密度散布
+  const mean = ys.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(ys.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, n - 1));
+  const q = (f) => { const h = f * (n - 1), lo = Math.floor(h); return ys[lo] + (ys[Math.min(n - 1, lo + 1)] - ys[lo]) * (h - lo); };
+  const iqr = q(0.75) - q(0.25), spread = iqr > 0 ? Math.min(sd, iqr / 1.34) : sd;
+  const bw = Math.max(r, 0.9 * spread * Math.pow(n, -0.2));
+  const dens = ys.map(a => { let t0 = 0; for (const b of ys) { const z = (a - b) / bw; if (z < 6 && z > -6) t0 += Math.exp(-0.5 * z * z); } return t0; });
+  const dm = Math.max(...dens);
+  const vdc = (k) => { let v = 0, f = 0.5; while (k) { if (k & 1) v += f; k >>= 1; f /= 2; } return v; };
+  for (let i = 0; i < n; i++) out[i] = maxOff * (dens[i] / dm) * (2 * vdc(i + 1) - 1);
+  return out;
+}
+
 function chartSvg(A, cc) {
   if (cc.type === 'prev') return prevSvg(A, cc);
   const L = chartLayout(A, cc), cfg = stats4Cfg();
@@ -32687,15 +33670,10 @@ function chartSvg(A, cc) {
 <rect x="${c - half}" y="${y(d.q3)}" width="${2 * half}" height="${Math.max(1, y(d.q1) - y(d.q3))}" fill="${color}" fill-opacity="0.25" stroke="#333"/>
 <line x1="${c - half}" x2="${c + half}" y1="${y(d.median)}" y2="${y(d.median)}" stroke="#000" stroke-width="2"/>`;
     }
-    // v1.4.24（用户：点超出了组的范围）：纵向相距不到一个点直径的点归为一行，在本组的列内横向排开；
-    // 排不下时缩小间距（允许重叠），保证不越出本组的列（以前相同的值每个向外多挪 6 px，点多时会跑进相邻组）
+    // v2.0.1（用户：点多时成片的方块、斜条纹很奇怪，允许重叠）：放得下时不重叠的蜂群，放不下时按密度散布（允许重叠），
+    // 都不越出本组的列（v1.4.24 的要求）。见 chartPointOffsets。
     const pts = x.v.filter(v => !(L.log && !(v > 0))).map(v => ({ v, py: y(v) })).sort((p, q) => p.py - q.py || p.v - q.v);
-    const rowsP = [];
-    for (const p of pts) { const r0 = rowsP[rowsP.length - 1]; if (r0 && p.py - r0[0].py < pr * 2) r0.push(p); else rowsP.push([p]); }
-    for (const r0 of rowsP) {
-      const m = r0.length, sp = m > 1 ? Math.min(pr * 2 + 1, 2 * maxOff / (m - 1)) : 0;
-      r0.forEach((p, k) => { s += ptSvg(c + (k - (m - 1) / 2) * sp, p.py, color); });
-    }
+    chartPointOffsets(pts.map(p => p.py), pr, maxOff).forEach((dx, k) => { s += ptSvg(c + dx, pts[k].py, color); });
     if (cc.type !== 'box' && d.n > 1 && Number.isFinite(ctr)) {
       const [e0, e1] = L.errOf(d);
       s += `<line x1="${c}" x2="${c}" y1="${y(e0)}" y2="${y(e1)}" stroke="#000" stroke-width="1.5"/><line x1="${c - 8}" x2="${c + 8}" y1="${y(e0)}" y2="${y(e0)}" stroke="#000" stroke-width="1.5"/><line x1="${c - 8}" x2="${c + 8}" y1="${y(e1)}" y2="${y(e1)}" stroke="#000" stroke-width="1.5"/>`;
@@ -34586,6 +35564,8 @@ const HELP_SPOTS = [
   { id: 'adjPanel', key: () => 'adjust' },
   { id: 'quickPanel', key: () => 'quick' },
   { id: 'catSection', head: '.panel-head', after: '.panel-head', key: () => 'cats' },
+  { id: 'mobMenuSheet', head: '.m-sheet-head', after: '.m-sheet-head', key: () => 'mobmenu' },   // v2.0.2：手机 ⋯ 菜单
+  { id: 'toolGrid', head: '.m-sheet-head', after: '.m-sheet-head', key: () => 'mobtools' },      // v2.0.2：手机工具面板
   { id: 'summaryDialog', after: '.stats-head', key: () => 'stats_' + statsTab },
   { id: 'settingsDialog', key: () => 'settings' },
   { id: 'tplDialog', key: () => 'tpl' },
@@ -39667,9 +40647,10 @@ function applyHud() {
     if (v.parentElement !== st) st.appendChild(v);
     if (z.parentElement !== st) st.appendChild(z);
   } else {
-    const sp = $('#toolbar > .spacer');
-    if (v.parentElement !== tb) tb.insertBefore(v, sp);
-    if (z.parentElement !== tb) tb.insertBefore(z, v);
+    // v2.0.2：手机上放进 ⋯ 菜单的「显示」组（mobile.js）
+    const box = typeof mobHudBox === 'function' && mobHudBox();
+    if (box) { if (v.parentElement !== box) box.appendChild(v); if (z.parentElement !== box) box.appendChild(z); }
+    else { const sp = $('#toolbar > .spacer'); if (v.parentElement !== tb) tb.insertBefore(v, sp); if (z.parentElement !== tb) tb.insertBefore(z, v); }
   }
   placeHud(v); placeHud(z);
   scheduleFitToolbar();
@@ -39836,6 +40817,11 @@ function updateReadout() {
   set($('#roProject'), String(roCache.others + cur));
   const i = es.indexOf(state.entry), w = Math.max(2, String(es.length).length);
   set($('#roPos'), `${String(i + 1).padStart(w, '0')}/${String(es.length).padStart(w, '0')}`);
+  // v2.0.2：手机信息行（第几张 / 本图计数）与底栏「图片」格的张数
+  set($('#stPos b'), `${String(i + 1).padStart(w, '0')}/${String(es.length).padStart(w, '0')}`);
+  set($('#stCount b'), pad3(cur));
+  set($('#tools .mf-n'), es.length ? String(es.length) : '');
+  for (const id of ['#stPos', '#stCount']) { const el = $(id); if (el && el.hidden !== !state.doc) el.hidden = !state.doc; }
   const bar = $('#roBar');
   if (bar) bar.style.width = es.length ? ((i + 1) / es.length * 100).toFixed(1) + '%' : '0';
   // 黄色标签：当前类别（点图片加的点算到它上面）及其数字键
@@ -40736,6 +41722,7 @@ function applyMobileLayout() {
   // v1.4.22：电脑上停靠面板、HUD 在图片区域；手机上放回原处
   if (typeof applyHud === 'function') applyHud();
   if (typeof applyDock === 'function' && Object.keys(floating).length) applyDock();
+  if (typeof applyMobileUI === 'function') applyMobileUI();   // v2.0.2
 }
 function initMobileLayout() {
   applyMobileLayout();
@@ -40778,6 +41765,9 @@ function updateMobCatBtn() {
   b.disabled = !state.doc;
   $('.sw', b).style.background = cat ? cat.color : '#888';
   $('.mob-cat-name', b).textContent = cat ? cat.name : t('categories');   // v1.4.9.7：没有图片时显示“类别”而不是“—”
+  // v2.0.2：数字键（1–9）显示在类别名下面
+  const k = cat ? state.doc.categories.indexOf(cat) : -1, key = $('.mob-cat-key', b);
+  if (key) { key.textContent = k >= 0 && k < 9 ? String(k + 1) : ''; key.hidden = !(k >= 0 && k < 9); }
 }
 function openCatPick() {
   const menu = $('#catPickMenu');
@@ -40801,7 +41791,7 @@ function initStatusNav() {
 // v1.4.9.7：触屏没有鼠标悬停提示；长按工具栏按钮显示它的说明（title），松手后不执行按钮
 function initLongPressTitles() {
   let timer = null, shownFor = null, start = null;
-  const bars = '#toolbar, #tools, #status';
+  const bars = '#toolbar, #tools, #status, #mobMenuSheet';   // v2.0.2：⋯ 菜单的格子也能长按看说明
   document.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'touch') return;
     const b = e.target.closest && e.target.closest('button[title]');
@@ -40822,7 +41812,8 @@ function initLongPressTitles() {
 function initMobileCat() {
   const btn = $('#mobCatBtn'), menu = $('#catPickMenu');
   if (!btn) return;
-  btn.addEventListener('click', (e) => { e.stopPropagation(); if (menu.hidden) openCatPick(); else menu.hidden = true; });
+  // v2.0.2：点开类别底部面板（所有类别、数量、当前类别的颜色 / 形状 / 大小）；以前是一个小菜单（openCatPick）
+  btn.addEventListener('click', (e) => { e.stopPropagation(); btn.blur(); if (typeof mobToggleSheet === 'function') mobToggleSheet('cats'); else if (menu.hidden) openCatPick(); else menu.hidden = true; });
   menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-cat]');
     if (!b) return;
@@ -40834,6 +41825,244 @@ function initMobileCat() {
   });
   document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !e.target.closest('#catPickMenu, #mobCatBtn')) menu.hidden = true; });
   updateMobCatBtn();
+}
+
+// ===== mobile.js =====
+// ---------------------------------------------------------------------------
+// mobile.js — v2.0.2 手机界面（用户：手机版只换了风格，没有用上 2.0 的精简设计；左右滑的条条太麻烦）
+//
+// 布局（按用户确认的效果图）：
+//   顶栏      像素字 COUNTING HELPER + ＋（添加菜单）+ ⋯（菜单）
+//   信息行    第几张 / 图片名（点一下改名）/ 本图计数 / 保存状态（#status 在手机上移到顶栏下面）
+//   底栏      固定 5 格，不滚动：当前类别 · 当前工具 · 撤回 · AI · 图片
+//   底部面板  类别（#panel）、工具（#toolGrid）、菜单（#mobMenuSheet）；AI、图片仍是浮动面板（底部升起）
+// 收起（用户：「那些点击返回的功能和 bug」）：点面板外（暗色遮罩）、再点同一格、或按手机的返回键 / 返回手势。
+// 返回键用 CloseWatcher（WHATWG HTML Living Standard §6.9 "Close requests and close watchers"；
+// Chrome 120 起支持，桌面上对应 Esc 键）：有面板 / 菜单打开时才挂一个，按一次返回关掉最上面的一层，
+// 都关了就不拦截（返回键照常离开页面）。不支持的浏览器仍可点遮罩 / 同一格收起。
+// 工具栏上的按钮在手机布局时移进 ⋯ 菜单，回到电脑布局时放回原处（用注释节点记住位置），ID 与事件都不变。
+// ---------------------------------------------------------------------------
+
+// ⋯ 菜单里每组放哪些按钮（按电脑版菜单的分组）；全屏放在「显示」组的缩放行旁边，帮助放在「设置」组
+// （标题栏只留面板自己的「?」操作提示与 ×，免得出现两个「?」）
+const MOB_MENU_ITEMS = [
+  ['project', '#btnHome'], ['project', '#btnSave'], ['project', '#btnProj'], ['project', '#btnTpl'],
+  ['results', '#btnInterop'], ['results', '#btnStats'], ['results', '#toolbar [data-cmd="toggleLive"]'],
+  ['image', '#btnImageMenu'], ['image', '#toolbar [data-cmd="toggleAdj"]'], ['image', '#toolbar [data-cmd="toggleTools"]'],
+  ['view', '#toolbar .mob-full-tb'],
+  ['settings', '#toolbar .lang-select'], ['settings', '#themeSw'], ['settings', '#toolbar [data-cmd="settings"]'], ['settings', '#toolbar [data-cmd="help"]']
+];
+// 在手机上以底部面板显示的弹出菜单（右键 / 长按菜单 #ctxMenu 仍在手指位置）
+const MOB_SHEET_MENUS = ['#statsMenu', '#imageMenu', '#tplMenu', '#guideMenu', '#interopMenu', '#addMenu', '#projMenu', '#catPickMenu'];
+const MOB_SUBMENU = ['#btnProj', '#btnTpl', '#btnInterop', '#btnStats', '#btnImageMenu', '#btnGrid'];
+const mob = { inited: false, items: [], placed: null, watcher: null, syncQueued: false, catBefore: null };
+
+const isMobBody = () => document.body.classList.contains('mobile');
+
+// ---- 按钮移进 / 移出 ⋯ 菜单 -----------------------------------------------------------
+function mobInitItems() {
+  mob.items = MOB_MENU_ITEMS.map(([sec, sel], i) => {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const ph = document.createComment('mob:' + i);
+    el.before(ph);
+    return { sec, el, ph };
+  }).filter(Boolean);
+  // 菜单格子里需要的图标与名称（电脑上不显示：.m-ico / .m-lbl）
+  const addIco = (el, name, lbl) => {
+    if (!el || el.querySelector(':scope > .m-ico')) return;
+    el.insertAdjacentHTML('afterbegin', `<i class="m-ico">${svgIcon(name)}</i>`);
+    if (lbl) el.insertAdjacentHTML('beforeend', `<span class="m-lbl" data-i18n="${lbl}">${escapeHtml(t(lbl))}</span>`);
+  };
+  addIco($('#btnHome'), 'folder');
+  addIco($('#btnProj'), 'newDoc', 'm202_proj');
+  addIco($('#toolbar .mob-full-tb'), 'full', 'm202_full');
+  MOB_SUBMENU.forEach(s => { const b = $(s); if (b) b.classList.add('m-sub'); });
+  // 只有图标的按钮在格子里也要有名称
+  [['settings', 'settings'], ['help', 'help']].forEach(([cmd, lbl]) => {
+    const b = $(`#toolbar [data-cmd="${cmd}"]`);
+    if (b && !b.querySelector('.m-lbl')) b.insertAdjacentHTML('beforeend', `<span class="m-lbl" data-i18n="${lbl}">${escapeHtml(t(lbl))}</span>`);
+  });
+}
+function mobPlaceItems() {
+  const on = isMobBody();
+  if (mob.placed === on) return;
+  mob.placed = on;
+  for (const it of mob.items) {
+    if (on) {
+      $(`#mobMenuSheet .m-tiles[data-sec="${it.sec}"]`).appendChild(it.el);
+    } else if (it.ph.parentNode) it.ph.after(it.el);
+  }
+}
+// 显示组（#hudView / #hudZoom）：手机上放进 ⋯ 菜单的「显示」组（theme.js applyHud 调用）
+function mobHudBox() { return $('#mobMenuSheet .m-tiles[data-sec="view"]'); }
+
+// ---- 底部面板（类别 / 工具 / 菜单），一次只开一个 -------------------------------------------
+function mobSheetOpen(k) {
+  if (!isMobBody()) return false;
+  if (k === 'menu') return !$('#mobMenuSheet').hidden;
+  if (k === 'tools') return $('#toolGrid').classList.contains('open');
+  if (k === 'cats') return sidePanelOpen();
+  return false;
+}
+const mobOpenSheetKey = () => ['menu', 'tools', 'cats'].find(mobSheetOpen) || null;
+function mobCloseSheets(except) {
+  if (except !== 'menu') $('#mobMenuSheet').hidden = true;
+  if (except !== 'tools') $('#toolGrid').classList.remove('open');
+  if (except !== 'cats' && isMobBody() && sidePanelOpen()) setSidePanel(false);
+}
+function mobOpenSheet(k) {
+  closeOpenMenus();
+  closeOpenPanels();
+  mobCloseSheets(k);
+  if (k === 'menu') $('#mobMenuSheet').hidden = false;
+  else if (k === 'tools') $('#toolGrid').classList.add('open');
+  else if (k === 'cats') { if (!state.doc) return; setSidePanel(true); }
+  const el = mobSheetEl(k);
+  if (el) el.scrollTop = 0;
+  mobSync();
+}
+const mobSheetEl = (k) => (k === 'menu' ? $('#mobMenuSheet') : k === 'tools' ? $('#toolGrid') : k === 'cats' ? $('#panel') : null);
+function mobToggleSheet(k) { if (mobSheetOpen(k)) { mobCloseSheets(); mobSync(); } else mobOpenSheet(k); }
+// 关掉所有手机上的覆盖层（遮罩被点、换图等）
+function mobCloseAll() { closeOpenMenus(); mobCloseSheets(); mobSync(); }
+
+// ---- 返回键 / 返回手势（CloseWatcher） --------------------------------------------------
+function mobMenusOpen(list) { return list.some(sel => { const m = $(sel); return m && !m.hidden; }); }
+function mobAnyOverlay() {
+  if (!isMobBody()) return false;
+  return mobMenusOpen(MENU_SELECTORS) || $$('.flyout').some(f => !f.hidden) || !!mobOpenSheetKey() ||
+    Object.values(floating).some(f => !f.panel.hidden);
+}
+// 按一次返回：先关弹出菜单，再关底部面板，最后关浮动面板（AI、图片等）
+function mobBackStep() {
+  if (closeOpenMenus()) return;
+  if (mobOpenSheetKey()) { mobCloseSheets(); return; }
+  closeOpenPanels();
+}
+// tools.js 的 Esc：手机上有返回监听时交给它（不然 Esc 会关两层）
+const mobBackArmed = () => !!mob.watcher && isMobBody();
+function mobSyncBack() {
+  const need = mobAnyOverlay();
+  if (need && !mob.watcher && typeof CloseWatcher === 'function') {
+    try {
+      const w = new CloseWatcher();
+      w.onclose = () => { if (mob.watcher === w) mob.watcher = null; mobBackStep(); mobSync(); };
+      mob.watcher = w;
+    } catch (e) { /* 不支持：仍可点遮罩 / 同一格收起 */ }
+  } else if (!need && mob.watcher) { const w = mob.watcher; mob.watcher = null; try { w.destroy(); } catch (e) { /* 忽略 */ } }
+}
+
+// ---- 状态同步：遮罩、底栏格子的高亮、返回监听 ----------------------------------------------
+function mobSync() {
+  const on = isMobBody();
+  const sheet = on ? mobOpenSheetKey() : null;
+  const dim = $('#mobDim');
+  if (dim) dim.hidden = !(sheet || (on && mobMenusOpen(MOB_SHEET_MENUS)));
+  const tog = (el, v) => { if (el) el.classList.toggle('on', !!v); };
+  tog($('#mobCatBtn'), sheet === 'cats');
+  tog($('#mobToolBtn'), sheet === 'tools');
+  tog($('#mobMenuBtn'), sheet === 'menu');
+  tog($('#mobAdd'), on && !$('#addMenu').hidden);
+  tog($('#mobAiBtn'), on && floating.ai && !floating.ai.panel.hidden);
+  tog($('#tools .mob-files'), on && floating.folders && !floating.folders.panel.hidden);
+  mobSyncBack();
+}
+function mobQueueSync() {
+  if (mob.syncQueued) return;
+  mob.syncQueued = true;
+  queueMicrotask(() => { mob.syncQueued = false; mobSync(); });
+}
+
+// ---- 底栏：当前工具格、图片数 ---------------------------------------------------------------
+function mobUpdateTool() {
+  const b = $('#mobToolBtn');
+  if (!b) return;
+  const src = $(`#toolGrid [data-tool="${state.tool}"]`) || $('#toolGrid [data-tool="marker"]');
+  const svg = src && src.querySelector('svg');
+  const ico = $('.mt-ico', b), lbl = $('.mt-lbl', b);
+  b.dataset.t = src ? src.dataset.tool : '';
+  const html = svg ? svg.outerHTML : '';
+  if (ico.dataset.html !== html) { ico.innerHTML = html; ico.dataset.html = html; }
+  const name = src ? ($('[data-i18n]', src) || src).textContent : '';
+  if (lbl.textContent !== name) lbl.textContent = name;
+}
+// 底部面板的位置跟着底栏（竖屏在下面，横屏在左边）
+function mobDockVars() {
+  const d = $('#tools'), root = document.documentElement.style;
+  if (!d || !isMobBody()) { root.removeProperty('--mob-dock-b'); root.removeProperty('--mob-dock-l'); return; }
+  const r = d.getBoundingClientRect();
+  const side = r.height > r.width * 1.2;   // 横屏：左侧竖列
+  const b = side ? 0 : Math.max(0, Math.round(innerHeight - r.top));
+  const l = side ? Math.max(0, Math.round(r.right)) : 0;
+  root.setProperty('--mob-dock-b', b + 'px');
+  root.setProperty('--mob-dock-l', l + 'px');
+  const tb = $('#toolbar');
+  if (tb) root.setProperty('--mob-top', Math.round(tb.getBoundingClientRect().bottom) + 'px');
+}
+
+function applyMobileUI() {
+  if (!mob.inited) return;
+  mobPlaceItems();
+  if (!isMobBody()) { mobCloseSheets(); }
+  else if (sidePanelOpen()) setSidePanel(false);   // 手机上类别是底部面板：启动 / 切换布局时先收起
+  mobDockVars();
+  mobUpdateTool();
+  mobSync();
+}
+
+function initMobileUI() {
+  mobInitItems();
+  mob.inited = true;
+  // ⋯ 菜单、工具格、遮罩、面板上的 ×
+  $('#mobMenuBtn').addEventListener('click', (e) => { e.stopPropagation(); mobToggleSheet('menu'); e.currentTarget.blur(); });
+  $('#mobToolBtn').addEventListener('click', (e) => { e.stopPropagation(); mobToggleSheet('tools'); e.currentTarget.blur(); });
+  $$('.m-sheet-head .m-x').forEach(x => x.addEventListener('click', () => { mobCloseSheets(); mobSync(); }));
+  const dim = $('#mobDim');
+  // 按下时不往下传（下面的图片不会加点，菜单也不会先自己关掉），松手（click）时收起
+  dim.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); });
+  dim.addEventListener('click', (e) => { e.stopPropagation(); mobCloseAll(); });
+  // 底栏的 AI / 图片：先收起底部面板（一次只开一层）
+  $$('#tools .mob-ai, #tools .mob-files').forEach(b => b.addEventListener('click', () => { if (isMobBody()) { closeOpenMenus(); mobCloseSheets(); } }, true));
+  // ＋：添加菜单（底部面板）；先收起其它
+  $('#mobAdd').addEventListener('click', () => { if (isMobBody()) { mobCloseSheets(); closeOpenPanels(); } }, true);
+  // 工具面板：点一个工具 = 选中并收起；有子选项的（图形、线条…）收起后在底栏上方弹出子选项。
+  // 用捕获阶段判断：选中工具时按钮里的图标会重画，冒泡到这里时 e.target 已不在页面上（closest 找不到按钮）
+  $('#toolGrid').addEventListener('click', (e) => {
+    if (!isMobBody() || !e.target.closest('[data-tool]')) return;
+    setTimeout(() => { $('#toolGrid').classList.remove('open'); mobSync(); }, 0);
+  }, true);
+  // ⋯ 菜单：点了会打开别的东西（子菜单、面板、对话框）的格子后收起菜单；显示开关、语言、深浅色留着（可连续调）。
+  // 用捕获阶段：打开子菜单的按钮会 stopPropagation，冒泡到这里就收不到了
+  $('#mobMenuSheet').addEventListener('click', (e) => {
+    const b = e.target.closest('button, #themeSw');
+    if (!b || !isMobBody() || b.closest('.m-sheet-head')) return;
+    if (b.closest('#themeSw, .lang-select') || b.closest('[data-sec="view"]') && !b.matches('.mob-full-tb, .m-sub')) return;
+    setTimeout(() => { $('#mobMenuSheet').hidden = true; mobSync(); }, 0);
+  }, true);
+  // 语言选好后收起
+  $('#langSelect').addEventListener('change', () => { if (isMobBody()) { $('#mobMenuSheet').hidden = true; mobSync(); } });
+  // 类别面板：点另一个类别 = 换当前类别并收起（以前的「当前类别」小菜单也是这样）；点当前类别、改颜色 / 形状 / 大小不收起
+  const ul = $('#catList');
+  ul.addEventListener('click', () => { mob.catBefore = state.currentCat; }, true);
+  ul.addEventListener('click', (e) => {
+    if (!isMobBody() || e.target.closest('.cat-rename, input, .cat-edit') || !e.target.closest('.cat-item')) return;
+    if (mob.catBefore != null && state.currentCat !== mob.catBefore) {
+      if (state.tool !== 'marker') setTool('marker');
+      setTimeout(() => { if (isMobBody()) { setSidePanel(false); mobSync(); } }, 140);
+    }
+  });
+  // 各个覆盖层显示 / 隐藏时同步遮罩、高亮与返回监听
+  const mo = new MutationObserver(mobQueueSync);
+  const watch = (el) => { if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'class'] }); };
+  MENU_SELECTORS.forEach(s => watch($(s)));
+  $$('.flyout').forEach(watch);
+  Object.values(floating).forEach(f => watch(f.panel));
+  ['#mobMenuSheet', '#toolGrid', 'main'].forEach(s => watch($(s)));
+  // 底栏位置（面板、提示的位置跟着它）
+  if (typeof ResizeObserver === 'function') new ResizeObserver(mobDockVars).observe($('#tools'));
+  window.addEventListener('resize', mobDockVars);
+  applyMobileUI();
 }
 
 // ===== ai.js =====
@@ -41654,7 +42883,7 @@ function showUpdateCard(v) {
   card.className = 'temp-warn upd-card';
   card.setAttribute('role', 'status');
   const web = isWebApp();
-  card.innerHTML = `<b>⬆️ ${escapeHtml(t('c27_updT', { v }))}</b><div class="small upd-msg">${escapeHtml(t(web ? 'c27_updReady' : 'c27_updFile'))}</div>
+  card.innerHTML = `<div class="upd-kick">UPDATE · v${escapeHtml(v)}</div><b>${escapeHtml(t('c27_updT', { v }))}</b><div class="small upd-msg">${escapeHtml(t(web ? 'c27_updReady' : 'c27_updFile'))}</div>
     <div class="temp-warn-btns">${web ? `<button type="button" class="small primary" data-upd="now">${escapeHtml(t('c27_updNow'))}</button>`
       : `<a class="btn primary small" href="${WEB_APP_URL}" target="_blank" rel="noopener">${escapeHtml(t('c27_openWeb'))}</a>`}
     <button type="button" class="small" data-upd="later">${escapeHtml(t('c27_later'))}</button></div>`;
@@ -42231,12 +43460,15 @@ function initFlyouts() {
     const btn = $(`[data-tool="${d.tool}"]`);
     const show = () => { clearTimeout(flyout.timer); openFlyout(btn, fly); };
     const hide = () => { clearTimeout(flyout.timer); flyout.timer = setTimeout(() => closeFlyouts(), 220); };
-    btn.addEventListener('mouseenter', show);
-    btn.addEventListener('mouseleave', hide);
+    // v2.0.2：悬停展开 / 收起只对鼠标（和笔）生效。触屏点按时浏览器会补发 mouseenter / mouseleave，
+    // 手机工具面板收起时按钮从手指下消失 → mouseleave → 刚弹出的子选项 0.22 s 后被关掉
+    const hov = (f) => (e) => { if (e.pointerType !== 'touch') f(); };
+    btn.addEventListener('pointerenter', hov(show));
+    btn.addEventListener('pointerleave', hov(hide));
     // 触控板 / 触摸屏：单击展开；手机上再点一次收起（v1.4.9.7）
     btn.addEventListener('click', () => { if (isMobile() && flyout.open === fly && !fly.hidden && flyout.openedAt && Date.now() - flyout.openedAt > 350) closeFlyouts(); else show(); });
-    fly.addEventListener('mouseenter', show);
-    fly.addEventListener('mouseleave', hide);
+    fly.addEventListener('pointerenter', hov(show));
+    fly.addEventListener('pointerleave', hov(hide));
     fly.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -42286,6 +43518,7 @@ function updateToolIcons() {
   if (r) r.innerHTML = presetIconSvg('roi_' + state.roiPreset);
   const m = $('[data-tool="measure"] .tool-icon');
   if (m) m.innerHTML = presetIconSvg('ms_' + state.measurePreset);
+  if (typeof mobUpdateTool === 'function') mobUpdateTool();   // v2.0.2
 }
 
 // ===== ui.js =====
@@ -42335,7 +43568,10 @@ const ICONS = {
   measure: 'M3 17 17 3l4 4L7 21z M7 13l2 2 M10 10l2 2 M13 7l2 2',
   live: 'M3 20h18 M6 16v-4 M10 16V8 M14 16v-6 M18 16V5',
   exchange: 'M4 8h15 M15 4l4 4-4 4 M20 16H5 M9 12l-4 4 4 4',
-  palette: 'M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z M7.5 11h.01 M10 7h.01 M15 7.5h.01'   // v1.4.22：「调整」
+  palette: 'M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z M7.5 11h.01 M10 7h.01 M15 7.5h.01',   // v1.4.22：「调整」
+  plus: 'M12 5v14 M5 12h14',                                           // v2.0.2：手机顶栏 ＋
+  more: 'M5 12h.01 M12 12h.01 M19 12h.01',                             // v2.0.2：手机顶栏 ⋯
+  full: 'M4 9V4h5 M4 4l5 5 M20 9V4h-5 M20 4l-5 5 M4 15v5h5 M4 20l5-5 M20 15v5h-5 M20 20l-5-5'   // v2.0.2：全屏
 };
 
 function svgIcon(name) {
@@ -42487,6 +43723,7 @@ function updateCategoryCounts() {
 function updateToolUI() {
   $$('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === state.tool));
   updateToolIcons();
+  if (typeof mobUpdateTool === 'function') mobUpdateTool();   // v2.0.2：手机底栏「当前工具」格
 }
 
 function updateToggles() {
@@ -42595,7 +43832,7 @@ function parkCatEditor() {
 function placeCatEditor() {
   const ul = $('#catList'), ed = $('#catEditor'), del = $('#delCat');
   if (!ul || !ed || !del) return;
-  const li = !isMobile() && state.doc && $('.cat-item.active', ul);
+  const li = state.doc && $('.cat-item.active', ul);   // v2.0.2：手机的类别面板也展开在当前类别下面（与电脑一致）
   if (!li) { parkCatEditor(); return; }
   let wrap = $('#catEditWrap');
   if (!wrap) { wrap = document.createElement('li'); wrap.id = 'catEditWrap'; wrap.className = 'cat-edit'; }
@@ -42939,6 +44176,7 @@ function setLanguage(lang) {
   if (typeof refreshOpHelp === 'function') refreshOpHelp();   // v1.4.10.4
   if (typeof syncAiMode === 'function') { syncAiMode(); updateAutoCountUI(); }   // v1.4.10.2：自动计数的说明文字、AI 面板切换按钮
   if (typeof scheduleFitToolbar === 'function') scheduleFitToolbar();   // v1.4.24：换语言后工具栏重新适配宽度
+  if (typeof mobUpdateTool === 'function') mobUpdateTool();   // v2.0.2：手机底栏「当前工具」格的名称
   scheduleLiveUpdate();
   fillProfileSelect();
   fillProfileForm();
@@ -42991,6 +44229,7 @@ function setLanguage(lang) {
   initMobileCat();
   initAdjPanel();   // v1.4.15
   initTheme();      // v1.4.22：主题开关、停靠面板、图片区域浮动条
+  initMobileUI();   // v2.0.2：手机顶栏、⋯ 菜单、底栏 5 格、底部面板、返回键
   initTour();
   warnTempFile();
 
